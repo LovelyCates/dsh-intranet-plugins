@@ -1,0 +1,8 @@
+{
+  "name": "dsh-quick-replies",
+  "version": "0.1.25",
+  "tarball": "https://registry.npmjs.org/dsh-quick-replies/-/dsh-quick-replies-0.1.25.tgz",
+  "integrity": "sha512-gi9M3R3M1eI+nko/yEhmYBN0A0id8+eqyGTtnt37IrCy+jCvJJTMyAlO4d0rUJOgt+96Qt1UA5ExT4tXDIS4+w==",
+  "repository": "git+https://github.com/idoall/dsh-quick-replies.git",
+  "license": "MIT"
+}

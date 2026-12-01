@@ -1,0 +1,12 @@
+{
+  "name": "@lukstei/dsh-client-favicon",
+  "version": "0.2.2-rc.5.18",
+  "tarball": "https://registry.npmjs.org/@lukstei/dsh-client-favicon/-/dsh-client-favicon-0.2.2-rc.5.18.tgz",
+  "integrity": "sha512-YPvO/xV5w3o45LXIbgCr6PxhLYDFgsMWPbKYmsnzXGw0uMx2B/x4Bo7UDRuC/qDw4QDj0gWaWixd2+WAJ9UuOw==",
+  "repository": "git+https://github.com/lukstei/dsh-plugins.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "package.json"
+  ]
+}

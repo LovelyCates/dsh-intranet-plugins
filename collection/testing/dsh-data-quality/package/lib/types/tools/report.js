@@ -1,0 +1,113 @@
+/**
+ * The `data_report` model tool: read persisted profile/clean-diff reports
+ * back from the `data_quality` storage domain, by exact `reportKey` or by
+ * `kind`. Deterministic read-only consumption — no model arithmetic.
+ * @module dsh-data-quality/tools/report
+ */
+import { defineTool } from '@deepseek-ai/dsh-tools';
+import { renderCleanHtml, renderProfileHtml } from "../report-html.js";
+/** The report kinds a caller may query. */
+const REPORT_KINDS = ['profile', 'clean', 'clean-diff', 'verify', 'citations'];
+/** Render one stored report as a self-contained HTML document (profile/clean only). */
+function renderRecordHtml(record) {
+    if (record.kind === 'profile') {
+        return renderProfileHtml(record.report);
+    }
+    if (record.kind === 'clean' || record.kind === 'clean-diff') {
+        return renderCleanHtml(record.report, record.dataset);
+    }
+    throw new Error(`data_report html format does not support kind "${record.kind}" (profile/clean only)`);
+}
+/** Project a stored report into the canonical value (the stored report is already lossless JSON). */
+function toView(record, includeReport) {
+    return { key: record.key, kind: record.kind, at: record.at, dataset: record.dataset, ...includeReport ? { report: record.report } : {} };
+}
+/** Human-readable report summary for the tool's Native render. */
+function renderReportText(value) {
+    const lines = [];
+    if (value.key !== undefined) {
+        lines.push(value.records.length === 0 ? `No report for ${value.key}` : `Report ${value.key}`);
+    }
+    else {
+        lines.push(`Reports of kind ${value.kind ?? ''} (${value.records.length})`);
+    }
+    for (const record of value.records) {
+        lines.push(`- ${record.key} [${record.kind}] ${record.dataset} @ ${new Date(record.at).toISOString()}${record.report === undefined ? ' (envelope only)' : ''}`);
+    }
+    return lines.join('\n');
+}
+/**
+ * Build the `data_report` tool definition against a mounted service.
+ * @param service - the mounted ctx.dataQuality implementation.
+ * @returns the tool definition to register.
+ */
+export function defineReportTool(service) {
+    return defineTool({
+        name: 'data_report',
+        description: [
+            'Read persisted data-quality reports back from the data_quality storage domain (deterministic, read-only).',
+            'Pass key (the exact reportKey a prior run returned) to fetch one report, or kind to list every persisted report of that kind, ordered chronologically. Exactly one of key/kind.',
+            'Returns the report envelope(s): kind, dataset, timestamp, and the full stored report (profile/clean/clean-diff/verify/citations). Missing keys and unknown kinds fail loudly.',
+        ].join('\n'),
+        parameters: {
+            key: { type: 'string', description: 'Exact storage reportKey (e.g. 20260819000000000-profile-1a2b3c4d); fetches that one report.' },
+            kind: { type: 'string', enum: [...REPORT_KINDS], description: 'Report kind to list (profile/clean/clean-diff/verify/citations).' },
+            format: { type: 'string', enum: ['json', 'html'], description: 'Output format. json (default) returns the report envelope(s); html renders one report as a self-contained offline HTML document (requires key; profile/clean only).' },
+            includeReports: { type: 'boolean', description: 'When listing by kind, also return the full stored report bodies. Default false: envelopes only. A key lookup always returns the full report.' },
+        },
+        output: {
+            schema: {
+                type: 'object',
+                properties: {
+                    key: { type: 'string' },
+                    kind: { type: 'string', enum: [...REPORT_KINDS] },
+                    records: {
+                        type: 'array',
+                        items: {
+                            type: 'object',
+                            properties: {
+                                key: { type: 'string', required: true },
+                                kind: { type: 'string', enum: [...REPORT_KINDS], required: true },
+                                at: { type: 'number', required: true },
+                                dataset: { type: 'string', required: true },
+                                report: { type: 'json', description: 'Full stored report; omitted from kind listings unless includeReports is true.' },
+                            },
+                            additionalProperties: false,
+                        },
+                        required: true,
+                    },
+                    html: { type: 'string', description: 'Self-contained offline HTML (present only when format: html).' },
+                },
+                additionalProperties: false,
+            },
+            render: (_args, value) => {
+                const view = value;
+                if (view.html !== undefined)
+                    return [{ type: 'text', text: view.html }];
+                return [{ type: 'text', text: renderReportText(view) }];
+            },
+        },
+        async execute(args, _exec) {
+            const hasKey = args.key !== undefined;
+            const hasKind = args.kind !== undefined;
+            if (hasKey === hasKind) {
+                throw new Error('data_report needs exactly one of key/kind');
+            }
+            const format = (args.format ?? 'json');
+            if (hasKey) {
+                const record = await service.getReport(args.key);
+                return {
+                    key: args.key,
+                    records: [toView(record, true)],
+                    ...(format === 'html' ? { html: renderRecordHtml(record) } : {}),
+                };
+            }
+            if (format === 'html') {
+                throw new Error('data_report html format requires key (exactly one report)');
+            }
+            const records = await service.listReports(args.kind);
+            return { kind: args.kind, records: records.map(record => toView(record, args.includeReports === true)) };
+        },
+    });
+}
+//# sourceMappingURL=report.js.map

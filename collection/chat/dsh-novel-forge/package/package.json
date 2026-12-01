@@ -1,0 +1,77 @@
+{
+  "name": "dsh-novel-forge",
+  "version": "1.11.1",
+  "mcpName": "io.github.huangziyuan-general/dsh-novel-forge",
+  "description": "AI 写长篇的四个死法：设定崩、看不见前文、水文超字数、满屏 AI 味——这个插件全用代码堵死。细纲不批准就不给写章，设定改值直接拒绝，重复句段机审拦下，八维去 AI 味扫描零 token。右侧栏锻炉面板带听书、全书体检、批量起草断点续跑；24 个 novel_* 工具，你只管讲故事，把关交给代码。Novel-writing guardrails plugin for DeepSeek Harness (DSH).",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "novel-writing",
+    "ai-writing",
+    "creative-writing",
+    "小说",
+    "网文",
+    "连载",
+    "起点",
+    "番茄",
+    "去AI味"
+  ],
+  "license": "Apache-2.0",
+  "author": "huangziyuan-general",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huangziyuan-general/dsh-novel-forge.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "NOTICE",
+    "COMPATIBILITY.md",
+    "README.md",
+    "README.en.md",
+    "cordis.patch.yml",
+    "lib",
+    "mcp",
+    "skills",
+    "docs/INSTALL-MCP.md"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/dsh-fs": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-fs": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "bin": {
+    "dsh-novel-forge-mcp": "./mcp/server.mjs"
+  },
+  "x-intranet-modifications": "The offline edition removes development dependencies and upstream lifecycle and publishing scripts."
+}

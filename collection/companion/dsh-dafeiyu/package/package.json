@@ -1,0 +1,68 @@
+{
+  "name": "dsh-dafeiyu",
+  "version": "0.1.23",
+  "description": "A desktop-native BigFish companion driven by DeepSeek Harness session events.",
+  "author": "QCYTSN",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./lib/client.js",
+    "./protocol": "./src/protocol.js",
+    "./reducer": "./src/companion-reducer.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "runtime",
+    "assets",
+    "cordis.patch.yml",
+    "README.md",
+    "requirements.txt",
+    "ASSET_LICENSE.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "@deepseek-ai/cosmokit": "1.8.5",
+    "@deepseek-ai/schemastery": "3.18.4",
+    "@standard-schema/spec": "1.1.0"
+  },
+  "bundleDependencies": [
+    "@deepseek-ai/cosmokit",
+    "@deepseek-ai/schemastery",
+    "@standard-schema/spec"
+  ],
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings-plugins"
+      ],
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "desktop-pet",
+    "agent-companion"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QCYTSN/dsh-dafeiyu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/QCYTSN/dsh-dafeiyu/issues"
+  },
+  "homepage": "https://github.com/QCYTSN/dsh-dafeiyu#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "SEE LICENSE IN ASSET_LICENSE.md"
+}

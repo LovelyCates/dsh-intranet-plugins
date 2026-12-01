@@ -1,0 +1,9 @@
+{
+  "name": "dsh-if",
+  "version": "0.5.1",
+  "tarball": "https://registry.npmjs.org/dsh-if/-/dsh-if-0.5.1.tgz",
+  "integrity": "sha512-MNW7A0BxEdXn5xGPlF1yQACbG0XbHIeOIumm0jASWUCPpbhtAUkRoJS2jr1bXiR02y+9y8k/ykHWY4G/WeMhPA==",
+  "gitHead": "8f65db7059565373d05219ff8b034ecb20d80c7a",
+  "repository": "git+https://github.com/TLEWA/dsh-if.git",
+  "license": "MIT"
+}

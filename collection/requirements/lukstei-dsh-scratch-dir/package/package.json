@@ -1,0 +1,65 @@
+{
+  "name": "@lukstei/dsh-scratch-dir",
+  "version": "0.2.2-rc.5.18",
+  "description": "Scratch directory provisioner for DSH sessions",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-agent": "*",
+    "@deepseek-ai/dsh-system-prompt": "*",
+    "@deepseek-ai/dsh-working-directory": "*"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-scope": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-session": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-working-directory": "0.2.2-rc.5",
+    "@types/node": "^26.0.0",
+    "typescript": "^7.0.2"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "cordis.patch.yml",
+    "!src/**/*.spec.*",
+    "!src/**/*.test.*",
+    "!src/**/*.stories.*",
+    "!src/**/stories",
+    "!src/**/*.e2e.*",
+    "!src/**/__snapshots__",
+    "!src/**/fixtures"
+  ],
+  "types": "./src/index.ts",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lukstei/dsh-plugins.git",
+    "directory": "packages/dsh-scratch-dir"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown --config tsdown.config.ts --logLevel error",
+    "dev": "tsdown --config tsdown.config.ts --watch",
+    "check": "biome check --reporter=concise .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-test-module-mocks --test --test-reporter=dot",
+    "verify": "pnpm --silent run check && pnpm --silent run build && pnpm --silent run typecheck && pnpm --silent run test"
+  }
+}

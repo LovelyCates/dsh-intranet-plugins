@@ -1,0 +1,228 @@
+{
+  "formatVersion": 1,
+  "characterId": "offline-whale-musume",
+  "baseSize": 412,
+  "maxFrameWidth": 412,
+  "maxFrameHeight": 344,
+  "assetSource": {
+    "package": "dsh-whale-musume",
+    "version": "2.5.3",
+    "license": "MIT",
+    "repository": "https://github.com/Sutera-Diffusus/dsh-whale-musume",
+    "permission": "https://github.com/Sutera-Diffusus/dsh-whale-musume/issues/17"
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        "idle/1.webp",
+        "idle/2.webp",
+        "idle/3.webp",
+        "idle/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": true,
+      "source": "dsh-whale-state-idle-cute.webp"
+    },
+    "waiting": {
+      "frames": [
+        "waiting/1.webp",
+        "waiting/2.webp",
+        "waiting/3.webp",
+        "waiting/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": true,
+      "source": "dsh-whale-state-waiting.webp"
+    },
+    "thinking": {
+      "frames": [
+        "thinking/1.webp",
+        "thinking/2.webp",
+        "thinking/3.webp",
+        "thinking/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": true,
+      "source": "dsh-whale-state-thinking.webp"
+    },
+    "working": {
+      "frames": [
+        "working/1.webp",
+        "working/2.webp",
+        "working/3.webp",
+        "working/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": true,
+      "source": "dsh-whale-state-tool.webp"
+    },
+    "working_search": {
+      "frames": [
+        "working_search/1.webp",
+        "working_search/2.webp",
+        "working_search/3.webp",
+        "working_search/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": true,
+      "source": "dsh-whale-state-curious.webp"
+    },
+    "working_command": {
+      "frames": [
+        "working_command/1.webp",
+        "working_command/2.webp",
+        "working_command/3.webp",
+        "working_command/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": true,
+      "source": "dsh-whale-state-work-debug.webp"
+    },
+    "success": {
+      "frames": [
+        "success/1.webp",
+        "success/2.webp",
+        "success/3.webp",
+        "success/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": false,
+      "source": "dsh-whale-state-success.webp"
+    },
+    "error": {
+      "frames": [
+        "error/1.webp",
+        "error/2.webp",
+        "error/3.webp",
+        "error/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": false,
+      "source": "dsh-whale-state-failure.webp"
+    },
+    "dragging": {
+      "frames": [
+        "dragging/1.webp",
+        "dragging/2.webp",
+        "dragging/3.webp",
+        "dragging/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": true,
+      "source": "dsh-whale-state-pick-up.webp"
+    },
+    "dragging_release": {
+      "frames": [
+        "dragging_release/1.webp",
+        "dragging_release/2.webp",
+        "dragging_release/3.webp",
+        "dragging_release/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": false,
+      "source": "dsh-whale-state-tail-swing.webp"
+    },
+    "head_pat": {
+      "frames": [
+        "head_pat/1.webp",
+        "head_pat/2.webp",
+        "head_pat/3.webp",
+        "head_pat/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": false,
+      "source": "dsh-whale-state-react-head.webp"
+    },
+    "poke": {
+      "frames": [
+        "poke/1.webp",
+        "poke/2.webp",
+        "poke/3.webp",
+        "poke/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": false,
+      "source": "dsh-whale-state-react-belly.webp"
+    },
+    "tail": {
+      "frames": [
+        "tail/1.webp",
+        "tail/2.webp",
+        "tail/3.webp",
+        "tail/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": false,
+      "source": "dsh-whale-state-react-tail.webp"
+    },
+    "eat_token": {
+      "frames": [
+        "eat_token/1.webp",
+        "eat_token/2.webp",
+        "eat_token/3.webp",
+        "eat_token/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": false,
+      "source": "dsh-whale-state-eat.webp"
+    },
+    "idle_stretch": {
+      "frames": [
+        "idle_stretch/1.webp",
+        "idle_stretch/2.webp",
+        "idle_stretch/3.webp",
+        "idle_stretch/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": false,
+      "source": "dsh-whale-state-daily-stretch.webp"
+    },
+    "idle_yawn": {
+      "frames": [
+        "idle_yawn/1.webp",
+        "idle_yawn/2.webp",
+        "idle_yawn/3.webp",
+        "idle_yawn/4.webp"
+      ],
+      "frameMs": 190,
+      "loop": false,
+      "source": "dsh-whale-state-sleep.webp"
+    }
+  },
+  "stateMap": {
+    "IDLE": "idle",
+    "THINKING": "thinking",
+    "WORKING": "working",
+    "WAITING": "waiting",
+    "SUCCESS": "success",
+    "ERROR": "error",
+    "DISCONNECTED": "idle"
+  },
+  "workingActivityMap": {
+    "searching": "working_search",
+    "commanding": "working_command",
+    "editing": "working",
+    "testing": "working_command",
+    "using-tool": "working"
+  },
+  "idleMicroClips": [
+    "idle_stretch",
+    "idle_yawn",
+    "eat_token"
+  ],
+  "idleMicroIntervalsMs": {
+    "quiet": [
+      45000,
+      90000
+    ],
+    "normal": [
+      25000,
+      45000
+    ],
+    "lively": [
+      12000,
+      22000
+    ]
+  },
+  "interactionCooldownMs": 1200
+}

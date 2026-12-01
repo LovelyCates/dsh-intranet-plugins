@@ -1,0 +1,62 @@
+{
+  "name": "dsh-date-wrapper",
+  "version": "0.4.8",
+  "type": "module",
+  "description": "Minimal date line for the DeepSeek Harness runtime-context snapshot: 'Current date: 2026-09-08 Asia/Shanghai Tuesday' (46 chars, ~12 tokens) - a cordis host plugin, no dsh source changes, no PR required",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "time",
+    "date",
+    "context",
+    "timezone"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drscrewdriver/dsh-date-wrapper.git"
+  },
+  "homepage": "https://github.com/drscrewdriver/dsh-date-wrapper#readme",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "docs/",
+    "cordis.patch.yml",
+    "dsh.plugin.json",
+    "screenshots.json",
+    "README.md",
+    "README.*.md",
+    "INSTALL.md",
+    "INSTALL.*.md",
+    "CHANGELOG.md",
+    "CHANGELOG.*.md",
+    "HANDOVER.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-system-prompt": ">=0.1.0-rc.2 <0.3.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-system-prompt": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.1.0-rc.2 <0.3.0-0"
+  }
+}

@@ -1,0 +1,1128 @@
+[
+  {
+    "name": "@chaiyahang/dsh-scratchpad",
+    "category": "chat",
+    "upstream": "0.6.0",
+    "version": "0.6.0+intranet.1",
+    "archive": "chaiyahang-dsh-scratchpad-0.6.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-X+uhDwQPt/CUY4JJ3cJn+T601wroOQieDj+Ak6E3X3GAowXWOiqGUemqtmn/GyBC+aIiy8HlwPOyDxcVKBTn9Q==",
+    "sha256": "71023d652eba2a818550cb88caf47c7da4bc01c30e499ce607f2866cb8134afe",
+    "bundled": []
+  },
+  {
+    "name": "@jojonadam/dsh-api-contract",
+    "category": "testing",
+    "upstream": "0.1.1",
+    "version": "0.1.1+intranet.1",
+    "archive": "jojonadam-dsh-api-contract-0.1.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-e4WplCM5lvG9d/5DeRFj9qg6ofvFtO18lJyrRGs6SG+snAAZhcrdmdre/P3730KF5EVTpdYPHd0+PJfRC+dzJQ==",
+    "sha256": "71866d4411ea2aa7f58416e5569add215cfa04815d15e221aeb1f4850c97c048",
+    "bundled": []
+  },
+  {
+    "name": "@lanfeng97/dsh-skill-groups",
+    "category": "workflow",
+    "upstream": "0.1.11",
+    "version": "0.1.11+intranet.1",
+    "archive": "lanfeng97-dsh-skill-groups-0.1.11+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-uMe1UNs06pCkh7D3O3dNmUQC0e6x+ZUBHCaDvs4veNmefiubcWGYNeTwDkauyTk+CEnI3X+VmnGDHLiverqQIQ==",
+    "sha256": "8fb1697c082205ac7f0a15bc7ba2f62a4b56afee5ce9416e1a834f9dfdd77efc",
+    "bundled": []
+  },
+  {
+    "name": "@lihuu/dsh-skill-bundle",
+    "category": "workflow",
+    "upstream": "0.1.1",
+    "version": "0.1.1+intranet.1",
+    "archive": "lihuu-dsh-skill-bundle-0.1.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-5tBOqnSiBixYy01NQtzsUJRlb99iQ0Gmo1GsKlwf938hW6b8Vnc8YqD1/WYJ5/4WRi2LDpCqg9157uWN+4ysOA==",
+    "sha256": "6d5d4cd92660108a58d9174d1de890b94edd80ca60f8dacfd9d22e653c1711fb",
+    "bundled": [
+      "yaml"
+    ]
+  },
+  {
+    "name": "@linxin666/dsh-agents",
+    "category": "requirements",
+    "upstream": "0.4.21",
+    "version": "0.4.21+intranet.1",
+    "archive": "linxin666-dsh-agents-0.4.21+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-vf8FnBLHjkl2lljXC48tpFy9djf5hK0YddorFIQG8YMdzY6jfU6OILdXp3tNIm1XVUbOfm9dsHwcKLoF8w7xXw==",
+    "sha256": "b8a23a651ba89ba3c5cec5a8872cced19b6c70b71d3d157245d4e27c2b0ddb9a",
+    "bundled": []
+  },
+  {
+    "name": "@linxin666/dsh-client-ui-skill-explorer",
+    "category": "requirements",
+    "upstream": "0.4.21",
+    "version": "0.4.21+intranet.1",
+    "archive": "linxin666-dsh-client-ui-skill-explorer-0.4.21+intranet.1.tgz",
+    "license": "BSD-3-Clause",
+    "upstreamIntegrity": "sha512-jpKpGSZEd6CkY6v+PUF0ICvKHKnLX47yl/DUvCxrfwd26+MNA3v0eJefTZrC+NVFIjwU6i77XEohbQ8r6zIlvg==",
+    "sha256": "75bc61ed4920642bb6e8b2fcbc2943561e9707829b93c828a732a2790f0bf80e",
+    "bundled": []
+  },
+  {
+    "name": "@linxin666/dsh-client-ui-task-board",
+    "category": "testing",
+    "upstream": "0.4.21",
+    "version": "0.4.21+intranet.1",
+    "archive": "linxin666-dsh-client-ui-task-board-0.4.21+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-pYwEXGy0x47kD7/wD43AryH34Rl6XlyeDQA21tHYx8WqOPlKyzYxzR2sFA83rzprx7Nd61dykjUcQsVK5i96JQ==",
+    "sha256": "828584d218bb2de4897a84acd9af3d88f913f6b3b87799e8fec3e9091f58814e",
+    "bundled": [
+      "marked"
+    ]
+  },
+  {
+    "name": "@lukstei/dsh-client-favicon",
+    "category": "requirements",
+    "upstream": "0.2.2-rc.5.18",
+    "version": "0.2.2-rc.5.18+intranet.1",
+    "archive": "lukstei-dsh-client-favicon-0.2.2-rc.5.18+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-YPvO/xV5w3o45LXIbgCr6PxhLYDFgsMWPbKYmsnzXGw0uMx2B/x4Bo7UDRuC/qDw4QDj0gWaWixd2+WAJ9UuOw==",
+    "sha256": "16e084ae208c7949cc5f972400bcfedb09e92c4b3b6d422030c0e683d8ce821f",
+    "bundled": []
+  },
+  {
+    "name": "@lukstei/dsh-client-split-view",
+    "category": "requirements",
+    "upstream": "0.2.2-rc.5.18",
+    "version": "0.2.2-rc.5.18+intranet.1",
+    "archive": "lukstei-dsh-client-split-view-0.2.2-rc.5.18+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-z7aBq6azvUlX/cJshNZ5U69Q1/Ea/NTdEY+rPVs/tjhVal9MlYF7+i9kgWpapWrSwIki/iKPYaETbk/hDsUWUA==",
+    "sha256": "f437385dc090e0cd1424ec4b34bc6760d5da5fb346275759e5883dffb6d8f3e8",
+    "bundled": []
+  },
+  {
+    "name": "@lukstei/dsh-debug",
+    "category": "requirements",
+    "upstream": "0.2.2-rc.5.18",
+    "version": "0.2.2-rc.5.18+intranet.1",
+    "archive": "lukstei-dsh-debug-0.2.2-rc.5.18+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-YwkAUcbJsFuIMZYzjMKdqWc/VH6LDQcvEDkrWo+7VgYUoMT8LCMnEZk4zSvYTDjvPohXFFglNUNAtn/9TqoIMg==",
+    "sha256": "5af195759c372833e6810f99a4801c8d9515f43fb9a401a1495b3117d4050975",
+    "bundled": [
+      "zod"
+    ]
+  },
+  {
+    "name": "@lukstei/dsh-log",
+    "category": "requirements",
+    "upstream": "0.2.2-rc.5.18",
+    "version": "0.2.2-rc.5.18+intranet.1",
+    "archive": "lukstei-dsh-log-0.2.2-rc.5.18+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-ORyY6z3ClWszBcTHt33sGrr8Qz/30BSmCBRwq8tfC6GzQJG1rBn4bTb7qitZbSsSAogabSGxe4PQbQoEjcVNmA==",
+    "sha256": "e3d0f29a3ab81cd1fd2d7dc5307844bb08e588d3c547982185f85e269a20393a",
+    "bundled": []
+  },
+  {
+    "name": "@lukstei/dsh-scratch-dir",
+    "category": "requirements",
+    "upstream": "0.2.2-rc.5.18",
+    "version": "0.2.2-rc.5.18+intranet.1",
+    "archive": "lukstei-dsh-scratch-dir-0.2.2-rc.5.18+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-QGrUgTyTtZ8qDS6FRhESCD+9N/eqLN3f+vKNkrK7LhQEiFuIkwEeDQByVeK1omSvt3inp45pXjgllK/2m0hGUA==",
+    "sha256": "409dfda482a848dba1eaa3a75a0eeaf045d861bf409b1e79ffa0206f5135e59e",
+    "bundled": []
+  },
+  {
+    "name": "@lukstei/dsh-session-handoff",
+    "category": "requirements",
+    "upstream": "0.2.2-rc.5.18",
+    "version": "0.2.2-rc.5.18+intranet.1",
+    "archive": "lukstei-dsh-session-handoff-0.2.2-rc.5.18+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-IBemU1rn7pNbBUYtBnnLzr3thNZJjAgU55L5gqV+m6JYdz2Ze/lL8bKjOVBZiTrgV3TUx8pyGzpqfvFsk5klgw==",
+    "sha256": "11b9ae67e01c81771281d4f1a9aaa11a0b3eea2cad34fa21a7411b6602011832",
+    "bundled": []
+  },
+  {
+    "name": "@lukstei/dsh-yaml-workflow",
+    "category": "workflow",
+    "upstream": "0.2.2-rc.5.18",
+    "version": "0.2.2-rc.5.18+intranet.1",
+    "archive": "lukstei-dsh-yaml-workflow-0.2.2-rc.5.18+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-H7l0bzdYAgngCa8Y16zqWNHJHgGyKAvA4ZdhuKpbB+O5/hcyuVnoPcufq5e2V7JKtfdgxcEsts51OUjkqK0kOQ==",
+    "sha256": "4f3626506852abba5cb8670ea2e32498cdd5308198ed7551065412b11f7fedbd",
+    "bundled": [
+      "yaml",
+      "zod"
+    ]
+  },
+  {
+    "name": "@michengai/dsh-archive-manager",
+    "category": "requirements",
+    "upstream": "1.5.1",
+    "version": "1.5.1+intranet.1",
+    "archive": "michengai-dsh-archive-manager-1.5.1+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-yQflTR35foYk+QsexqQCcR6IYYjcHbuGg58V9QygLMkf0fvnkrkxuJd/LACE7rplUG/rx7R3+9TdeZQ2tSJLHg==",
+    "sha256": "b783f021c6821143a90e958ee6bb3cda5beb1208ec6cac5e211ccdf1c22b4a11",
+    "bundled": []
+  },
+  {
+    "name": "@michengai/dsh-code-review",
+    "category": "workflow",
+    "upstream": "1.0.17",
+    "version": "1.0.17+intranet.1",
+    "archive": "michengai-dsh-code-review-1.0.17+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-pCtRdCX5Yy+qin9WNesPg2qtOzf51B43fnfGr7/6jGVBdcuLGGLyLQGji+32PiUkWrJO988vqvyozmF010KiyA==",
+    "sha256": "1f4a3e67945f4c205c4092ab23a42e86ae36e0fbba564255fe011b863071a6e4",
+    "bundled": []
+  },
+  {
+    "name": "@michengai/dsh-skills-manager",
+    "category": "requirements",
+    "upstream": "1.5.7",
+    "version": "1.5.7+intranet.1",
+    "archive": "michengai-dsh-skills-manager-1.5.7+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-WORoqsiJyYCtoFKmc84qYMHORRxgD0qr8Xya/ki51CcDyHD/OUEMyUHompcwlQbckShAlZn8GhVy2gWcFD9EUg==",
+    "sha256": "278d784ee5d718e034be1f103929db55d156d1b44bf503622490336e43cb7400",
+    "bundled": []
+  },
+  {
+    "name": "@nanmicoder/dsh-agent-teams",
+    "category": "requirements",
+    "upstream": "0.1.32",
+    "version": "0.1.32+intranet.1",
+    "archive": "nanmicoder-dsh-agent-teams-0.1.32+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-jf+xjg0eWs1t83tKorgGu1SnXzuax1Qm9xpaZxzJVs9DhCyvMPOWRyOvlrf9IIr28DTUohtIHMUI1jCyG7lpow==",
+    "sha256": "bd70d912526d216dba87cca4098165c766f690edcf8382a987e4d0f38fc36f22",
+    "bundled": []
+  },
+  {
+    "name": "@ryuu-64/dsh-session-tools",
+    "category": "requirements",
+    "upstream": "0.10.1",
+    "version": "0.10.1+intranet.1",
+    "archive": "ryuu-64-dsh-session-tools-0.10.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-h0T+/xSagSOoGNvMG170uXRM3l7sKGkfuTo94+dr0MIJqFJiBB6pZ+PL9YqL38dhcCtwHkEUyOczc27QFTSPSg==",
+    "sha256": "659d045c211141fd4d247572cc56df7701530fce3cb3bf3810d3d5e283512420",
+    "bundled": [
+      "zod"
+    ]
+  },
+  {
+    "name": "brooks-lint",
+    "category": "testing",
+    "upstream": "2.1.0",
+    "version": "2.1.0+intranet.1",
+    "archive": "brooks-lint-2.1.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-nabIedpcfpZSWktTNOx3gHlazYrXgUJyNIzEUJVildTcZ0LosPupDcECVVLH+5G4gkqxthDbZlX190ReempFBg==",
+    "sha256": "76903b55bc46947cc9f81ca3689b716358e90dcfb8a46c7c5198b05fc89344cc",
+    "bundled": []
+  },
+  {
+    "name": "desk-rhythm-dsh",
+    "category": "companion",
+    "upstream": "1.0.1",
+    "version": "1.0.1+intranet.1",
+    "archive": "desk-rhythm-dsh-1.0.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-TWAhiGkEqKoSd9LPuAhjMHdEIbnx07QoZL8I9d0l7P1xBjflSDseagB8OkzpRCjfYdEpdRmyoeFPQWVThn9Qmg==",
+    "sha256": "725361468d9b4ff2ffa43add35766e9a8397aefd7d27f886e789046de68e3eeb",
+    "bundled": []
+  },
+  {
+    "name": "dsh-argp",
+    "category": "chat",
+    "upstream": "2.3.2",
+    "version": "2.3.2+intranet.1",
+    "archive": "dsh-argp-2.3.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-CBWIMFupMaVC6sXMDmjBljKa6gGa9wMSEyVFMDvMgZBzzpIqfq4g66jWnylcaRGAkHyo7h42DV4jl1+b6UHc+A==",
+    "sha256": "f9bd2f6ac6c4010dbc04f188181c919333cbf2f1fb88789b30fd7feb42746783",
+    "bundled": []
+  },
+  {
+    "name": "dsh-arrowkey-nav",
+    "category": "chat",
+    "upstream": "0.5.10",
+    "version": "0.5.10+intranet.1",
+    "archive": "dsh-arrowkey-nav-0.5.10+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-DPT7rWr1wyWFwnM69wX6cCpDZq1KQAouWKxdcrL8BNt4vR9evPPiGPUWaOmfSuD7HvEhkjdWfMsP0PgWKS4oNg==",
+    "sha256": "a26b34e27116359e4e621fd640123027c844134a9a486d255c438f4e47592dea",
+    "bundled": []
+  },
+  {
+    "name": "dsh-ascii-sharks",
+    "category": "chat",
+    "upstream": "1.0.3",
+    "version": "1.0.3+intranet.1",
+    "archive": "dsh-ascii-sharks-1.0.3+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-xysNuAiJjn5w3fHw5Om5lDkG/TH9k1DFqcf5Iw6EcnK26rLVzLSE7Kv+I/1EmylB2yi/bfivBfI0mpNEXliABw==",
+    "sha256": "ddbd15902af1775a12d54a5c1a4e5750a4f22901482d96ed8d8ce1d2ed0fc743",
+    "bundled": []
+  },
+  {
+    "name": "dsh-better-workspace",
+    "category": "chat",
+    "upstream": "0.47.1",
+    "version": "0.47.1+intranet.1",
+    "archive": "dsh-better-workspace-0.47.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-lZa1qtaL3U4iqlUzN8atv5RH1/CudguGFDE6eCEq00qafIVZvYun9aMO5rqJhWvNtTYnjLv/0A4WMZKQby/rkg==",
+    "sha256": "7f23ac9b089694cd7842b671937e760be2c3a645c5e43f6487d302a8d69613b1",
+    "bundled": []
+  },
+  {
+    "name": "dsh-character-cards",
+    "category": "companion",
+    "upstream": "0.1.0",
+    "version": "0.1.0+intranet.1",
+    "archive": "dsh-character-cards-0.1.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-cg6lFo/AIi/TAoR5+Vfy4OzIaOaScchkRT0y8mKsdsXHvualmFUNi1G0oVLbtnunquU9RT3nPVoGyuOrVq9VIw==",
+    "sha256": "2c82fa69624459f6b1b406440fa20e2c0cb99dd347c7501579faa06612bc5e92",
+    "bundled": []
+  },
+  {
+    "name": "dsh-chat-search",
+    "category": "chat",
+    "upstream": "1.2.8",
+    "version": "1.2.8+intranet.1",
+    "archive": "dsh-chat-search-1.2.8+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-CN6Zot6IlfaymjLjxPw22p1c6nBhlcv8+BaZC/kGgDcEyw/W2gPqMBxKM14VUvb+0Gm7/X7viKN4HQH6VB1DQQ==",
+    "sha256": "5343b9e5e0d01e8b3dccabaadbb79a8e46c192d8be81a2b6d17ea91280de8245",
+    "bundled": []
+  },
+  {
+    "name": "dsh-chat-tree",
+    "category": "testing",
+    "upstream": "0.2.2",
+    "version": "0.2.2+intranet.1",
+    "archive": "dsh-chat-tree-0.2.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-OXVGD9uaPFt1Ijr5JNe6RffgmatS261KN0cK7kotlGifNL1N0iRd1K4mjmh6lNhx222wCj81vDI6cXTrFZjNgw==",
+    "sha256": "8f80a01e56f651357e5643e3005e3980b6ffa2bf9576531e7603e4fc43fd61d6",
+    "bundled": []
+  },
+  {
+    "name": "dsh-citelint",
+    "category": "testing",
+    "upstream": "0.1.5",
+    "version": "0.1.5+intranet.1",
+    "archive": "dsh-citelint-0.1.5+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-juFhtrt++45NJjGnH8RtSDBGl419CF02GyZusXnkiLi0rYvqy93L6I6sfucBaKXfU8HonWTbz6ZWUORGH+owQg==",
+    "sha256": "0faa4f7253f8c12a3b777b6758b49e63840532fe9d4b5665fe42976d61651897",
+    "bundled": []
+  },
+  {
+    "name": "dsh-claude-style",
+    "category": "chat",
+    "upstream": "0.2.2",
+    "version": "0.2.2+intranet.1",
+    "archive": "dsh-claude-style-0.2.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-dy0z+/mc9Kh9K8X/s1oEGMmLiFLaDeeDy147H8S9Ztj5WshxH7UsiyYrFygu1WAWCptR9pTHrE4SLEm06+vs/g==",
+    "sha256": "7ad9c940290eda71ee846a5fc60735d18d7f1c85645f8866827ad62fc14c9181",
+    "bundled": []
+  },
+  {
+    "name": "dsh-composer-history",
+    "category": "chat",
+    "upstream": "0.8.19",
+    "version": "0.8.19+intranet.1",
+    "archive": "dsh-composer-history-0.8.19+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-S6FCd2jwuz+Z25uH/kxVdr1Nzvwx7OxN3gBZwzHqH6SrNhyxxUDjpyWnPNgmYseMtvrQmxvT4NnoK4wpboN1Vw==",
+    "sha256": "00bacd2ce17713e2910f63ce21d9a88a2d68cbb8e9fdb694798235e8611cdd92",
+    "bundled": []
+  },
+  {
+    "name": "dsh-composer-live",
+    "category": "chat",
+    "upstream": "0.5.2",
+    "version": "0.5.2+intranet.1",
+    "archive": "dsh-composer-live-0.5.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-3zjSPr4TrbBG+Yls7gGdDP63s1YivnLJuDvMWqFJcrtdkwV60aM2g5N3vUh/N2QyIBv44byWs1722kVSCEmBGg==",
+    "sha256": "ae363b570b36f896bddda73055251a723c5f6f9660c3e615c5b7e94b3e3a771c",
+    "bundled": []
+  },
+  {
+    "name": "dsh-csv-analyst",
+    "category": "productivity",
+    "upstream": "0.1.1",
+    "version": "0.1.1+intranet.1",
+    "archive": "dsh-csv-analyst-0.1.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-wzWEgLMimrc0fHlfPn2v/asbVb1NeSTKDtoh7X9S5DMo9Nkr7JvmplSLYg6mxA605lQ9A/4Gqhk8cdkPmH1bAw==",
+    "sha256": "d9d8fd3b0524b3615332c7766ed8dc923e7e712a032cd37abc31af5260cb2cd0",
+    "bundled": [
+      "decimal.js",
+      "papaparse"
+    ]
+  },
+  {
+    "name": "dsh-dafeiyu",
+    "category": "companion",
+    "upstream": "0.1.23",
+    "version": "0.1.23+intranet.1",
+    "archive": "dsh-dafeiyu-0.1.23+intranet.1.tgz",
+    "license": "SEE LICENSE IN ASSET_LICENSE.md",
+    "upstreamIntegrity": "sha512-TIgOgON+n0BCQu2BIm7ndqNHa1Xa5tBq8eNivZuF+hG8yzbnixaoNfUfGtT9sVLgSJ+1Q81Rjq0P9/vouG2t2g==",
+    "sha256": "42edad7f409dc04a0f314e33929514503b66ff004ace1274cd14f8a10a8c0b3e",
+    "bundled": [
+      "@deepseek-ai/cosmokit",
+      "@deepseek-ai/schemastery",
+      "@standard-schema/spec"
+    ]
+  },
+  {
+    "name": "dsh-data-quality",
+    "category": "testing",
+    "upstream": "0.3.30",
+    "version": "0.3.30+intranet.1",
+    "archive": "dsh-data-quality-0.3.30+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-/UmMSnQ0f1FlvmzlRdfBru7l79YQ6go03+1hbolS1jKDiWMBe/whWTdk2yw0aCcQ1Pxx1QKVzTMYfb2uEV3p1A==",
+    "sha256": "320650b02b88a62e3886dcf7ff03ece8f9a39cd61ebea7b2b336a05062198043",
+    "bundled": [
+      "zod"
+    ]
+  },
+  {
+    "name": "dsh-date-wrapper",
+    "category": "chat",
+    "upstream": "0.4.8",
+    "version": "0.4.8+intranet.1",
+    "archive": "dsh-date-wrapper-0.4.8+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-U2hjHBnC8a0s/XPMtsbqxRL2QFkjl2L0ixiOUKScdtkqojhJNPj3uK4JxS1tQAUEN9Dw70v4H8+auMmwzQtVNw==",
+    "sha256": "d4bea11c5594439e552efcd9b270be5f5b2dd50dddf5acbfd6849b4f3b5caa59",
+    "bundled": []
+  },
+  {
+    "name": "dsh-dream-skin",
+    "category": "chat",
+    "upstream": "11.29.0",
+    "version": "11.29.0+intranet.1",
+    "archive": "dsh-dream-skin-11.29.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-YD8dACxmUKf/qWcQwkyibToibs0phkUoLSqET0Y7xzvCZS4sjM9cxSzDyvFpaYFBV4Veo1kNfNB3ddRzfnXAVw==",
+    "sha256": "24a5b464bb3d356deafe4e22be7c0b60b317ee03e9707c25bf6651685ab1eb53",
+    "bundled": []
+  },
+  {
+    "name": "dsh-edit-diff",
+    "category": "testing",
+    "upstream": "0.4.5",
+    "version": "0.4.5+intranet.1",
+    "archive": "dsh-edit-diff-0.4.5+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-M6Tp+fZ8C41Ogn1BarpDE8wUuPHZnc2EKSfCRr0mfa2n8bpG5lMF/VJeOgT4V0ne81cqdxMiLPOjVXOYylwDMQ==",
+    "sha256": "e6efd05242d0df96f37774432088d509514ffaba03348fd291ab2505805cb317",
+    "bundled": []
+  },
+  {
+    "name": "dsh-english-gym",
+    "category": "chat",
+    "upstream": "0.9.6",
+    "version": "0.9.6+intranet.1",
+    "archive": "dsh-english-gym-0.9.6+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-ihqWEnEGylEDCTaUDmwH09eDVdFRG+zFdSTaE+Esy96its3v3uxs/EPOYnMSjn9x41mhhZCqeQlWeyj3Pr1kbw==",
+    "sha256": "99abccbde0ae4def9a751ff014bebec9c9961f8006871312f54a2dc84c3ef34a",
+    "bundled": []
+  },
+  {
+    "name": "dsh-everforest",
+    "category": "chat",
+    "upstream": "1.7.2",
+    "version": "1.7.2+intranet.1",
+    "archive": "dsh-everforest-1.7.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-egdZ8kPi+99kRSLazKzmW13+iChpadxKw+66RMiQF11r1gqqcfzMDpQGJfl1HaIdWAN3Re0BvHQ08qr+aqWVRw==",
+    "sha256": "52ed9d5ef534d7364eb3a92c6132d5faa0f87e58224ca684cf70cdd2380aaf1f",
+    "bundled": []
+  },
+  {
+    "name": "dsh-fish-mood",
+    "category": "companion",
+    "upstream": "0.1.0",
+    "version": "0.1.0+intranet.1",
+    "archive": "dsh-fish-mood-0.1.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-vFrNPvAw2GWwoz8Ao00UmvjP8JXn+KqfGKHLopJZY6Q7DZNSGIxpnqeLXLv2HlKauJ6IPCaZvfRsODO0v2j19Q==",
+    "sha256": "71e62807c86289ec88cde57f264a64cfc85b012a27aa970f68a0739b42fe5c43",
+    "bundled": []
+  },
+  {
+    "name": "dsh-global-todo",
+    "category": "testing",
+    "upstream": "0.23.3",
+    "version": "0.23.3+intranet.1",
+    "archive": "dsh-global-todo-0.23.3+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-bJhbqZyNWXArtvCdNHchw0uUc1whYOarpeaGYkwtnObmJ/stXApiHuAGsDkgfXVCzjyBAMy5KXpaudaeE/zDoA==",
+    "sha256": "d061b3bad10cf00c9e076cc7e038b1d9e012b4023c959928f564e36284af5943",
+    "bundled": []
+  },
+  {
+    "name": "dsh-if",
+    "category": "chat",
+    "upstream": "0.5.1",
+    "version": "0.5.1+intranet.1",
+    "archive": "dsh-if-0.5.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-MNW7A0BxEdXn5xGPlF1yQACbG0XbHIeOIumm0jASWUCPpbhtAUkRoJS2jr1bXiR02y+9y8k/ykHWY4G/WeMhPA==",
+    "sha256": "b11e36dab5be0ac7c24ecb2835c4606a2263e405fcabd2308e0c1e429c1b96fb",
+    "bundled": []
+  },
+  {
+    "name": "dsh-islands-ui",
+    "category": "chat",
+    "upstream": "1.3.0",
+    "version": "1.3.0+intranet.1",
+    "archive": "dsh-islands-ui-1.3.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-yzkV/0ARdzfQond3f5NW9qmo8puvkNfuy2On4rntwQYHQUidaU6kJp9bc5F7YSx0RjkhieXuhmI2MN02J/LGmg==",
+    "sha256": "1919529cff4aad9252008711f2cf10b546bd22e4b44fe4cca828df2bc103180e",
+    "bundled": []
+  },
+  {
+    "name": "dsh-json-tree-preview",
+    "category": "testing",
+    "upstream": "1.4.3",
+    "version": "1.4.3+intranet.1",
+    "archive": "dsh-json-tree-preview-1.4.3+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-laPeE2vXnVlP2z5yxUdNNcNNZ/TqXAmPfDph0NmAeXraUFIVqfSz6NRwn63wdWpQtqofWpmICk4oK1ZHmHf8sw==",
+    "sha256": "53f97a7babf553ecd911608710d3b283f952cc0992ee6dd972ac406fb1a5cfa9",
+    "bundled": []
+  },
+  {
+    "name": "dsh-markdown-bubble",
+    "category": "testing",
+    "upstream": "0.2.1",
+    "version": "0.2.1+intranet.1",
+    "archive": "dsh-markdown-bubble-0.2.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-4xHn/hXZTDjuVsQXsIoIlAHXCWOoJ8DEE1KNbXe+lfTTBqhU0eD3rgORiKVOUPk710GO/Mw9uTTG3nzmyIvHQQ==",
+    "sha256": "96d84439268f688dcce09172d63b43a9faee67a7cbc44da0b3da49605847f194",
+    "bundled": []
+  },
+  {
+    "name": "dsh-markdown-code-style",
+    "category": "testing",
+    "upstream": "0.0.1",
+    "version": "0.0.1+intranet.1",
+    "archive": "dsh-markdown-code-style-0.0.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-VBKnVS7P9L4vqiePtzR0SXBG6Uwjfv3D2fj836glEp7l0GFXi2NAzYJIFsxZ64nITidCri1kCmzaOJRdG/qqxQ==",
+    "sha256": "9e00c6f02bcc91cd2abe71f4ef647e1bf4f1d14bb595bb913373abb95ddf1525",
+    "bundled": []
+  },
+  {
+    "name": "dsh-novel-forge",
+    "category": "chat",
+    "upstream": "1.11.1",
+    "version": "1.11.1+intranet.1",
+    "archive": "dsh-novel-forge-1.11.1+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-lCI9jml/ghdx/pRBNgqsjPXETq7RYInjgUmiyF09H48RFTKHeCHZEMrHuhSMSe9YwNTLyaIYUdl53Xh5qKcAaA==",
+    "sha256": "41e0c880716dcc8df254db41dac5ceac55bf9072bfe857c41b550844b9e9ba65",
+    "bundled": []
+  },
+  {
+    "name": "dsh-novel-quality-analyzer",
+    "category": "testing",
+    "upstream": "1.1.1",
+    "version": "1.1.1+intranet.1",
+    "archive": "dsh-novel-quality-analyzer-1.1.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-jrkOpnessDnyK1/k2uhqVtObN0Xj3S5TVSh25ncc0BHaCWL2OlEqCdBp8ToANvmozmu+crimHqHEHaZNs4KMvg==",
+    "sha256": "f481f80c97f4a46398ca870c9d6ec0b645d4474d2b2c7f1fd4cc3e90863ae32d",
+    "bundled": []
+  },
+  {
+    "name": "dsh-numberlint",
+    "category": "testing",
+    "upstream": "0.1.4",
+    "version": "0.1.4+intranet.1",
+    "archive": "dsh-numberlint-0.1.4+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-RMx9hCKoTAvkisno1LaOjxP+a6GOHhQPAzeMGWNjfAaXKllXX/bxeUyppkr7lOzOORGeKDTMfsyKWNsbg5amjw==",
+    "sha256": "b5bad0a463d7beacba1d506f988a3417af9fed40608f0d6d452579274ea7deff",
+    "bundled": []
+  },
+  {
+    "name": "dsh-office-tools",
+    "category": "productivity",
+    "upstream": "1.0.9",
+    "version": "1.0.9+intranet.1",
+    "archive": "dsh-office-tools-1.0.9+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-925OR4geIE8a5hY+Za6Kqih22jkOrqT9dmuWWXMlLhXD/4nXY03Gf2LQB2tM6WE3fZyqLQLWyvBa80sXyVu0bg==",
+    "sha256": "a948066edc17612d52d7c982e4109492ac4836226da394988a05360216748be5",
+    "bundled": []
+  },
+  {
+    "name": "dsh-outline-lint",
+    "category": "productivity",
+    "upstream": "0.1.6",
+    "version": "0.1.6+intranet.1",
+    "archive": "dsh-outline-lint-0.1.6+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-EXCzQK6ojjIjhltM2CoLlf7HmPxn/egch8P6DgnuSiEKvtiBZNWFjBiuZjouAx44toNGlsx5taYJzysDUtgDCQ==",
+    "sha256": "a5814782232d3a6cc7fdfc7a0aaa936c08b6285ee0863658a1254a3d487a59b2",
+    "bundled": []
+  },
+  {
+    "name": "dsh-paste-dock",
+    "category": "spotlight",
+    "upstream": "0.2.3",
+    "version": "0.2.3+intranet.1",
+    "archive": "dsh-paste-dock-0.2.3+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-S0MMu9SkJlQQw69dJB5U8M3WW01usL9ZLCK15c1uOl7V0XdMi9HxzuHbhK9eWC8l6q86GN00jcew+dUxhGF0Ow==",
+    "sha256": "2f24d1edaf1297a2a1af40bad4745d8abc1222d228d161305a3a741fffea74a0",
+    "bundled": [
+      "zod"
+    ]
+  },
+  {
+    "name": "dsh-patch-edit-plus",
+    "category": "testing",
+    "upstream": "0.4.13",
+    "version": "0.4.13+intranet.1",
+    "archive": "dsh-patch-edit-plus-0.4.13+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-URq/4u05pygBW1gt7y8KQlDbphXP2r+ke3HNgjjJYSCp9bJ1fzW2NGwAf9idOmA7viAkafdHQv3BbU7FrVUguA==",
+    "sha256": "8f15f6f1f38b0643fe8fd03b32d6cc85047f13ee4159b885d0abf09718e10f9d",
+    "bundled": []
+  },
+  {
+    "name": "dsh-pim-lint",
+    "category": "testing",
+    "upstream": "0.2.2",
+    "version": "0.2.2+intranet.1",
+    "archive": "dsh-pim-lint-0.2.2+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-SGU0huCi+uqi06j2dodiJ8bZVORiSrouMrq0skLCcicpW9qLfpYLI9NTLJ4IgMK+PTuBRFuu4vZYLZoFUmzXow==",
+    "sha256": "553fe6689a39e956bf7eeef53c490c7cbaa26a98b3fbff8dcfae9a36ccb70be2",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plain-talk",
+    "category": "chat",
+    "upstream": "0.1.20",
+    "version": "0.1.20+intranet.1",
+    "archive": "dsh-plain-talk-0.1.20+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-AnLaizQ7dP+jMjjQDZne7DR1VAvSlOW8wR4xm9sDhlpDqnoufKAi4qxb/WsOck+ublNi0GtoPH+Ekv4PXqrbnQ==",
+    "sha256": "480e79f0cfcb670aa465f3ff9c2465324108a6aff2c90dd208266fd0eb12853c",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plan-note",
+    "category": "requirements",
+    "upstream": "0.1.2",
+    "version": "0.1.2+intranet.1",
+    "archive": "dsh-plan-note-0.1.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-N84HXkQcKtLUaksDOzM2k+k23sDAVketJEPSjvii2PCmwSMDZYV90nsrpFq8q34XN98p5j93DopIUlAREanErw==",
+    "sha256": "54739ad1f1e00e85e5df0807ad920c12e666e8a3e857d4a30e781d509ecb60be",
+    "bundled": []
+  },
+  {
+    "name": "dsh-planning-with-files",
+    "category": "workflow",
+    "upstream": "1.0.1",
+    "version": "1.0.1+intranet.1",
+    "archive": "dsh-planning-with-files-1.0.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-69zUHl8MTiYy/OiDQoduw7Xr95KZ8JdsELAqD3h7877gwucdLmtP8i1dSzTprVGm7prNYwIVl4jKbD/0cx0IoQ==",
+    "sha256": "80cf137e9a1233e3d4aa48758174ba09d93bdb4a0506fdc7537f30219c6e985b",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plugin-2048",
+    "category": "companion",
+    "upstream": "0.5.2",
+    "version": "0.5.2+intranet.1",
+    "archive": "dsh-plugin-2048-0.5.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-lTQx+bqjGu3cjL88YxndOBmMAObT9FF9NCj36BredvnDRjIuorxhuZxDmsD4+O1jVZoQ61NYscOMrDNeBMoF4Q==",
+    "sha256": "d64173cc6e78dc03e61fbcd7019fc6116d588a781c6463fefb6d4519407f0c2d",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plugin-bilingual-readme",
+    "category": "testing",
+    "upstream": "0.1.0",
+    "version": "0.1.0+intranet.1",
+    "archive": "dsh-plugin-bilingual-readme-0.1.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-/2Hfc00sTFW7e9ZVO6cfKIObNPx5ocBJo9m3pu4sabFmMwe5hkqxXErshL2BgDG+Ru2yc3Na853ax60ff+uCvA==",
+    "sha256": "b6a99da90a216b46d1f992eda4174e088ade7d3003bfac79ffcb26279e1c254e",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plugin-fact-vault",
+    "category": "productivity",
+    "upstream": "0.1.0",
+    "version": "0.1.0+intranet.1",
+    "archive": "dsh-plugin-fact-vault-0.1.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-2NSZ3fBCrf3JiEIlGIipzR2gRxYQfvt+QrF8xohvst5aEQswzIJENYylg1kdbUsCnQMxHRXw2sW6HXS0ih0aiA==",
+    "sha256": "063492867d926ca6430ed7c848e12096ad7286ca20dd40272a0555a2b75b5eab",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plugin-highlight-notes",
+    "category": "productivity",
+    "upstream": "0.2.0",
+    "version": "0.2.0+intranet.1",
+    "archive": "dsh-plugin-highlight-notes-0.2.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-EVYJOJBAc74ays/FESL95G9TS96CPnY4R+j4XqBmudc/wXNnkUgcN3nfsdiboVOrIKpS6GEuwLO7cDa6LvKPpQ==",
+    "sha256": "165a44f9b1fd9c06b70e83c4fcf4e3b236b25e1304e17116e7b9c85d1e59ef21",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plugin-mermaid-gb-svg",
+    "category": "productivity",
+    "upstream": "0.1.5",
+    "version": "0.1.5+intranet.1",
+    "archive": "dsh-plugin-mermaid-gb-svg-0.1.5+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-hZRSXWNw6xPLcJnqI2xwv2+xuoq/b55bAxge3iueo/XMFJELK1WsGXkpmXBNMzW9qqIvReL+CybUJapVOexE5g==",
+    "sha256": "4732049e895a32a93d7bccadb58d93207b4afd8336a4701c56bce3e734acceea",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plugin-message-history",
+    "category": "productivity",
+    "upstream": "1.0.6",
+    "version": "1.0.6+intranet.1",
+    "archive": "dsh-plugin-message-history-1.0.6+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-QKn0vz7nap+IB2kwKs4RKkx01qG8wVhMhHmceTGaHikAmXfi8WGieUQQihL+rbw9DopJtXz4CRzCjs9gDgqSwA==",
+    "sha256": "697dda8c6e1629e0cf33b60313193b6a9d72caf1c373c48dc34431ac860252c9",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plugin-session-archive",
+    "category": "productivity",
+    "upstream": "0.1.2",
+    "version": "0.1.2+intranet.1",
+    "archive": "dsh-plugin-session-archive-0.1.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-01w3YdVitXYP3AvzuUAEayKErCv5INncfG6P2yG/6Z2bUPeGQCfAMkYqJkCpBPH8nX/Wa6jZgi1nrN1SrOpzOQ==",
+    "sha256": "203e5eb9db66cb71bbe9321b84576b74d7d4e7ce347216d38de84c526c046f2e",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plugin-share",
+    "category": "companion",
+    "upstream": "0.2.5",
+    "version": "0.2.5+intranet.1",
+    "archive": "dsh-plugin-share-0.2.5+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-IU5/2xRyDBTyRs642D6qO+lOtRSYshhqpdndaN5MmUk4Dw/1fu90mU8sAGDlMcK6HhyUT1xTdVGrhJ1UN+FSrw==",
+    "sha256": "42d61adfe699285bc595c47eb941268601de4b5d08c75f473543d94bd1a7ee0f",
+    "bundled": []
+  },
+  {
+    "name": "dsh-plugin-smooth-stream",
+    "category": "chat",
+    "upstream": "1.6.7",
+    "version": "1.6.7+intranet.1",
+    "archive": "dsh-plugin-smooth-stream-1.6.7+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-UZReqWkc0qley3yZonffJYuSaGhiaZoAvJlLAOBsugt1vOfX9nEGS92va7ERCev0xCYeHWP66RS7+8Swp33TjA==",
+    "sha256": "6c3bf8de77c92c0dcb6fff4a35ef1ef0d7ff12150dd2861bcf779a7e6661064f",
+    "bundled": []
+  },
+  {
+    "name": "dsh-pomodoro-box",
+    "category": "companion",
+    "upstream": "1.2.4",
+    "version": "1.2.4+intranet.1",
+    "archive": "dsh-pomodoro-box-1.2.4+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-1BW0ZmORNJyU9aGYWowUWYhUMJjI12R4r/d2y8N0AEYZmK+Uph8omUSNnuQpzpcPWFnmlwlvH7dJJhxYfGMATA==",
+    "sha256": "581702ed2f77b76a28905b365f1af728d2bfef7bf6c4af796c6244fdc753b801",
+    "bundled": []
+  },
+  {
+    "name": "dsh-pomodoro-pet",
+    "category": "companion",
+    "upstream": "0.10.0",
+    "version": "0.10.0+intranet.1",
+    "archive": "dsh-pomodoro-pet-0.10.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-Cbwt6FU6SxLCiXUMRVMzQkmSZ9llY8SAMZHce8BBJmIB5OnKnnR1dEqtzfbKvo50WGzUgz0Jqf219VAfJrZvag==",
+    "sha256": "6fb0ac71490762a7b6c835bde61d565b681b3b1ab3c6d512fd8d89d8e00a429e",
+    "bundled": []
+  },
+  {
+    "name": "dsh-preset-doctor",
+    "category": "spotlight",
+    "upstream": "0.9.7",
+    "version": "0.9.7+intranet.1",
+    "archive": "dsh-preset-doctor-0.9.7+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-3sNR2PsMOk4OjNu0K9sBFcJh9RTyxANnQAPXMi9StlPxuYOSD4KHu6WALokYDCBWQC6tkCvTxOLoKyAwVbtNXQ==",
+    "sha256": "bb89c36efb325167b26a8483f3f25ec007ac0e3de6ec1bbc79628e665870a321",
+    "bundled": [
+      "yaml"
+    ]
+  },
+  {
+    "name": "dsh-prompt-clarifier",
+    "category": "requirements",
+    "upstream": "0.3.6",
+    "version": "0.3.6+intranet.1",
+    "archive": "dsh-prompt-clarifier-0.3.6+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-D88CxWtw6HCE8Gll9Zdco4fiw60xiW8So9JZ1mZpxDKV6AHLNk0mtHJ6Zedr+58Yoyxan9fuN+ZtLRHn5pFGrg==",
+    "sha256": "bc7a423656a8012d05c1481dd9b0612a96da9bbd4ed2a7796e23536c5cbbf53f",
+    "bundled": []
+  },
+  {
+    "name": "dsh-prompt-history",
+    "category": "workflow",
+    "upstream": "1.13.4",
+    "version": "1.13.4+intranet.1",
+    "archive": "dsh-prompt-history-1.13.4+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-Pmr7b3G/OdY9puvOLOc+1JLH4tev++5tgULofjjuY6cZtVWXKQkOvSB4MUe67lyjk1G9pqzlPU+wTZlAvdvkmg==",
+    "sha256": "c399cce78d2c2b40b50925c94db8b5463944c0dd3a01b7f3d008acc9e9671b24",
+    "bundled": []
+  },
+  {
+    "name": "dsh-prompt-snippets",
+    "category": "workflow",
+    "upstream": "1.5.0",
+    "version": "1.5.0+intranet.1",
+    "archive": "dsh-prompt-snippets-1.5.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-sdPUMScMaOD+sWkNK1Jf04moxgz0wfPsnE1ObF19X8A1s7U/7bHhB/GfnY0C837aJDdK7k7AD/mTrQCRfikDsw==",
+    "sha256": "405a1c3766633aa5fb0334995877dd37c0627e3468710c42df5e18a7e17c2281",
+    "bundled": []
+  },
+  {
+    "name": "dsh-quick-replies",
+    "category": "chat",
+    "upstream": "0.1.25",
+    "version": "0.1.25+intranet.1",
+    "archive": "dsh-quick-replies-0.1.25+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-gi9M3R3M1eI+nko/yEhmYBN0A0id8+eqyGTtnt37IrCy+jCvJJTMyAlO4d0rUJOgt+96Qt1UA5ExT4tXDIS4+w==",
+    "sha256": "344722f74d55805e4120e9309674b9abe33d7136828ca7372492b5084888e7b0",
+    "bundled": []
+  },
+  {
+    "name": "dsh-readme-polish",
+    "category": "testing",
+    "upstream": "0.1.2",
+    "version": "0.1.2+intranet.1",
+    "archive": "dsh-readme-polish-0.1.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-7s0OdkY674C6Pz+f0TPpNYnZtAJmog39phpvWNYWMAhsEIfX0OzD/MIvIDsc+y+3QpGwgdWYAuyjU64e7lW1hA==",
+    "sha256": "c97a87ca213051c62bee5564175908d08b0df875a45d457d1f1c1f21287de00f",
+    "bundled": []
+  },
+  {
+    "name": "dsh-repo-scanner",
+    "category": "testing",
+    "upstream": "0.1.3",
+    "version": "0.1.3+intranet.1",
+    "archive": "dsh-repo-scanner-0.1.3+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-GEifA5aQXLIaXpehgdy19OmFM0lOmspWr3Wce7PhbLsxgwnkrQxJfwYeRjyfmFDAqkpbbGIhglB0ipOcxphjMw==",
+    "sha256": "2cb64dc4e96347ac72709f23fbaf096b27bdacffd7d10206acf91abcdfc72763",
+    "bundled": []
+  },
+  {
+    "name": "dsh-requirement-review",
+    "category": "requirements",
+    "upstream": "0.1.1",
+    "version": "0.1.1+intranet.1",
+    "archive": "dsh-requirement-review-0.1.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-ylbBRX45ka++khZjJ4dOF0yRboE43QDH2nf5QASbZ5nLyvSnEnbnbnzrsl6GxrtcehywtvPL0XJPhFnU8MO+NA==",
+    "sha256": "15addbf102cebd5de7994a008bfe73101d25ca4997d8a76cf9545500e8473cb1",
+    "bundled": []
+  },
+  {
+    "name": "dsh-session-clock",
+    "category": "chat",
+    "upstream": "0.1.2",
+    "version": "0.1.2+intranet.1",
+    "archive": "dsh-session-clock-0.1.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-8xeGBqudv9bWpyzdgRtpAYEOzRNyvkki7qMdN+nIimbE2EiGshWpYQ+aBCtLh5RiNX5b80vrCEKP4vJHkwbMJw==",
+    "sha256": "defff2899129d533a71faca2230f25ce7ddf265b9bd9f6a987b85917f4806393",
+    "bundled": []
+  },
+  {
+    "name": "dsh-session-export",
+    "category": "chat",
+    "upstream": "1.11.2",
+    "version": "1.11.2+intranet.1",
+    "archive": "dsh-session-export-1.11.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-nl2IQziYLF5iy7xGoxn/RGPJwuEPBahjCCSPbOXnVbyq1x2f7A84wq0ohInYvN7hNSSB+hyDFiKVtEqsC05sHQ==",
+    "sha256": "8deb89de59d6e8fdc53dcd6c26abf00824f022847592cfb15036bb0434a227f1",
+    "bundled": []
+  },
+  {
+    "name": "dsh-session-insights",
+    "category": "requirements",
+    "upstream": "0.8.3",
+    "version": "0.8.3+intranet.1",
+    "archive": "dsh-session-insights-0.8.3+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-Z05eFE48wVoq3t1EjE3XdvEG+kg05qVjiA2n2Gep0itMihkp/2CABo/F11l5TTlVFU8Gi2E6sDyIVoAoBdxr7A==",
+    "sha256": "b982cbf24b7dfd3438cfe50d0f7e0fe40c505bf103a0c3e7c0067a1a888b35c5",
+    "bundled": []
+  },
+  {
+    "name": "dsh-session-title-stamp",
+    "category": "chat",
+    "upstream": "0.9.1",
+    "version": "0.9.1+intranet.1",
+    "archive": "dsh-session-title-stamp-0.9.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-jgXXtBs3EaZhS2c6L7yZuTfgmNL5YZhNGF5dL9wzqagg+6wNUoyXI4hTVTXTJsJRSlJmW1VvB+VR0tLiwt9+cw==",
+    "sha256": "7b2dbbc6db834682d28ce048ba1d8301a2d4d32402b8b4822f020b92884e996b",
+    "bundled": []
+  },
+  {
+    "name": "dsh-sidebar-fold",
+    "category": "chat",
+    "upstream": "0.1.22",
+    "version": "0.1.22+intranet.1",
+    "archive": "dsh-sidebar-fold-0.1.22+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-FQ+c/g1Wh+1jKVoKkJ0hgI9aOSCvCYTKNHIbcn1VjWy/Dn6s4H+YLSlwtLLuRB5/Btc20B2Wb1ECLaHtiSnlhg==",
+    "sha256": "345d6f1f3597e22fd1549c07a1ff6292299ebd1eaa00901a9dfbd95796daf86e",
+    "bundled": []
+  },
+  {
+    "name": "dsh-skill-eval",
+    "category": "workflow",
+    "upstream": "1.26.0",
+    "version": "1.26.0+intranet.1",
+    "archive": "dsh-skill-eval-1.26.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-7AKjfzSe+NmC6mU67pO+wjj7r5r+C37OieLsNmuzT/WB78Hf4svHOLEtqgqFGIspJ9DDUXNfr9a3WgbRcnnf4w==",
+    "sha256": "469b8d097da114c76faaac754acaf7552dc194662927894fbc3cce200797e1af",
+    "bundled": []
+  },
+  {
+    "name": "dsh-skill-manage",
+    "category": "workflow",
+    "upstream": "0.2.2",
+    "version": "0.2.2+intranet.1",
+    "archive": "dsh-skill-manage-0.2.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-wIAMIIvJS4fYxUQj5wRA0TJfUw7lInVr0bk3RAXY4khOWxpslECNUNwIAtVxtAexNIzUEbo0LVBWjzvOnjJi/A==",
+    "sha256": "ca4cb80d3680bb88519bc93385340dc1f407203fc2c25158c5a11a35cb2b4c18",
+    "bundled": []
+  },
+  {
+    "name": "dsh-skill-toggles",
+    "category": "requirements",
+    "upstream": "0.6.2",
+    "version": "0.6.2+intranet.1",
+    "archive": "dsh-skill-toggles-0.6.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-1OX8IZ3YDsVTfy4z2lV+3d/KwKoxCyO5fa7k+U6Q37Ycl0ys/j7SoswdWW108JB6UU5LzBLt4xpxCiWMjCJj4w==",
+    "sha256": "e245ca7ea3b515dce635e2bf5126660e58b9ef59ad0a70c309dff86d6c54eaa1",
+    "bundled": []
+  },
+  {
+    "name": "dsh-soul-md",
+    "category": "spotlight",
+    "upstream": "0.14.0",
+    "version": "0.14.0+intranet.1",
+    "archive": "dsh-soul-md-0.14.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-Qv1YpxHLIO1IlvueHvIpSNDBb5JDlDOQm+J5tb1t94gUYG6AhWSon5tBTUBUStN5hnJTq+Afo6+8kQ1yGM/GUQ==",
+    "sha256": "f010eceffb44a4fa25e1164679911b27e9b5a7fd1af9fad24752482965cb0a6b",
+    "bundled": []
+  },
+  {
+    "name": "dsh-sticky-note-panel",
+    "category": "productivity",
+    "upstream": "1.0.11",
+    "version": "1.0.11+intranet.1",
+    "archive": "dsh-sticky-note-panel-1.0.11+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-w0FkwvmdgyvXhfPKFlXihE/x1zQaCs2VPDLaTw2xcRpXry+i33wSiKFpVtBdmRjh6Xu+I82mRnGksp0pr0HnbA==",
+    "sha256": "9a83c8fe25c41e97cb2fc3a53db6a132aa0a66f3290ae10df2d25371d4f978fa",
+    "bundled": []
+  },
+  {
+    "name": "dsh-table-ingest",
+    "category": "productivity",
+    "upstream": "0.2.6",
+    "version": "0.2.6+intranet.1",
+    "archive": "dsh-table-ingest-0.2.6+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-zGKmvGijA0mGNK8TBlsMMMC02x4i0pQf4MBBCnupDNHynyNkBcUt8TybnHDvs/zdJHo0L7CeIlIocmQ/ZE0Ssg==",
+    "sha256": "840b86e8c3da828b8e3bbc3abb15fd1474113ff8f8c25af37ca356fb367937c6",
+    "bundled": []
+  },
+  {
+    "name": "dsh-tablelint",
+    "category": "testing",
+    "upstream": "0.2.2",
+    "version": "0.2.2+intranet.1",
+    "archive": "dsh-tablelint-0.2.2+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-XcAaZwtN2mhBKahkGssDgqXDy4RMUFFEJpVoioAhawM20Jl6UPS5U8o3NPmpC9Xzb77Cue9Ohz2xDEdLdrbzfg==",
+    "sha256": "63e63ee66fca76fb1d8da7a3104422b3d058b8dafb3d188f30b9d64225485879",
+    "bundled": []
+  },
+  {
+    "name": "dsh-task-anchor",
+    "category": "requirements",
+    "upstream": "0.4.1",
+    "version": "0.4.1+intranet.1",
+    "archive": "dsh-task-anchor-0.4.1+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "upstreamIntegrity": "sha512-Jvp7H6m6iiUuOy1hdxihanE/SXEgMws829ikQlUkybdi0Bp/nkHvRiPifLD7KgXF2ujFbSb6UgUBR0oFW+X68g==",
+    "sha256": "7f6d440c67a2bd700ad2c340d070d9ec5d62d424be374c4ab4eef9c250fe9438",
+    "bundled": []
+  },
+  {
+    "name": "dsh-task-planning-preset",
+    "category": "workflow",
+    "upstream": "1.3.0",
+    "version": "1.3.0+intranet.1",
+    "archive": "dsh-task-planning-preset-1.3.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-sYCdm9c3O3+8BwQs2L147ICht7Zm4C1vg+7deDHFO0VhrdFUOvKyoLIMSLxuhjv+B1KbFRKfkg2SqIx+jBjQWg==",
+    "sha256": "22e36aa1b28dc1822f3f591eeb0d6a597a967703456cd93cc9ecdf9b9ee85a16",
+    "bundled": []
+  },
+  {
+    "name": "dsh-theme-palette",
+    "category": "chat",
+    "upstream": "1.13.7",
+    "version": "1.13.7+intranet.1",
+    "archive": "dsh-theme-palette-1.13.7+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-lNYvSmaB5iUN/PHQ6yCl7WQFdCGMVRizSk+1JtCLwVviAb0J1TiaU+NUq36FMUqGoUz2gJgdpcZOeb9Dwylgvw==",
+    "sha256": "1e3227355fd23a7d1e4ada1f254eb3e69e3012ffa1c1c33f66d8fc0ff71668fc",
+    "bundled": []
+  },
+  {
+    "name": "dsh-thinking-levels",
+    "category": "spotlight",
+    "upstream": "4.13.3",
+    "version": "4.13.3+intranet.1",
+    "archive": "dsh-thinking-levels-4.13.3+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-nwvF1wAvt7K6kwY122fWDg5RCKy8Hvq0ORey8yjZ1anMeYftIHWkomNViin5+6nvA2Vjw7lz1YmRZvNZOZQlIQ==",
+    "sha256": "9391df603ed6492f7f03fadaa5a237535e4744b79c3dd321aa0b25bf87e9eddd",
+    "bundled": [
+      "zod"
+    ]
+  },
+  {
+    "name": "dsh-todo-board",
+    "category": "requirements",
+    "upstream": "1.0.0",
+    "version": "1.0.0+intranet.1",
+    "archive": "dsh-todo-board-1.0.0+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-gfatKA4Y2r0GdK/wSfNYQU8z/O0cluiUsjPoHo732w7qRcsJX1nOHstf6Gxrrz9xOe1WhQAmN9wWVFoPWeF3kw==",
+    "sha256": "d9e7e355a02e4a5e43d4eddf787999e98a54dffa1d484346c3d64594b61bf941",
+    "bundled": []
+  },
+  {
+    "name": "dsh-todo-checklist",
+    "category": "requirements",
+    "upstream": "1.5.12",
+    "version": "1.5.12+intranet.1",
+    "archive": "dsh-todo-checklist-1.5.12+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-YbrCwk1b6zxlRsUjeQpVpA7Y0PzaYFKlXW9lk0m2c4Kl2pC9jMlI4RjbXIvNDc+VCYy0+82PxmobAMFtbBYAOA==",
+    "sha256": "65c00011e4cee6c28b7112514dd46ce7c577b3cf599ef52199816c5f666f48da",
+    "bundled": []
+  },
+  {
+    "name": "dsh-ui-alt",
+    "category": "chat",
+    "upstream": "0.2.446",
+    "version": "0.2.446+intranet.1",
+    "archive": "dsh-ui-alt-0.2.446+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-wnxMtyBHc+GZIVZ7mhrc/42QE/+Ra7bD6Ln3p0sr3TNLzWc58wSWT4R417l3Nt4O9p5NgTNLuRMvUjwnuy7/1w==",
+    "sha256": "7e14935309a7c145b33a1ca67dc581765f74b4cf4ec0c9380bf9b5ca8c4940fe",
+    "bundled": []
+  },
+  {
+    "name": "dsh-whale-musume",
+    "category": "companion",
+    "upstream": "2.5.3",
+    "version": "2.5.3+intranet.1",
+    "archive": "dsh-whale-musume-2.5.3+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-tnrURD18IjNRKcTi7RvXY58jScQP+XJrrYrbPnbVCfq9xoS15CAfzKaoAs/qGDbkTvLzAF4l8/M42FbuGEGsZQ==",
+    "sha256": "f08f5cd910d29d35aea95e3ff7db602e6db0b5edb52f9e3126b666815266ed32",
+    "bundled": []
+  },
+  {
+    "name": "dsh-workflow-canvas",
+    "category": "requirements",
+    "upstream": "1.7.4",
+    "version": "1.7.4+intranet.1",
+    "archive": "dsh-workflow-canvas-1.7.4+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-ASGTtW+dvtjgTANyQiOIGQ449pBuChy6UkpdFDHU6ijwypO6HBrlJoXR3rW9v0CaBxw2X03/hZ8I9cGZgHvJ7Q==",
+    "sha256": "4889bf4efbad7873feedf370ff4e484eef55fc23abeed48235dcb7ab66ecfb3d",
+    "bundled": []
+  },
+  {
+    "name": "dsh-workflow-map",
+    "category": "workflow",
+    "upstream": "1.1.1",
+    "version": "1.1.1+intranet.1",
+    "archive": "dsh-workflow-map-1.1.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-Blj9j4POYw3d3dRhSNJ4JUNohSzQCKM9qKmuGFsAeBDrqnptAvafC9r7BYcqF4dZNzyDH8MYnJ712P1+wdB1FA==",
+    "sha256": "c226d1fd1f5acc6788619d7e6c6c338def332646990afaad6210434b4c25655a",
+    "bundled": []
+  },
+  {
+    "name": "dsh-workspace-rules",
+    "category": "requirements",
+    "upstream": "0.3.1",
+    "version": "0.3.1+intranet.1",
+    "archive": "dsh-workspace-rules-0.3.1+intranet.1.tgz",
+    "license": "MIT",
+    "upstreamIntegrity": "sha512-R+TklnD1svTQ7KEPskxeNGWhRQKwkt7eAdne2sRkIri2928nET7K4X0E/sjqYzh8HPOBgK5aKMTzEAk8SVHsSw==",
+    "sha256": "4ffb25e183af21149009cae61659dc6e934f2274d4eff934dd11ce374728a7d3",
+    "bundled": []
+  }
+]

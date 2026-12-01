@@ -1,0 +1,16 @@
+{
+  "name": "@lihuu/dsh-skill-bundle",
+  "version": "0.1.1",
+  "tarball": "https://registry.npmjs.org/@lihuu/dsh-skill-bundle/-/dsh-skill-bundle-0.1.1.tgz",
+  "integrity": "sha512-5tBOqnSiBixYy01NQtzsUJRlb99iQ0Gmo1GsKlwf938hW6b8Vnc8YqD1/WYJ5/4WRi2LDpCqg9157uWN+4ysOA==",
+  "gitHead": "40d3ada4cab9882012ff5292d92e42dd96dc327d",
+  "repository": "git+https://github.com/lihuu/dsh-lazy-skill.git",
+  "license": "MIT",
+  "removedLifecycleScripts": [
+    "prepare"
+  ],
+  "modifiedFiles": [
+    "boxes/dsh-skill-bundle-guides/install-plugin/SKILL.md",
+    "package.json"
+  ]
+}

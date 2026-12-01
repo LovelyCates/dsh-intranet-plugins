@@ -1,0 +1,22 @@
+{
+  "name": "@michengai/dsh-archive-manager",
+  "version": "1.5.1",
+  "tarball": "https://registry.npmjs.org/@michengai/dsh-archive-manager/-/dsh-archive-manager-1.5.1.tgz",
+  "integrity": "sha512-yQflTR35foYk+QsexqQCcR6IYYjcHbuGg58V9QygLMkf0fvnkrkxuJd/LACE7rplUG/rx7R3+9TdeZQ2tSJLHg==",
+  "gitHead": "66fdb7ac586a86f8a7f3f0223e8d206376068af5",
+  "repository": "git+https://github.com/MichengAI/dsh-archive-manager.git",
+  "license": "Apache-2.0",
+  "modifiedFiles": [
+    "README.de.md",
+    "README.en.md",
+    "README.es.md",
+    "README.fr.md",
+    "README.ja.md",
+    "README.md",
+    "README.pt.md",
+    "README.ru.md",
+    "README.zh-CN.md",
+    "lib/client.js",
+    "package.json"
+  ]
+}

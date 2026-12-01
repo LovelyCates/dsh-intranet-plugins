@@ -1,0 +1,9 @@
+{
+  "name": "dsh-sidebar-fold",
+  "version": "0.1.22",
+  "tarball": "https://registry.npmjs.org/dsh-sidebar-fold/-/dsh-sidebar-fold-0.1.22.tgz",
+  "integrity": "sha512-FQ+c/g1Wh+1jKVoKkJ0hgI9aOSCvCYTKNHIbcn1VjWy/Dn6s4H+YLSlwtLLuRB5/Btc20B2Wb1ECLaHtiSnlhg==",
+  "gitHead": "96ffb264e0afc41952892223dbfee8a60b46b2ae",
+  "repository": "git+https://github.com/drscrewdriver/dsh-sidebar-fold.git",
+  "license": "MIT"
+}

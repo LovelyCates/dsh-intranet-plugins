@@ -1,0 +1,69 @@
+{
+  "name": "dsh-session-title-stamp",
+  "version": "0.9.1",
+  "description": "DSH session titles in a DATE | CATEGORY | NAME template, with hover duration/cost/token stats, one-click Generate title from the header or menu, turn-aware auto-refresh, and a settings page for format and title language.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "session-title",
+    "naming",
+    "productivity"
+  ],
+  "author": "xuedipiaofei",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xuedipiaofei/dsh-session-title-stamp.git"
+  },
+  "homepage": "https://github.com/xuedipiaofei/dsh-session-title-stamp#readme",
+  "bugs": {
+    "url": "https://github.com/xuedipiaofei/dsh-session-title-stamp/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./client": "./client.js"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "market/index.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "docs/0.7.0-settings-mock.png",
+    "docs/0.7.0-hover-card-mock.png",
+    "docs/screenshots/00-generate-title.png",
+    "docs/screenshots/01-session-list.png",
+    "docs/screenshots/02-settings.png",
+    "docs/screenshots/03-hover-stats.png",
+    "screenshots.json"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.3 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-session-title-llm": "^0.2.1-rc.3",
+    "@deepseek-ai/schemastery": "^3.18.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "icon": "./icon.svg"
+}

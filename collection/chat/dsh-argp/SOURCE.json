@@ -1,0 +1,9 @@
+{
+  "name": "dsh-argp",
+  "version": "2.3.2",
+  "tarball": "https://registry.npmjs.org/dsh-argp/-/dsh-argp-2.3.2.tgz",
+  "integrity": "sha512-CBWIMFupMaVC6sXMDmjBljKa6gGa9wMSEyVFMDvMgZBzzpIqfq4g66jWnylcaRGAkHyo7h42DV4jl1+b6UHc+A==",
+  "gitHead": "a967c9d7e8a42bb738b02790c93ff074ee72547b",
+  "repository": "git+https://github.com/yoza10635/dsh-argp.git",
+  "license": "MIT"
+}

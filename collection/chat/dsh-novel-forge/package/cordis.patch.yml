@@ -1,0 +1,22 @@
+# dsh-novel-forge bundle patch: one insert registering the novel-forge plugin.
+# The row id MUST match the node half's exported cordis `name` (lib/index.js).
+# Config values are validated fail-fast in apply(); see lib/index.js.
+- insert:
+    - id: 'dsh-novel-forge'
+      name: 'dsh-novel-forge'
+      config:
+        # 与 lib/index.js Config 默认值保持一致（起点标准 2000–4000）。
+        # ⚠️ patch 里显式给的值会覆盖 schema default——0.13.1 曾在这里留了旧值
+        # 500/12000，导致「字数标准升级」在真机上从未生效。
+        minChapterChars: 2000
+        maxChapterChars: 4000
+        contextBudgetChars: 6000
+        scanTopK: 8
+        repetitionWindow: 10
+        skipPresetDeploy: false
+        # D1 旁路引擎（面板一键润色/校对）：通道默认继承当前会话路由，想分流就这样覆写——
+        # engine:
+        #   retries: 2
+        #   attachSession: false
+        #   channels:
+        #     polish: { provider: deepseek, model: deepseek-chat, maxTokens: 8192, timeoutMs: 180000 }

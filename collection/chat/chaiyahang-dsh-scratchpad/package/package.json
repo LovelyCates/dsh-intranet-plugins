@@ -1,0 +1,55 @@
+{
+  "name": "@chaiyahang/dsh-scratchpad",
+  "version": "0.6.0",
+  "description": "Scratchpad panel for DeepSeek Harness: tagged notes, image and file attachments, Markdown preview with clickable tasks, send-to-chat with real attachments, a wake-up shortcut, JSON export/import, and Agent tools over Host-side storage.",
+  "license": "MIT",
+  "author": "chaiyahang",
+  "type": "module",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "notes",
+    "scratchpad",
+    "markdown",
+    "todo",
+    "tags",
+    "client-plugin"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.1-rc.2"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chaiyahang/dsh-scratchpad.git"
+  },
+  "homepage": "https://github.com/Chaiyahang/dsh-scratchpad#readme",
+  "bugs": {
+    "url": "https://github.com/Chaiyahang/dsh-scratchpad/issues"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "dsh-prompt-history",
+  "version": "1.13.4",
+  "tarball": "https://registry.npmjs.org/dsh-prompt-history/-/dsh-prompt-history-1.13.4.tgz",
+  "integrity": "sha512-Pmr7b3G/OdY9puvOLOc+1JLH4tev++5tgULofjjuY6cZtVWXKQkOvSB4MUe67lyjk1G9pqzlPU+wTZlAvdvkmg==",
+  "gitHead": "9ef50d028c2e03fe76cd89ba5dfcb948fd8cbb19",
+  "repository": "git+https://github.com/Xiaofei-fei/dsh-prompt-history.git",
+  "license": "MIT",
+  "removedLifecycleScripts": [
+    "prepare"
+  ],
+  "modifiedFiles": [
+    "README.en.md",
+    "README.es.md",
+    "README.md",
+    "README.pt.md",
+    "lib/client.js",
+    "package.json",
+    "src/client/prefs.ts"
+  ],
+  "remoteImagesRemovedFrom": [
+    "README.en.md",
+    "README.es.md",
+    "README.md",
+    "README.pt.md"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "dsh-requirement-review",
+  "version": "0.1.1",
+  "tarball": "https://registry.npmjs.org/dsh-requirement-review/-/dsh-requirement-review-0.1.1.tgz",
+  "integrity": "sha512-ylbBRX45ka++khZjJ4dOF0yRboE43QDH2nf5QASbZ5nLyvSnEnbnbnzrsl6GxrtcehywtvPL0XJPhFnU8MO+NA==",
+  "gitHead": "860a0227b67e81c1bdc06f37f002e98765a481ff",
+  "repository": "git+https://github.com/lichufeng123/dsh-public-qa-plugins.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "package.json",
+    "skills/generate-business-assertions/SKILL.md",
+    "skills/registry.json",
+    "skills/requirement-spec-generate/SKILL.md",
+    "skills/test-case-generate/SKILL.md",
+    "skills/test-case-generate/references/permission-testing.md",
+    "skills/test-case-generate/references/standard-test-report.md"
+  ]
+}

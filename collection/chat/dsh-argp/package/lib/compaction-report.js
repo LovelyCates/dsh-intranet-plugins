@@ -1,0 +1,93 @@
+/**
+ * 用户可见的压缩回执文案（2026-11-27）。
+ *
+ * 原则：`compaction/summary.summary[].text` 会直接显示在会话 UI 的压缩节点上，读它的人
+ * 是「装了插件的普通用户」，不是插件开发者。所以这里**只说人话**：
+ *  - 不出现 §编号、墓碑、surface、原子、sourceEventSeqs、0-LLM 之类内部术语；
+ *  - 数字统一走「万 / 千 / 个 token」，不给人看裸的 5-6 位数；
+ *  - 永远带上「原文还在、可以逐字找回」这句——这是用户真正关心的安全感。
+ *
+ * 开发者要的精确口径（surface 记账 / 历史体量 / 区间数）留在 `host.log.info` 的 debug 行，
+ * 不进 UI。
+ */
+import { rawEventFaces } from './log-access.js';
+import { countCjkChars, estTokensFromStats } from './cjk.js';
+/** token 数的用户可读格式：>=1 万用「万」，>=1 千用「千」，否则原数。 */
+export function formatTokenCount(n) {
+    const v = Math.max(0, Math.round(n));
+    if (v >= 10_000)
+        return (v / 10_000).toFixed(1) + ' 万 token';
+    if (v >= 1_000)
+        return (v / 1_000).toFixed(1) + ' 千 token';
+    return v + ' token';
+}
+/**
+ * 本次从可见上下文里拿掉的 token 量（**净释放**，CJK 自适应估算）。
+ *
+ * 口径说明（2026-11-27 rev-search 复核修正——原文档把因果说反了）：
+ *  - 本函数 = 被替换节点的**全部文本面**（含 reasoning 与工具结果，`rawEventFaces` 口径）
+ *    ÷ CJK 自适应密度，再**减去新检查点自身的回填价格**；
+ *  - 它与**下一次真实 provider 请求的 prompt 降幅**同阶（实测：估算 ≈19.4 万 vs usage 实测
+ *    194,285），因为 reasoning 与工具原文确实会从 prompt 里消失；
+ *  - 它**不等于**压缩瞬间 UI「上下文使用量」的即时降幅——那个走宿主 token-meter 的
+ *    `deltaTokens = 检查点价格 − shadowedTokenCount`（÷4、且 `iv.chars` 经 atomize 排除
+ *    reasoning，`constants.ts:42`），要等下一发真实 usage 才回锚到我们这个量级。
+ *  所以文案只能说"移出/释放了约 X 历史"，不能说"你的使用量会降 X"。
+ */
+export function estimateSurfaceRelease(session, seqs, addedText = '') {
+    let chars = 0;
+    let cjk = 0;
+    const seen = new Set();
+    for (const seq of seqs) {
+        if (seen.has(seq))
+            continue;
+        seen.add(seq);
+        for (const face of rawEventFaces(session, seq)) {
+            chars += face.text.length;
+            cjk += countCjkChars(face.text);
+        }
+    }
+    // 净释放：扣掉本次写回的占位文本（归并事务里 145 枚桩并成 31 枚，回填仍占位）。
+    const addedCjk = countCjkChars(addedText);
+    const net = estTokensFromStats(chars, cjk) - estTokensFromStats(addedText.length, addedCjk);
+    return Math.max(0, Math.ceil(net));
+}
+/**
+ * 压缩回执的用户文案。句式统一为「做了什么 + 省了多少 + 原文还在」。
+ *
+ * 计数口径纪律（2026-11-27 rev-search 复核）：用户读到的"次/段/条"必须与他的心智模型同量纲
+ * ——组剪的 atoms 含 1 枚 A + n 枚 R，直接报 atoms 会把一次调用说成"2 处工具调用"（约 2× 虚高），
+ * 故组剪用 `toolCalls`（R 原子数）；散文 atoms 含被吞并的旧检查点，故由调用方剔除 X 后再传 count。
+ */
+export function compactionSummaryText(kind, stats) {
+    const amount = formatTokenCount(stats.releaseTokens);
+    switch (kind) {
+        case 'tombstone-merge':
+            // 「重复的『已压缩』提示」= 此前每次压缩在原位留下的 user 检查点。文案必须点名用户真能
+            // 看到的东西，否则「旧标记/墓碑」这类词本身又成了新黑话。
+            return `已整理压缩记录：把 ${stats.count} 条重复的「已压缩」提示合并成 ${stats.intervals} 条（约再省 ${amount}）。原文仍在日志里，需要时可逐字找回。`;
+        case 'factor-prose':
+            return `已浓缩 ${stats.count} 段早期对话（约释放 ${amount}）。原文仍在日志里，需要时可逐字找回。`;
+        case 'injection-dedupe':
+            return `已清理 ${stats.count} 条重复的系统注入内容（约释放 ${amount}）。原文仍在日志里，需要时可逐字找回。`;
+        case 'graph-prune':
+            return `已压缩 ${stats.count} 处历史（约释放 ${amount}）。原文仍在日志里，需要时可逐字找回。`;
+        case 'factor-prune':
+            return `已压缩 ${stats.toolCalls ?? stats.count} 次工具调用及其返回内容（约释放 ${amount}）。原文仍在日志里，需要时可逐字找回。`;
+        case 'in-place-slim':
+            // 原位瘦身=保留内容只剪中段：用户读到的必须与「离场压缩」区分开——内容还在原位，
+            // 少的是中段。
+            return `已精简 ${stats.toolCalls ?? stats.count} 条较长工具输出的中段（约释放 ${amount}，头尾保留在原位）。完整内容仍在日志里，需要时可逐字找回。`;
+        default:
+            // 未知 kind 不套用任何现成句式：宁可当场暴露，也不要给出计数口径错误的用户文案。
+            throw new Error('compaction-report: unknown report kind ' + JSON.stringify(kind));
+    }
+}
+/** 开发者 debug 行（host.log.info）：保留精确口径，不进 UI。 */
+export function compactionDebugLine(kind, stats, extra) {
+    return '[argp] compaction ' + kind
+        + `: nodes=${stats.count} intervals=${stats.intervals}`
+        + ` surface_release_est=${stats.releaseTokens} host_shadow_tokens=${extra.shadowedTokenCount}`
+        + ` history_tokens=${extra.historyTokens} history_chars=${extra.historyChars} origin_events=${extra.originEvents}`
+        + (extra.capped === true ? ' history_capped=1' : '');
+}

@@ -1,0 +1,1524 @@
+{
+  "profile": "web",
+  "version": "0.2.2-rc.5",
+  "packages": [
+    {
+      "name": "@chaiyahang/dsh-scratchpad",
+      "version": "0.6.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@chaiyahang/dsh-scratchpad",
+          "id": "include:scratchpad-panel",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@jojonadam/dsh-api-contract",
+      "version": "0.1.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@jojonadam/dsh-api-contract",
+          "id": "include:jojo-adam-api-contract",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@lanfeng97/dsh-skill-groups",
+      "version": "0.1.11+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@lanfeng97/dsh-skill-groups",
+          "id": "include:skill-groups",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@lihuu/dsh-skill-bundle",
+      "version": "0.1.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@lihuu/dsh-skill-bundle",
+          "id": "include:dsh-skill-bundle",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@linxin666/dsh-agents",
+      "version": "0.4.21+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@linxin666/dsh-agents",
+          "id": "include:dsh-agents",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@linxin666/dsh-client-ui-skill-explorer",
+      "version": "0.4.21+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@linxin666/dsh-client-ui-skill-explorer",
+          "id": "include:ui-skill-explorer",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@linxin666/dsh-client-ui-task-board",
+      "version": "0.4.21+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@linxin666/dsh-client-ui-task-board",
+          "id": "include:ui-task-board",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@lukstei/dsh-client-favicon",
+      "version": "0.2.2-rc.5.18+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@lukstei/dsh-client-favicon",
+          "id": "include:favicon",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@lukstei/dsh-client-split-view",
+      "version": "0.2.2-rc.5.18+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@lukstei/dsh-client-split-view",
+          "id": "include:split-view",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@lukstei/dsh-debug",
+      "version": "0.2.2-rc.5.18+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@lukstei/dsh-debug",
+          "id": "include:debug",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@lukstei/dsh-log",
+      "version": "0.2.2-rc.5.18+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@lukstei/dsh-log",
+          "id": "include:file-log",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@lukstei/dsh-scratch-dir",
+      "version": "0.2.2-rc.5.18+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@lukstei/dsh-scratch-dir",
+          "id": "include:scratch-dir",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@lukstei/dsh-session-handoff",
+      "version": "0.2.2-rc.5.18+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@lukstei/dsh-session-handoff",
+          "id": "include:session-handoff",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@lukstei/dsh-yaml-workflow",
+      "version": "0.2.2-rc.5.18+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@lukstei/dsh-yaml-workflow",
+          "id": "include:dsh-workflow-runner",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@michengai/dsh-archive-manager",
+      "version": "1.5.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@michengai/dsh-archive-manager",
+          "id": "include:ui-workspace-archive-manager",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@michengai/dsh-code-review",
+      "version": "1.0.17+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@michengai/dsh-code-review",
+          "id": "include:michengai-code-review",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@michengai/dsh-skills-manager",
+      "version": "1.5.7+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@michengai/dsh-skills-manager",
+          "id": "include:skills-manager",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@nanmicoder/dsh-agent-teams",
+      "version": "0.1.32+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@nanmicoder/dsh-agent-teams",
+          "id": "include:agent-teams",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "@ryuu-64/dsh-session-tools",
+      "version": "0.10.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@ryuu-64/dsh-session-tools",
+          "id": "include:session-tools-bundle",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "brooks-lint",
+      "version": "2.1.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "brooks-lint",
+          "id": "include:brooks-lint-skills",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "desk-rhythm-dsh",
+      "version": "1.0.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "desk-rhythm-dsh",
+          "id": "include:desk-rhythm",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-argp",
+      "version": "2.3.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-argp",
+          "id": "include:dsh-argp",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-arrowkey-nav",
+      "version": "0.5.10+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-arrowkey-nav",
+          "id": "include:dsh-arrowkey-nav",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-ascii-sharks",
+      "version": "1.0.3+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-ascii-sharks",
+          "id": "include:ascii-sharks",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-better-workspace",
+      "version": "0.47.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-better-workspace",
+          "id": "include:better-workspace",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-character-cards",
+      "version": "0.1.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-character-cards",
+          "id": "include:dsh-character-cards",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-chat-search",
+      "version": "1.2.8+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-chat-search",
+          "id": "include:conversation-search",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-chat-tree",
+      "version": "0.2.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-chat-tree",
+          "id": "include:dsh-chat-tree",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-citelint",
+      "version": "0.1.5+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-citelint",
+          "id": "include:citelint",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-claude-style",
+      "version": "0.2.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-claude-style",
+          "id": "include:ui-skin-claude-style",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-composer-history",
+      "version": "0.8.19+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-composer-history",
+          "id": "include:composer-history",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-composer-live",
+      "version": "0.5.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-composer-live",
+          "id": "include:dsh-composer-live",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-csv-analyst",
+      "version": "0.1.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-csv-analyst",
+          "id": "include:csv-analyst",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-dafeiyu",
+      "version": "0.1.23+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-dafeiyu",
+          "id": "include:dsh-dafeiyu",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-data-quality",
+      "version": "0.3.30+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-data-quality",
+          "id": "include:dsh-data-quality",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-date-wrapper",
+      "version": "0.4.8+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-date-wrapper",
+          "id": "include:date-wrapper",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-dream-skin",
+      "version": "11.29.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-dream-skin",
+          "id": "include:dream-skin",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-edit-diff",
+      "version": "0.4.5+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-edit-diff",
+          "id": "include:dsh-edit-diff",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-english-gym",
+      "version": "0.9.6+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-english-gym",
+          "id": "include:english-gym",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-everforest",
+      "version": "1.7.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-everforest",
+          "id": "include:everforest",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-fish-mood",
+      "version": "0.1.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-fish-mood",
+          "id": "include:fish-mood",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-global-todo",
+      "version": "0.23.3+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-global-todo",
+          "id": "include:global-todo",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-if",
+      "version": "0.5.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-if",
+          "id": "include:if-command",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-islands-ui",
+      "version": "1.3.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-islands-ui",
+          "id": "include:islands-ui",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-json-tree-preview",
+      "version": "1.4.3+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-json-tree-preview",
+          "id": "include:json-tree-preview",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-markdown-bubble",
+      "version": "0.2.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-markdown-bubble",
+          "id": "include:dsh-markdown-bubble",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-markdown-code-style",
+      "version": "0.0.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-markdown-code-style",
+          "id": "include:dsh-markdown-code-style",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-novel-forge",
+      "version": "1.11.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-novel-forge",
+          "id": "include:dsh-novel-forge",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-novel-quality-analyzer",
+      "version": "1.1.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-novel-quality-analyzer",
+          "id": "include:novel-quality-analyzer",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-numberlint",
+      "version": "0.1.4+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-numberlint",
+          "id": "include:numberlint",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-office-tools",
+      "version": "1.0.9+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-office-tools",
+          "id": "include:dsh-office-tools",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-outline-lint",
+      "version": "0.1.6+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-outline-lint",
+          "id": "include:outline-lint",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-paste-dock",
+      "version": "0.2.3+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-paste-dock",
+          "id": "include:dsh-paste-dock",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-patch-edit-plus",
+      "version": "0.4.13+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-patch-edit-plus",
+          "id": "include:dsh-patch-edit-plus",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-pim-lint",
+      "version": "0.2.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-pim-lint",
+          "id": "include:dsh-pim-lint",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plain-talk",
+      "version": "0.1.20+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plain-talk",
+          "id": "include:plain-talk",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plan-note",
+      "version": "0.1.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plan-note",
+          "id": "include:dsh-plan-note",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-planning-with-files",
+      "version": "1.0.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-planning-with-files",
+          "id": "include:planning-with-files",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plugin-2048",
+      "version": "0.5.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plugin-2048",
+          "id": "include:dsh-2048",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plugin-bilingual-readme",
+      "version": "0.1.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plugin-bilingual-readme",
+          "id": "include:dsh-plugin-bilingual-readme",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plugin-fact-vault",
+      "version": "0.1.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plugin-fact-vault",
+          "id": "include:fact-vault",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plugin-highlight-notes",
+      "version": "0.2.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plugin-highlight-notes",
+          "id": "include:dsh-plugin-highlight-notes",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plugin-mermaid-gb-svg",
+      "version": "0.1.5+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plugin-mermaid-gb-svg",
+          "id": "include:mermaid-gb-svg",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plugin-message-history",
+      "version": "1.0.6+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plugin-message-history",
+          "id": "include:dsh-plugin-message-history",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plugin-session-archive",
+      "version": "0.1.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plugin-session-archive",
+          "id": "include:dsh-plugin-session-archive",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plugin-share",
+      "version": "0.2.5+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plugin-share",
+          "id": "include:dsh-plugin-share",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-plugin-smooth-stream",
+      "version": "1.6.7+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-plugin-smooth-stream",
+          "id": "include:smooth-stream",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-pomodoro-box",
+      "version": "1.2.4+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-pomodoro-box",
+          "id": "include:pomodoro-box",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-pomodoro-pet",
+      "version": "0.10.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-pomodoro-pet",
+          "id": "include:pomodoro-pet",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-preset-doctor",
+      "version": "0.9.7+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-preset-doctor",
+          "id": "include:preset-manager",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-prompt-clarifier",
+      "version": "0.3.6+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-prompt-clarifier",
+          "id": "include:prompt-clarifier",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-prompt-history",
+      "version": "1.13.4+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-prompt-history",
+          "id": "include:dsh-prompt-history",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-prompt-snippets",
+      "version": "1.5.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-prompt-snippets",
+          "id": "include:prompt-snippets",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-quick-replies",
+      "version": "0.1.25+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-quick-replies",
+          "id": "include:dsh-quick-replies",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-readme-polish",
+      "version": "0.1.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-readme-polish",
+          "id": "include:dsh-readme-polish",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-repo-scanner",
+      "version": "0.1.3+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-repo-scanner",
+          "id": "include:dsh-repo-scanner",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-requirement-review",
+      "version": "0.1.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-requirement-review",
+          "id": "include:dsh-requirement-review",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-session-clock",
+      "version": "0.1.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-session-clock",
+          "id": "include:session-clock",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-session-export",
+      "version": "1.11.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-session-export",
+          "id": "include:session-export",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-session-insights",
+      "version": "0.8.3+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-session-insights",
+          "id": "include:session-insights",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-session-title-stamp",
+      "version": "0.9.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-session-title-stamp",
+          "id": "include:session-title-stamp",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-sidebar-fold",
+      "version": "0.1.22+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-sidebar-fold",
+          "id": "include:dsh-sidebar-fold",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-skill-eval",
+      "version": "1.26.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-skill-eval",
+          "id": "include:skill-eval",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-skill-manage",
+      "version": "0.2.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-skill-manage",
+          "id": "include:dsh-skill-manage",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-skill-toggles",
+      "version": "0.6.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-skill-toggles",
+          "id": "include:skill-toggles",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-soul-md",
+      "version": "0.14.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-soul-md",
+          "id": "include:soul-md",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-sticky-note-panel",
+      "version": "1.0.11+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-sticky-note-panel",
+          "id": "include:ui-sticky-notes",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-table-ingest",
+      "version": "0.2.6+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-table-ingest",
+          "id": "include:dsh-table-ingest",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-tablelint",
+      "version": "0.2.2+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-tablelint",
+          "id": "include:tablelint",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-task-anchor",
+      "version": "0.4.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-task-anchor",
+          "id": "include:task-anchor",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-task-planning-preset",
+      "version": "1.3.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "@deepseek-ai/dsh-agent-preset",
+          "id": "include:preset-task-planning",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-theme-palette",
+      "version": "1.13.7+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-theme-palette",
+          "id": "include:dsh-theme-palette",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-thinking-levels",
+      "version": "4.13.3+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-thinking-levels",
+          "id": "include:dsh-thinking-levels",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-todo-board",
+      "version": "1.0.0+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-todo-board",
+          "id": "include:todo-board",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-todo-checklist",
+      "version": "1.5.12+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-todo-checklist",
+          "id": "include:todo",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-ui-alt",
+      "version": "0.2.446+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-ui-alt",
+          "id": "include:dsh-ui-alt",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-whale-musume",
+      "version": "2.5.3+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-whale-musume",
+          "id": "include:dsh-whale-musume",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-workflow-canvas",
+      "version": "1.7.4+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-workflow-canvas",
+          "id": "include:dsh-workflow-canvas",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-workflow-map",
+      "version": "1.1.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-workflow-map",
+          "id": "include:workflow-map",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-workspace-rules",
+      "version": "0.3.1+intranet.1",
+      "installed": true,
+      "enabled": true,
+      "rows": [
+        {
+          "module": "dsh-workspace-rules",
+          "id": "include:workspace-rules",
+          "enabled": true,
+          "phase": "active"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "blockedNodeTcpHosts": [],
+  "presets": [
+    {
+      "id": "standard"
+    },
+    {
+      "id": "ptc"
+    },
+    {
+      "id": "minimal"
+    },
+    {
+      "id": "cordis"
+    },
+    {
+      "id": "task-planning"
+    }
+  ]
+}

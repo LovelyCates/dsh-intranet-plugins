@@ -1,0 +1,26 @@
+{
+  "name": "dsh-global-todo",
+  "version": "0.23.3",
+  "license": "MIT",
+  "repository": "git+https://github.com/LUgABeEEE/dsh-global-todo.git",
+  "gitHead": "42c95c79c8a45129aa3946581a86f53e57fb54c5",
+  "tarball": "https://registry.npmjs.org/dsh-global-todo/-/dsh-global-todo-0.23.3.tgz",
+  "integrity": "sha512-bJhbqZyNWXArtvCdNHchw0uUc1whYOarpeaGYkwtnObmJ/stXApiHuAGsDkgfXVCzjyBAMy5KXpaudaeE/zDoA==",
+  "removedLifecycleScripts": [
+    "prepack"
+  ],
+  "modifiedFiles": [
+    "README.en.md",
+    "README.md",
+    "docs/DISTRIBUTION.md",
+    "package.json"
+  ],
+  "market": {
+    "source": "awesome-dsh-plugin",
+    "stars": 12,
+    "starsCheckedAt": "2026-12-01T03:46:37.813Z",
+    "downloads": 4090,
+    "downloadsStart": "2026-11-01",
+    "downloadsEnd": "2026-11-30"
+  }
+}

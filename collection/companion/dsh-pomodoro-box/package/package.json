@@ -1,0 +1,54 @@
+{
+  "name": "dsh-pomodoro-box",
+  "version": "1.2.4",
+  "description": "A pomodoro timer for the DeepSeek Harness composer dock that opens a collectible blind box after every focus session.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "pomodoro",
+    "blind-box",
+    "productivity"
+  ],
+  "author": "WU55UY",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WU55UY/dsh-pomodoro-box.git"
+  },
+  "homepage": "https://github.com/WU55UY/dsh-pomodoro-box#readme",
+  "bugs": {
+    "url": "https://github.com/WU55UY/dsh-pomodoro-box/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-locale", "@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

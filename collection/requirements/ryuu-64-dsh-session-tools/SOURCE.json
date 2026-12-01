@@ -1,0 +1,12 @@
+{
+  "name": "@ryuu-64/dsh-session-tools",
+  "version": "0.10.1",
+  "tarball": "https://registry.npmjs.org/@ryuu-64/dsh-session-tools/-/dsh-session-tools-0.10.1.tgz",
+  "integrity": "sha512-h0T+/xSagSOoGNvMG170uXRM3l7sKGkfuTo94+dr0MIJqFJiBB6pZ+PL9YqL38dhcCtwHkEUyOczc27QFTSPSg==",
+  "repository": "git+https://github.com/Ryuu-64/dsh-session-tools.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "docs/README.zh-CN.md"
+  ]
+}

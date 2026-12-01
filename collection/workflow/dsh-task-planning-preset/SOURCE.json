@@ -1,0 +1,15 @@
+{
+  "name": "dsh-task-planning-preset",
+  "version": "1.3.0",
+  "tarball": "https://registry.npmjs.org/dsh-task-planning-preset/-/dsh-task-planning-preset-1.3.0.tgz",
+  "integrity": "sha512-sYCdm9c3O3+8BwQs2L147ICht7Zm4C1vg+7deDHFO0VhrdFUOvKyoLIMSLxuhjv+B1KbFRKfkg2SqIx+jBjQWg==",
+  "gitHead": "a53f67ed0f0ea39d9504142c76c98c19fb6b7e89",
+  "repository": "git+https://github.com/TBTNCT/dsh-task-planning-mode.git",
+  "license": "MIT",
+  "licenseSource": "https://raw.githubusercontent.com/TBTNCT/dsh-task-planning-mode/a53f67ed0f0ea39d9504142c76c98c19fb6b7e89/LICENSE",
+  "modifiedFiles": [
+    "LICENSE",
+    "PROMPT.md",
+    "cordis.patch.yml"
+  ]
+}

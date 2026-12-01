@@ -1,0 +1,9 @@
+{
+  "name": "dsh-ascii-sharks",
+  "version": "1.0.3",
+  "tarball": "https://registry.npmjs.org/dsh-ascii-sharks/-/dsh-ascii-sharks-1.0.3.tgz",
+  "integrity": "sha512-xysNuAiJjn5w3fHw5Om5lDkG/TH9k1DFqcf5Iw6EcnK26rLVzLSE7Kv+I/1EmylB2yi/bfivBfI0mpNEXliABw==",
+  "gitHead": "b809b5aceafe812d95c2de1222b2ba5d752f1af4",
+  "repository": "git+https://github.com/Timelk/dsh-ascii-sharks.git",
+  "license": "MIT"
+}

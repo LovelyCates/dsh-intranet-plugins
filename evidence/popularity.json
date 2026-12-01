@@ -1,0 +1,612 @@
+{
+  "catalogPackage": "dsh-plugin-catalog",
+  "catalogVersion": "2026.1201.30268",
+  "catalogSha256": "d93d677dcf5eb629a2deffa7e3c44f219e25797b4eaff929f78c3163a0e1b105",
+  "start": "2026-11-01",
+  "end": "2026-11-30",
+  "catalogEntries": 14109,
+  "rankedPackages": 7264,
+  "ranking": "同窗有效 npm 包名去重后按下载量降序，并列同名次。直接从 npm 补查的包仅提供下载量。",
+  "rows": [
+    {
+      "name": "@chaiyahang/dsh-scratchpad",
+      "downloads": 4259,
+      "rank": 764,
+      "source": "catalog"
+    },
+    {
+      "name": "@jojonadam/dsh-api-contract",
+      "downloads": 1366,
+      "rank": 3693,
+      "source": "catalog"
+    },
+    {
+      "name": "@lanfeng97/dsh-skill-groups",
+      "downloads": 1255,
+      "rank": 4063,
+      "source": "catalog"
+    },
+    {
+      "name": "@lihuu/dsh-skill-bundle",
+      "downloads": 192,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "@linxin666/dsh-agents",
+      "downloads": 59246,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "@linxin666/dsh-client-ui-skill-explorer",
+      "downloads": 120086,
+      "rank": 24,
+      "source": "catalog"
+    },
+    {
+      "name": "@linxin666/dsh-client-ui-task-board",
+      "downloads": 96117,
+      "rank": 29,
+      "source": "catalog"
+    },
+    {
+      "name": "@lukstei/dsh-client-favicon",
+      "downloads": 2735,
+      "rank": 1474,
+      "source": "catalog"
+    },
+    {
+      "name": "@lukstei/dsh-client-split-view",
+      "downloads": 2713,
+      "rank": 1493,
+      "source": "catalog"
+    },
+    {
+      "name": "@lukstei/dsh-debug",
+      "downloads": 2771,
+      "rank": 1438,
+      "source": "catalog"
+    },
+    {
+      "name": "@lukstei/dsh-log",
+      "downloads": 2692,
+      "rank": 1515,
+      "source": "catalog"
+    },
+    {
+      "name": "@lukstei/dsh-scratch-dir",
+      "downloads": 2769,
+      "rank": 1445,
+      "source": "catalog"
+    },
+    {
+      "name": "@lukstei/dsh-session-handoff",
+      "downloads": 2734,
+      "rank": 1475,
+      "source": "catalog"
+    },
+    {
+      "name": "@lukstei/dsh-yaml-workflow",
+      "downloads": 2689,
+      "rank": 1519,
+      "source": "catalog"
+    },
+    {
+      "name": "@michengai/dsh-archive-manager",
+      "downloads": 119335,
+      "rank": 25,
+      "source": "catalog"
+    },
+    {
+      "name": "@michengai/dsh-code-review",
+      "downloads": 20440,
+      "rank": 124,
+      "source": "catalog"
+    },
+    {
+      "name": "@michengai/dsh-skills-manager",
+      "downloads": 141194,
+      "rank": 19,
+      "source": "catalog"
+    },
+    {
+      "name": "@nanmicoder/dsh-agent-teams",
+      "downloads": 56515,
+      "rank": 48,
+      "source": "catalog"
+    },
+    {
+      "name": "@ryuu-64/dsh-session-tools",
+      "downloads": 2573,
+      "rank": 1618,
+      "source": "catalog"
+    },
+    {
+      "name": "brooks-lint",
+      "downloads": 4723,
+      "rank": 666,
+      "source": "catalog"
+    },
+    {
+      "name": "desk-rhythm-dsh",
+      "downloads": 549,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-argp",
+      "downloads": 5080,
+      "rank": 598,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-arrowkey-nav",
+      "downloads": 26452,
+      "rank": 104,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-ascii-sharks",
+      "downloads": 1340,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-better-workspace",
+      "downloads": 10095,
+      "rank": 264,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-character-cards",
+      "downloads": 536,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-chat-search",
+      "downloads": 3541,
+      "rank": 1011,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-chat-tree",
+      "downloads": 1060,
+      "rank": 4935,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-citelint",
+      "downloads": 1900,
+      "rank": 2427,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-claude-style",
+      "downloads": 54329,
+      "rank": 51,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-composer-history",
+      "downloads": 3862,
+      "rank": 879,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-composer-live",
+      "downloads": 3491,
+      "rank": 1034,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-csv-analyst",
+      "downloads": 805,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-dafeiyu",
+      "downloads": 41104,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-data-quality",
+      "downloads": 4138,
+      "rank": 798,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-date-wrapper",
+      "downloads": 19655,
+      "rank": 131,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-dream-skin",
+      "downloads": 30153,
+      "rank": 95,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-edit-diff",
+      "downloads": 2235,
+      "rank": 1985,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-english-gym",
+      "downloads": 3612,
+      "rank": 980,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-everforest",
+      "downloads": 3702,
+      "rank": 940,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-fish-mood",
+      "downloads": 1779,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-global-todo",
+      "downloads": 4090,
+      "rank": 815,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-if",
+      "downloads": 3754,
+      "rank": 915,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-islands-ui",
+      "downloads": 4325,
+      "rank": 743,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-json-tree-preview",
+      "downloads": 466,
+      "rank": 7002,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-markdown-bubble",
+      "downloads": 1047,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-markdown-code-style",
+      "downloads": 37,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-novel-forge",
+      "downloads": 11821,
+      "rank": 224,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-novel-quality-analyzer",
+      "downloads": 338,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-numberlint",
+      "downloads": 1691,
+      "rank": 2815,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-office-tools",
+      "downloads": 9356,
+      "rank": 287,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-outline-lint",
+      "downloads": 2091,
+      "rank": 2163,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-paste-dock",
+      "downloads": 24328,
+      "rank": 111,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-patch-edit-plus",
+      "downloads": 34202,
+      "rank": 89,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-pim-lint",
+      "downloads": 3279,
+      "rank": 1133,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-plain-talk",
+      "downloads": 3988,
+      "rank": 839,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-plan-note",
+      "downloads": 1895,
+      "rank": 2433,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-planning-with-files",
+      "downloads": 1124,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-plugin-2048",
+      "downloads": 1848,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-plugin-bilingual-readme",
+      "downloads": 321,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-plugin-fact-vault",
+      "downloads": 564,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-plugin-highlight-notes",
+      "downloads": 1428,
+      "rank": 3510,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-plugin-mermaid-gb-svg",
+      "downloads": 1454,
+      "rank": 3418,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-plugin-message-history",
+      "downloads": 1714,
+      "rank": 2776,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-plugin-session-archive",
+      "downloads": 574,
+      "rank": 6834,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-plugin-share",
+      "downloads": 1874,
+      "rank": 2479,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-plugin-smooth-stream",
+      "downloads": 5051,
+      "rank": 605,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-pomodoro-box",
+      "downloads": 1248,
+      "rank": 4097,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-pomodoro-pet",
+      "downloads": 1292,
+      "rank": 3947,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-preset-doctor",
+      "downloads": 21821,
+      "rank": 118,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-prompt-clarifier",
+      "downloads": 939,
+      "rank": 5497,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-prompt-history",
+      "downloads": 8579,
+      "rank": 314,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-prompt-snippets",
+      "downloads": 2569,
+      "rank": 1621,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-quick-replies",
+      "downloads": 3074,
+      "rank": 1249,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-readme-polish",
+      "downloads": 600,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-repo-scanner",
+      "downloads": 1063,
+      "rank": 4915,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-requirement-review",
+      "downloads": 586,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-session-clock",
+      "downloads": 1134,
+      "rank": 4565,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-session-export",
+      "downloads": 3800,
+      "rank": 901,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-session-insights",
+      "downloads": 3495,
+      "rank": 1032,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-session-title-stamp",
+      "downloads": 3387,
+      "rank": null,
+      "source": "npm"
+    },
+    {
+      "name": "dsh-sidebar-fold",
+      "downloads": 19050,
+      "rank": 143,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-skill-eval",
+      "downloads": 2882,
+      "rank": 1360,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-skill-manage",
+      "downloads": 914,
+      "rank": 5622,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-skill-toggles",
+      "downloads": 1153,
+      "rank": 4478,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-soul-md",
+      "downloads": 39384,
+      "rank": 78,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-sticky-note-panel",
+      "downloads": 3158,
+      "rank": 1207,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-table-ingest",
+      "downloads": 4318,
+      "rank": 747,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-tablelint",
+      "downloads": 1895,
+      "rank": 2433,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-task-anchor",
+      "downloads": 1326,
+      "rank": 3821,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-task-planning-preset",
+      "downloads": 1136,
+      "rank": 4559,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-theme-palette",
+      "downloads": 3653,
+      "rank": 962,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-thinking-levels",
+      "downloads": 127949,
+      "rank": 23,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-todo-board",
+      "downloads": 2654,
+      "rank": 1543,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-todo-checklist",
+      "downloads": 1125,
+      "rank": 4595,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-ui-alt",
+      "downloads": 5034,
+      "rank": 609,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-whale-musume",
+      "downloads": 10471,
+      "rank": 253,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-workflow-canvas",
+      "downloads": 5417,
+      "rank": 554,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-workflow-map",
+      "downloads": 3021,
+      "rank": 1275,
+      "source": "catalog"
+    },
+    {
+      "name": "dsh-workspace-rules",
+      "downloads": 2609,
+      "rank": 1593,
+      "source": "catalog"
+    }
+  ]
+}

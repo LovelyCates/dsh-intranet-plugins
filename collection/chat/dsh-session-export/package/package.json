@@ -1,0 +1,66 @@
+{
+  "name": "dsh-session-export",
+  "description": "Deterministic session evidence reports for DeepSeek Harness: /transcript writes styled single-file HTML / Markdown / JSON reports from canonical session logs, /stats prints a terminal stats card, /archive writes per-session ZIPs",
+  "version": "1.11.2",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "session",
+    "export",
+    "transcript",
+    "html",
+    "report",
+    "stats",
+    "archive",
+    "backup",
+    "markdown",
+    "review",
+    "debug"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-commands": "^0.1.5-rc.3 || ^0.2.0 || >=0.2.2-rc.1",
+    "@deepseek-ai/dsh-llm": "^0.1.5-rc.3 || ^0.2.0 || >=0.2.2-rc.1",
+    "@deepseek-ai/dsh-session": "^0.1.5-rc.3 || ^0.2.0 || >=0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-query": "^0.1.5-rc.3 || ^0.2.0 || >=0.2.2-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.1.5-rc.3 || ^0.2.0 || >=0.2.2-rc.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kittimzhe/dsh-session-export.git"
+  },
+  "homepage": "https://github.com/kittimzhe/dsh-session-export#readme",
+  "bugs": {
+    "url": "https://github.com/kittimzhe/dsh-session-export/issues"
+  }
+}

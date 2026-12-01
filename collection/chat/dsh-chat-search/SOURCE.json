@@ -1,0 +1,9 @@
+{
+  "name": "dsh-chat-search",
+  "version": "1.2.8",
+  "tarball": "https://registry.npmjs.org/dsh-chat-search/-/dsh-chat-search-1.2.8.tgz",
+  "integrity": "sha512-CN6Zot6IlfaymjLjxPw22p1c6nBhlcv8+BaZC/kGgDcEyw/W2gPqMBxKM14VUvb+0Gm7/X7viKN4HQH6VB1DQQ==",
+  "gitHead": "083ea9fdd8423fb3f16e3fff7cbb682991277863",
+  "repository": "git+https://github.com/timefarer/dsh-chat-search.git",
+  "license": "MIT"
+}

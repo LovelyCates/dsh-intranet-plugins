@@ -1,0 +1,9 @@
+{
+  "name": "dsh-composer-live",
+  "version": "0.5.2",
+  "tarball": "https://registry.npmjs.org/dsh-composer-live/-/dsh-composer-live-0.5.2.tgz",
+  "integrity": "sha512-3zjSPr4TrbBG+Yls7gGdDP63s1YivnLJuDvMWqFJcrtdkwV60aM2g5N3vUh/N2QyIBv44byWs1722kVSCEmBGg==",
+  "gitHead": "2fccfad40b4281e739dc9b072b3d3986cd4192b0",
+  "repository": "git+https://github.com/zeusxx/dsh-composer-live.git",
+  "license": "MIT"
+}

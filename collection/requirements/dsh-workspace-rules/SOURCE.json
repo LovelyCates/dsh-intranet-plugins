@@ -1,0 +1,13 @@
+{
+  "name": "dsh-workspace-rules",
+  "version": "0.3.1",
+  "tarball": "https://registry.npmjs.org/dsh-workspace-rules/-/dsh-workspace-rules-0.3.1.tgz",
+  "integrity": "sha512-R+TklnD1svTQ7KEPskxeNGWhRQKwkt7eAdne2sRkIri2928nET7K4X0E/sjqYzh8HPOBgK5aKMTzEAk8SVHsSw==",
+  "gitHead": "7dcb336eeec80390d8942af868088ef2b915671a",
+  "repository": "git+https://github.com/winson-young/dsh-workspace-rules.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.en.md",
+    "README.md"
+  ]
+}

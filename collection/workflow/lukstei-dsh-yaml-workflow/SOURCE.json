@@ -1,0 +1,9 @@
+{
+  "name": "@lukstei/dsh-yaml-workflow",
+  "version": "0.2.2-rc.5.18",
+  "tarball": "https://registry.npmjs.org/@lukstei/dsh-yaml-workflow/-/dsh-yaml-workflow-0.2.2-rc.5.18.tgz",
+  "integrity": "sha512-H7l0bzdYAgngCa8Y16zqWNHJHgGyKAvA4ZdhuKpbB+O5/hcyuVnoPcufq5e2V7JKtfdgxcEsts51OUjkqK0kOQ==",
+  "repository": "git+https://github.com/lukstei/dsh-plugins.git",
+  "license": "MIT",
+  "modifiedFiles": []
+}

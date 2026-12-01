@@ -1,0 +1,46 @@
+# dsh-data-quality bundle patch: deterministic data profiling, cleaning, and
+# verification (ctx.dataQuality + data_profile / data_clean / data_verify).
+#
+# Every key below is a Config field (Schemastery schema); invalid values fail
+# the profile load loudly. See README.md "Configuration" for the full table.
+# The shipped profiles (web/headless/sdk/acp) compose the storage stack
+# (storage + storage-json + storage-domain) through the dsh-base bundle, so
+# this patch mounts only the plugin row. A bare profile without dsh-base must
+# compose the storage stack itself.
+- insert:
+    - id: dsh-data-quality
+      name: dsh-data-quality
+      config:
+        # Master switch. On by default; `false` mounts nothing at all.
+        enabled: true
+        # Hard row cap per dataset load; larger inputs are rejected loudly
+        # (use the tool's `sample` parameter to profile a subset).
+        maxRows: 200000
+        # Hard file-size cap in MiB per dataset load.
+        maxFileSizeMB: 64
+        # Default relative tolerance for numeric citation comparison when a
+        # citation omits `tolerance`.
+        defaultTolerance: 0.000000001
+        # Max evidence rows (verify failures) and preview rows (clean output)
+        # carried in one tool result.
+        evidenceRowLimit: 20
+        # Extensions the tools and the service accept as datasets.
+        allowedExtensions: ['.csv', '.tsv', '.json', '.jsonl']
+        # Absolute root for SERVICE-level calls (ctx.dataQuality.*) that carry
+        # no session workspace. Tool calls always use the session's workspace
+        # cwd instead. Empty = the harness process launch directory.
+        workspaceRoot: ''
+        # Persist profile/clean/verify reports to the `data_quality` storage
+        # domain (durable, queryable). Keys are returned as `reportKey`.
+        storeReports: true
+        # Per-dimension weights for the scorecard's weighted overall total
+        # (completeness/uniqueness/validity/consistency/timeliness/accuracy).
+        # Each weight must be a non-negative number; omit a dimension for the
+        # equal-weight default of 1.
+        scorecardWeights:
+          completeness: 1
+          uniqueness: 1
+          validity: 1
+          consistency: 1
+          timeliness: 1
+          accuracy: 1

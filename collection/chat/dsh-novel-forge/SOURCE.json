@@ -1,0 +1,9 @@
+{
+  "name": "dsh-novel-forge",
+  "version": "1.11.1",
+  "tarball": "https://registry.npmjs.org/dsh-novel-forge/-/dsh-novel-forge-1.11.1.tgz",
+  "integrity": "sha512-lCI9jml/ghdx/pRBNgqsjPXETq7RYInjgUmiyF09H48RFTKHeCHZEMrHuhSMSe9YwNTLyaIYUdl53Xh5qKcAaA==",
+  "gitHead": "d8e75bbedd9f64f97dab0c72d43f4b84d75cb4ce",
+  "repository": "git+https://github.com/huangziyuan-general/dsh-novel-forge.git",
+  "license": "Apache-2.0"
+}

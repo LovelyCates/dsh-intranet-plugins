@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-12-01T19:15:30.158Z",
+  "host": "0.2.2-rc.5",
+  "packages": [
+    {
+      "name": "@lanfeng97/dsh-skill-groups",
+      "version": "0.1.11+intranet.1",
+      "sha256": "8fb1697c082205ac7f0a15bc7ba2f62a4b56afee5ce9416e1a834f9dfdd77efc"
+    },
+    {
+      "name": "@linxin666/dsh-client-ui-skill-explorer",
+      "version": "0.4.21+intranet.1",
+      "sha256": "75bc61ed4920642bb6e8b2fcbc2943561e9707829b93c828a732a2790f0bf80e"
+    },
+    {
+      "name": "@lukstei/dsh-yaml-workflow",
+      "version": "0.2.2-rc.5.18+intranet.1",
+      "sha256": "4f3626506852abba5cb8670ea2e32498cdd5308198ed7551065412b11f7fedbd"
+    },
+    {
+      "name": "dsh-character-cards",
+      "version": "0.1.0+intranet.1",
+      "sha256": "2c82fa69624459f6b1b406440fa20e2c0cb99dd347c7501579faa06612bc5e92"
+    },
+    {
+      "name": "dsh-dafeiyu",
+      "version": "0.1.23+intranet.1",
+      "sha256": "42edad7f409dc04a0f314e33929514503b66ff004ace1274cd14f8a10a8c0b3e"
+    },
+    {
+      "name": "dsh-fish-mood",
+      "version": "0.1.0+intranet.1",
+      "sha256": "71e62807c86289ec88cde57f264a64cfc85b012a27aa970f68a0739b42fe5c43"
+    },
+    {
+      "name": "dsh-office-tools",
+      "version": "1.0.9+intranet.1",
+      "sha256": "a948066edc17612d52d7c982e4109492ac4836226da394988a05360216748be5"
+    },
+    {
+      "name": "dsh-skill-eval",
+      "version": "1.26.0+intranet.1",
+      "sha256": "469b8d097da114c76faaac754acaf7552dc194662927894fbc3cce200797e1af"
+    },
+    {
+      "name": "dsh-workflow-map",
+      "version": "1.1.1+intranet.1",
+      "sha256": "c226d1fd1f5acc6788619d7e6c6c338def332646990afaad6210434b4c25655a"
+    }
+  ],
+  "features": [
+    {
+      "name": "@lanfeng97/dsh-skill-groups",
+      "control": "技能组",
+      "clicked": true,
+      "observed": [
+        "技能组管理",
+        "新建组"
+      ],
+      "passed": true
+    },
+    {
+      "name": "dsh-skill-eval",
+      "control": "Skill eval",
+      "clicked": true,
+      "observed": [
+        "Score distribution",
+        "Evidence coverage"
+      ],
+      "passed": true
+    }
+  ],
+  "browser": "HeadlessChrome/158.0.8127.88",
+  "clientBootEntries": [
+    "@lanfeng97/dsh-skill-groups",
+    "@linxin666/dsh-client-ui-skill-explorer",
+    "@lukstei/dsh-yaml-workflow",
+    "dsh-character-cards",
+    "dsh-dafeiyu",
+    "dsh-skill-eval",
+    "dsh-workflow-map"
+  ],
+  "clientFactoriesExecuted": [
+    "@lanfeng97/dsh-skill-groups",
+    "@linxin666/dsh-client-ui-skill-explorer",
+    "@lukstei/dsh-yaml-workflow",
+    "dsh-character-cards",
+    "dsh-dafeiyu",
+    "dsh-skill-eval",
+    "dsh-workflow-map"
+  ],
+  "publicRequestsBlocked": [],
+  "clientErrors": [],
+  "httpErrors": [],
+  "status": "pass"
+}

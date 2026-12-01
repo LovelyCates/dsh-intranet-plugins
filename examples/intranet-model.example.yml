@@ -1,0 +1,15 @@
+# 替换地址和模型 ID 后，用 dsh web --patch <本文件路径> 启动。
+# DSH_TEAM_MODEL_KEY 由内网管理员通过现有密钥机制注入进程。
+- id: llm-pi-ai
+  config:
+    providers:
+      team-gateway:
+        api: openai-completions
+        apiKeyEnv: DSH_TEAM_MODEL_KEY
+        baseURL: https://gateway.example.invalid/v1
+        models:
+          - id: REPLACE_WITH_INTERNAL_MODEL
+- id: agent-default-model
+  config:
+    provider: team-gateway
+    model: REPLACE_WITH_INTERNAL_MODEL

@@ -1,0 +1,24 @@
+{
+  "name": "dsh-edit-diff",
+  "version": "0.4.5",
+  "license": "MIT",
+  "repository": "git+https://github.com/better-er/dsh-edit-diff.git",
+  "gitHead": "96a431e6adf0e0743edf22fa7646a6d336f48774",
+  "tarball": "https://registry.npmjs.org/dsh-edit-diff/-/dsh-edit-diff-0.4.5.tgz",
+  "integrity": "sha512-M6Tp+fZ8C41Ogn1BarpDE8wUuPHZnc2EKSfCRr0mfa2n8bpG5lMF/VJeOgT4V0ne81cqdxMiLPOjVXOYylwDMQ==",
+  "removedLifecycleScripts": [
+    "prepare"
+  ],
+  "modifiedFiles": [
+    "README.md",
+    "package.json"
+  ],
+  "market": {
+    "source": "awesome-dsh-plugin",
+    "stars": 14,
+    "starsCheckedAt": "2026-12-01T03:46:37.813Z",
+    "downloads": 2235,
+    "downloadsStart": "2026-11-01",
+    "downloadsEnd": "2026-11-30"
+  }
+}

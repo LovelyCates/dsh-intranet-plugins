@@ -1,0 +1,13 @@
+{
+  "name": "@linxin666/dsh-agents",
+  "version": "0.4.21",
+  "tarball": "https://registry.npmjs.org/@linxin666/dsh-agents/-/dsh-agents-0.4.21.tgz",
+  "integrity": "sha512-vf8FnBLHjkl2lljXC48tpFy9djf5hK0YddorFIQG8YMdzY6jfU6OILdXp3tNIm1XVUbOfm9dsHwcKLoF8w7xXw==",
+  "repository": "https://github.com/zhu1090093659/dsh-web.git",
+  "license": "Apache-2.0",
+  "modifiedFiles": [
+    "README.md",
+    "README.zh.md",
+    "package.json"
+  ]
+}

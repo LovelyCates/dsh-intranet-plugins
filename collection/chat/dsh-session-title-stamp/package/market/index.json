@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "title": {
+    "en": "xuedipiaofei's DSH plugins",
+    "zh": "xuedipiaofei 的 DSH 插件"
+  },
+  "description": {
+    "en": "Small, focused DeepSeek Harness plugins.",
+    "zh": "一些专注单一用途的 DeepSeek Harness 插件。"
+  },
+  "metadata": {
+    "categories": {
+      "session": {
+        "title": {
+          "en": "Sessions & Messages",
+          "zh": "会话与消息"
+        }
+      }
+    },
+    "labels": {
+      "title": {
+        "title": {
+          "en": "Session titles",
+          "zh": "会话标题"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-session-title-stamp",
+      "title": {
+        "en": "Session title stamp",
+        "zh": "会话标题印章"
+      },
+      "description": {
+        "en": "Hover a session to see duration, estimated cost and tokens; one-click Generate title from the header ↻ or menu keeps titles in DATE | CATEGORY | NAME, with a settings page for format and language.",
+        "zh": "悬停会话行就能看到耗时、估算费用和 token；会话头或菜单一键重新生成标题，保持「日期 | 分类 | 名称」格式；设置页可改格式和标题语言。"
+      },
+      "author": "xuedipiaofei",
+      "icon": "../icon.svg",
+      "homepage": "https://github.com/xuedipiaofei/dsh-session-title-stamp",
+      "repository": {
+        "url": "https://github.com/xuedipiaofei/dsh-session-title-stamp"
+      },
+      "metadata": {
+        "category": "session",
+        "keywords": [
+          "session",
+          "title",
+          "naming",
+          "automation"
+        ],
+        "labels": [
+          "title"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.9.1",
+          "publishTimestamp": 1795417544,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xuedipiaofei/dsh-session-title-stamp",
+            "commit": "864f890b1fe976793ebf03b74955fcb18fcd3c68"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}

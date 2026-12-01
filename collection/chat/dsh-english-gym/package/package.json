@@ -1,0 +1,57 @@
+{
+  "name": "dsh-english-gym",
+  "version": "0.9.6",
+  "type": "module",
+  "description": "English Gym — a lightweight, in-DSH English practice widget: phrase translation + static/custom word-bank spelling drill + daily report with selectable content directions.",
+  "license": "MIT",
+  "author": "KYCOMING",
+  "homepage": "https://github.com/KYCOMING/dsh-english-gym#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KYCOMING/dsh-english-gym.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KYCOMING/dsh-english-gym/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.0-rc.1",
+    "node": ">=22.13.0"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "english-learning",
+    "language",
+    "widget"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

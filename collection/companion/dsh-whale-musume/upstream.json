@@ -1,0 +1,11 @@
+{
+  "name": "dsh-whale-musume",
+  "version": "2.5.3",
+  "tarball": "https://registry.npmjs.org/dsh-whale-musume/-/dsh-whale-musume-2.5.3.tgz",
+  "integrity": "sha512-tnrURD18IjNRKcTi7RvXY58jScQP+XJrrYrbPnbVCfq9xoS15CAfzKaoAs/qGDbkTvLzAF4l8/M42FbuGEGsZQ==",
+  "repository": {
+    "url": "git+https://github.com/Sutera-Diffusus/dsh-whale-musume.git",
+    "type": "git"
+  },
+  "license": "MIT"
+}

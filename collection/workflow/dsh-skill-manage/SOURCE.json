@@ -1,0 +1,15 @@
+{
+  "name": "dsh-skill-manage",
+  "version": "0.2.2",
+  "tarball": "https://registry.npmjs.org/dsh-skill-manage/-/dsh-skill-manage-0.2.2.tgz",
+  "integrity": "sha512-wIAMIIvJS4fYxUQj5wRA0TJfUw7lInVr0bk3RAXY4khOWxpslECNUNwIAtVxtAexNIzUEbo0LVBWjzvOnjJi/A==",
+  "gitHead": "f0509e546d225264fd513f808dca9fc92fe60a55",
+  "repository": "git+https://github.com/fuxin123z/dsh-skill-manage.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md"
+  ],
+  "remoteImagesRemovedFrom": [
+    "README.md"
+  ]
+}

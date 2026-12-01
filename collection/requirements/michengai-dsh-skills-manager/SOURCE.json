@@ -1,0 +1,31 @@
+{
+  "name": "@michengai/dsh-skills-manager",
+  "version": "1.5.7",
+  "tarball": "https://registry.npmjs.org/@michengai/dsh-skills-manager/-/dsh-skills-manager-1.5.7.tgz",
+  "integrity": "sha512-WORoqsiJyYCtoFKmc84qYMHORRxgD0qr8Xya/ki51CcDyHD/OUEMyUHompcwlQbckShAlZn8GhVy2gWcFD9EUg==",
+  "gitHead": "fec8c690a900631db0a5cfa10faae18dbbe826ca",
+  "repository": "git+https://github.com/MichengAI/dsh-skills-manager.git",
+  "license": "Apache-2.0",
+  "modifiedFiles": [
+    "README.de.md",
+    "README.en.md",
+    "README.es.md",
+    "README.fr.md",
+    "README.ja.md",
+    "README.md",
+    "README.pt.md",
+    "README.ru.md",
+    "README.zh-CN.md",
+    "lib/catalog-skill.js",
+    "lib/clawhub-catalog.js",
+    "lib/client.js",
+    "lib/core.js",
+    "lib/offline-source.js",
+    "lib/repository-git.js",
+    "lib/skills-sh-catalog.js",
+    "lib/vendor/fflate/LICENSE",
+    "lib/vendor/fflate/SOURCE.json",
+    "lib/vendor/fflate/fflate.mjs",
+    "package.json"
+  ]
+}

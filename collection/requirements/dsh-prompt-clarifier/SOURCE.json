@@ -1,0 +1,13 @@
+{
+  "name": "dsh-prompt-clarifier",
+  "version": "0.3.6",
+  "tarball": "https://registry.npmjs.org/dsh-prompt-clarifier/-/dsh-prompt-clarifier-0.3.6.tgz",
+  "integrity": "sha512-D88CxWtw6HCE8Gll9Zdco4fiw60xiW8So9JZ1mZpxDKV6AHLNk0mtHJ6Zedr+58Yoyxan9fuN+ZtLRHn5pFGrg==",
+  "gitHead": "12a5fbed88d23d5cf6c66d6a40df3e9c9c2302ca",
+  "repository": "git+https://github.com/Duanyy0813/dsh-prompt-clarifier.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README-en.md",
+    "README.md"
+  ]
+}

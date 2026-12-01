@@ -1,0 +1,28 @@
+{
+  "name": "dsh-pim-lint",
+  "version": "0.2.2",
+  "license": "Apache-2.0",
+  "repository": "git+https://github.com/PerryLink/dsh-pim-lint.git",
+  "gitHead": "29c8c1b1018e48b5f51fefd2062c0162021ae58a",
+  "tarball": "https://registry.npmjs.org/dsh-pim-lint/-/dsh-pim-lint-0.2.2.tgz",
+  "integrity": "sha512-SGU0huCi+uqi06j2dodiJ8bZVORiSrouMrq0skLCcicpW9qLfpYLI9NTLJ4IgMK+PTuBRFuu4vZYLZoFUmzXow==",
+  "removedLifecycleScripts": [
+    "prepublishOnly"
+  ],
+  "modifiedFiles": [
+    "README.en.md",
+    "README.es.md",
+    "README.hi.md",
+    "README.md",
+    "README.pt.md",
+    "package.json"
+  ],
+  "market": {
+    "source": "awesome-dsh-plugin",
+    "stars": 3,
+    "starsCheckedAt": "2026-12-01T03:46:37.813Z",
+    "downloads": 3279,
+    "downloadsStart": "2026-11-01",
+    "downloadsEnd": "2026-11-30"
+  }
+}

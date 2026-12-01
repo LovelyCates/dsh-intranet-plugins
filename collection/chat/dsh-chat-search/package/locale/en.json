@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session search",
+    "description": "Search chat history across all sessions or the current one: paragraph text and file names both match, with date-range and per-session turn filters; results expand as session → question → paragraph, and a jump lands on the match with the words highlighted."
+  }
+}

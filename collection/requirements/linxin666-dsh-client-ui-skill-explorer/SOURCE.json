@@ -1,0 +1,14 @@
+{
+  "name": "@linxin666/dsh-client-ui-skill-explorer",
+  "version": "0.4.21",
+  "tarball": "https://registry.npmjs.org/@linxin666/dsh-client-ui-skill-explorer/-/dsh-client-ui-skill-explorer-0.4.21.tgz",
+  "integrity": "sha512-jpKpGSZEd6CkY6v+PUF0ICvKHKnLX47yl/DUvCxrfwd26+MNA3v0eJefTZrC+NVFIjwU6i77XEohbQ8r6zIlvg==",
+  "repository": "https://github.com/zhu1090093659/dsh-web.git",
+  "license": "BSD-3-Clause",
+  "modifiedFiles": [
+    "README.md",
+    "README.zh.md",
+    "lib/client.js",
+    "package.json"
+  ]
+}

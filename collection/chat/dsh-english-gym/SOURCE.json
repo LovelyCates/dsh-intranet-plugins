@@ -1,0 +1,9 @@
+{
+  "name": "dsh-english-gym",
+  "version": "0.9.6",
+  "tarball": "https://registry.npmjs.org/dsh-english-gym/-/dsh-english-gym-0.9.6.tgz",
+  "integrity": "sha512-ihqWEnEGylEDCTaUDmwH09eDVdFRG+zFdSTaE+Esy96its3v3uxs/EPOYnMSjn9x41mhhZCqeQlWeyj3Pr1kbw==",
+  "gitHead": "7e8d196550817982b63063e48374316c836328ce",
+  "repository": "git+https://github.com/KYCOMING/dsh-english-gym.git",
+  "license": "MIT"
+}

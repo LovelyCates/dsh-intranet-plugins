@@ -1,0 +1,17 @@
+{
+  "name": "dsh-novel-quality-analyzer",
+  "version": "1.1.1",
+  "license": "MIT",
+  "repository": "git+https://github.com/umairrrkhan/dsh-novel-quality-analyzer.git",
+  "gitHead": "176bb6afcfc36d8667a25bc104ecfb4ab06e2821",
+  "tarball": "https://registry.npmjs.org/dsh-novel-quality-analyzer/-/dsh-novel-quality-analyzer-1.1.1.tgz",
+  "integrity": "sha512-jrkOpnessDnyK1/k2uhqVtObN0Xj3S5TVSh25ncc0BHaCWL2OlEqCdBp8ToANvmozmu+crimHqHEHaZNs4KMvg==",
+  "removedLifecycleScripts": [
+    "prepack",
+    "prepublishOnly"
+  ],
+  "modifiedFiles": [
+    "package.json"
+  ],
+  "market": null
+}

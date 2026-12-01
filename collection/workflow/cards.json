@@ -1,0 +1,79 @@
+[
+  {
+    "id": "dsh-skill-manage",
+    "title": "技能编写与维护",
+    "summary": "把团队反复执行的检查步骤写成项目 Skill，通过 Agent 新建、修改、启用或停用。",
+    "use": "让 Agent 用 skill_manage 和 project 作用域创建一条团队检查清单，复核后可启用、修改、固定或停用。先用 list 对照现有技能名。",
+    "access": "可写用户 ~/.dsh/skills 或项目 .dsh/skills，支持新增、修改、停用和受保护的删除，供宿主文件系统技能提供方热加载。上游默认作用域为 user。新增脚本附件以文件形式保存。"
+  },
+  {
+    "id": "@lanfeng97/dsh-skill-groups",
+    "title": "工作区技能分组",
+    "summary": "为不同仓库保存各自的技能组合，切换项目时只呈现这次要用的技能。",
+    "use": "在技能组管理页创建「产品文档」并加入常用技能，再为当前工作区启用。其他组可以在单独项目里按需启用。",
+    "access": "读取技能目录和来源元数据。全局分组写入 DSH_HOME/skill-groups.json，工作区状态和隐藏技能占位文件写在项目 .dsh/。管理接口要求回环与同源条件，适合在运行宿主的工作站上操作。"
+  },
+  {
+    "id": "@lihuu/dsh-skill-bundle",
+    "title": "按需加载子技能",
+    "summary": "把一组相关 Skill 收进同一个目录，让 Agent 先读入口，再根据任务选读子技能。",
+    "use": "调用随包 dsh-skill-bundle-guides 的根技能，再使用 skill_browse 查看其子技能。维护者可用本地 boxesDir 收纳团队的一组关联技能。",
+    "access": "读取本地 boxesDir 的根和子目录 SKILL.md，向宿主登记技能提供方与浏览工具。子技能内容经宿主按需进入对话。默认示例已随包提供。"
+  },
+  {
+    "id": "@lukstei/dsh-yaml-workflow",
+    "title": "YAML 工作流",
+    "summary": "用 YAML 把提示、参数、子 Agent 和人工确认排成可重复执行的流程。",
+    "use": "将已审核的 YAML 放入项目 .agents/wf/，先 /wf-validate checklist，再 /wf checklist。可以用 print 输出零模型成本说明，也能设置确认与中止。",
+    "access": "从用户指定文件、项目 .agents/wf 或用户 ~/.agents/wf 读取 YAML；显式启动后，prompt 和 subagent 步骤使用宿主授权的 Agent、工具和模型，print 步骤只输出文本。上游实现在排队任务开始时会重新读取文件，团队应控制工作流目录的写权限。"
+  },
+  {
+    "id": "dsh-skill-eval",
+    "title": "技能执行评估",
+    "summary": "从已完成回合里查看工具错误、人工纠正和评分，为下一版 Skill 找改进依据。",
+    "use": "使用一个技能并完成一个回合，随后输入 /skill-eval 查看工具出错率、样本数及评分。可用 skill_eval_review 审核拟议的技能修改。",
+    "access": "监听会话、技能和工具运行证据。报告和 JSON 位于 DSH_HOME/skill-eval/<profile> 或管理员设置的 DSH_SKILL_EVAL_DIR。看板通过同一 DSH 服务读取这些资料，目录可能含项目、工具和会话信息。"
+  },
+  {
+    "id": "dsh-workflow-map",
+    "title": "会话工作流地图",
+    "summary": "把会话中的工具调用、文件操作和步骤串起来，点开一步就能追查过程。",
+    "use": "在 Web 或桌面侧栏打开工作流地图，查看一个会话的步骤、进度、工具和文件操作。选择步骤查看详情，或显式把提示词排到下一步。",
+    "access": "读取 DSH 会话事件，可选读取项目 .pae/<sessionId>/orchestrator.json。向下一步排入或撤回提示时调用宿主会话控制能力。"
+  },
+  {
+    "id": "@michengai/dsh-code-review",
+    "title": "独立 Agent 代码审查",
+    "summary": "给审查 Agent 选定工作树或提交范围，得到按优先级整理、带文件和行号的发现。",
+    "use": "输入 /review，在工作树、提交、基线和自定义范围中选择，接收按优先级排列并带文件行号的审查报告。",
+    "access": "运行本地 git 解析仓库、引用与合并基线，审查子 Agent 可读取被选项目及其差异，使用宿主授权的审查工具和模型。需要宿主提供相应的 subagent、模型和会话服务。"
+  },
+  {
+    "id": "dsh-planning-with-files",
+    "title": "跨会话任务计划",
+    "summary": "把计划和进度留在项目文件里，长任务换会话后也能接着做。",
+    "use": "在项目中输入 /pwf release-notes 创建具名计划，写下阶段和进度。用 /pwf-status 查看当前阶段，后续轮次可继续使用相同材料。",
+    "access": "在工作区读取或写入 task_plan.md、findings.md、progress.md 和 .planning/ 下的项目文件，监听工具完成、上下文压缩与回合事件。计划内容会进入当前会话的宿主模型。可选 gated 模式可能延长回合。"
+  },
+  {
+    "id": "dsh-task-planning-preset",
+    "title": "任务拆解预设",
+    "summary": "把一个大需求分成步骤，估算任务规模，生成适合交给下一位 Agent 的提示。",
+    "use": "在模式选择器选择「任务规划」，提供项目约束和目标，要求生成分步规划与交接提示词。使用内置估算工具核对任务规模。",
+    "access": "宿主加载声明式 Cordis 预设与包内的 token-estimator 工具。预设可读取和检索工作区文件、写计划文档、使用本地技能及任务板。消耗当前宿主模型额度。"
+  },
+  {
+    "id": "dsh-prompt-snippets",
+    "title": "参数化提示词模板",
+    "summary": "把周报、评审等常用提示保存为带变量的模板，按标签检索和复用。",
+    "use": "用 /snippet add 周报 汇总{{部门}}本周进展 创建模板，以 /snippet list 查看，使用标签、参数和置顶复用。导入前可使用上游的预演选项。",
+    "access": "读写 DSH_HOME/data/prompt-snippets/snippets.json、原子写入和备份文件。导入导出使用本地 JSON；在文件管理器定位导出文件时显式启动系统文件管理器。手动 AI 优化调用同源 DSH 接口与宿主模型。"
+  },
+  {
+    "id": "dsh-prompt-history",
+    "title": "提示词历史检索",
+    "summary": "输入前缀或按 Ctrl+R 找回以前写过的提示词，还可以对选中的文本发起润色。",
+    "use": "在输入框按上下方向键切换历史，输入前缀筛选，Ctrl+R 反向检索。可从历史复用提示词，或显式点击润色。",
+    "access": "前端读取输入框和当前会话上下文，使用浏览器 localStorage 保存偏好。跨会话历史由用户启用，引用和粘贴功能可能访问剪贴板。模型预测及润色经宿主 LLM 处理。"
+  }
+]

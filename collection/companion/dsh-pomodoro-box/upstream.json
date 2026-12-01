@@ -1,0 +1,11 @@
+{
+  "name": "dsh-pomodoro-box",
+  "version": "1.2.4",
+  "tarball": "https://registry.npmjs.org/dsh-pomodoro-box/-/dsh-pomodoro-box-1.2.4.tgz",
+  "integrity": "sha512-1BW0ZmORNJyU9aGYWowUWYhUMJjI12R4r/d2y8N0AEYZmK+Uph8omUSNnuQpzpcPWFnmlwlvH7dJJhxYfGMATA==",
+  "repository": {
+    "url": "git+https://github.com/WU55UY/dsh-pomodoro-box.git",
+    "type": "git"
+  },
+  "license": "MIT"
+}

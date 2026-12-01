@@ -1,0 +1,44 @@
+{
+  "name": "desk-rhythm-dsh",
+  "version": "1.0.1",
+  "type": "module",
+  "description": "A floating pomodoro and hydration rhythm companion: one glass after every focus round, stand between rounds.",
+  "license": "MIT",
+  "author": "mengyong",
+  "keywords": [
+    "dsh",
+    "pomodoro",
+    "hydration",
+    "health",
+    "focus",
+    "widget"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "market/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

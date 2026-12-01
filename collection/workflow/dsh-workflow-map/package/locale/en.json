@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workflow Map",
+    "description": "Renders the current session as a step workflow map: one serial main flow, tool/file type interfaces on both sides of each step, details on click."
+  }
+}

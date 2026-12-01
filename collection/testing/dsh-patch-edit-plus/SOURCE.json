@@ -1,0 +1,24 @@
+{
+  "name": "dsh-patch-edit-plus",
+  "version": "0.4.13",
+  "license": "MIT",
+  "repository": "git+https://github.com/drscrewdriver/dsh-patch-edit-plus.git",
+  "gitHead": "bf4b19867ee958e7ed7ff05a1b7f145d48d155d6",
+  "tarball": "https://registry.npmjs.org/dsh-patch-edit-plus/-/dsh-patch-edit-plus-0.4.13.tgz",
+  "integrity": "sha512-URq/4u05pygBW1gt7y8KQlDbphXP2r+ke3HNgjjJYSCp9bJ1fzW2NGwAf9idOmA7viAkafdHQv3BbU7FrVUguA==",
+  "removedLifecycleScripts": [
+    "prepack",
+    "prepublishOnly"
+  ],
+  "modifiedFiles": [
+    "package.json"
+  ],
+  "market": {
+    "source": "awesome-dsh-plugin",
+    "stars": 7,
+    "starsCheckedAt": "2026-12-01T03:46:37.813Z",
+    "downloads": 34202,
+    "downloadsStart": "2026-11-01",
+    "downloadsEnd": "2026-11-30"
+  }
+}

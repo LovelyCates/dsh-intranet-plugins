@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6-luna",
+  "mode": "live-openai",
+  "calls": 1,
+  "moodRules": true,
+  "personaIdentity": true,
+  "moodTools": [
+    "mood_diary",
+    "mood_feel",
+    "mood_now"
+  ],
+  "providerHttpStatus": 200,
+  "exitCode": 0,
+  "reply": "太棒了，回归测试全绿，辛苦了！"
+}

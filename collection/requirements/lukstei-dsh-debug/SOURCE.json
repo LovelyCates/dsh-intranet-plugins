@@ -1,0 +1,14 @@
+{
+  "name": "@lukstei/dsh-debug",
+  "version": "0.2.2-rc.5.18",
+  "tarball": "https://registry.npmjs.org/@lukstei/dsh-debug/-/dsh-debug-0.2.2-rc.5.18.tgz",
+  "integrity": "sha512-YwkAUcbJsFuIMZYzjMKdqWc/VH6LDQcvEDkrWo+7VgYUoMT8LCMnEZk4zSvYTDjvPohXFFglNUNAtn/9TqoIMg==",
+  "repository": "git+https://github.com/lukstei/dsh-plugins.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "package.json",
+    "third-party/copy-to-clipboard-LICENSE",
+    "third-party/copy-to-clipboard.json"
+  ]
+}

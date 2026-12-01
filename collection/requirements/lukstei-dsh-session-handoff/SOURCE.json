@@ -1,0 +1,18 @@
+{
+  "name": "@lukstei/dsh-session-handoff",
+  "version": "0.2.2-rc.5.18",
+  "tarball": "https://registry.npmjs.org/@lukstei/dsh-session-handoff/-/dsh-session-handoff-0.2.2-rc.5.18.tgz",
+  "integrity": "sha512-IBemU1rn7pNbBUYtBnnLzr3thNZJjAgU55L5gqV+m6JYdz2Ze/lL8bKjOVBZiTrgV3TUx8pyGzpqfvFsk5klgw==",
+  "repository": "git+https://github.com/lukstei/dsh-plugins.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "dist/index.js",
+    "dist/scratch-directory.js",
+    "package.json",
+    "src/index.ts",
+    "src/scratch-directory.ts",
+    "third-party/lukstei-dsh-scratch-dir-LICENSE",
+    "third-party/lukstei-dsh-scratch-dir.json"
+  ]
+}

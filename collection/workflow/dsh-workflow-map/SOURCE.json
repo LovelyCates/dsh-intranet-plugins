@@ -1,0 +1,19 @@
+{
+  "name": "dsh-workflow-map",
+  "version": "1.1.1",
+  "tarball": "https://registry.npmjs.org/dsh-workflow-map/-/dsh-workflow-map-1.1.1.tgz",
+  "integrity": "sha512-Blj9j4POYw3d3dRhSNJ4JUNohSzQCKM9qKmuGFsAeBDrqnptAvafC9r7BYcqF4dZNzyDH8MYnJ712P1+wdB1FA==",
+  "gitHead": "839adf00db2955e284fdefdaf75510d1efeb49af",
+  "repository": "git+https://github.com/Joz739/dsh-workflow-map.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.en.md",
+    "README.md",
+    "client.js",
+    "src/client/panel.js"
+  ],
+  "remoteImagesRemovedFrom": [
+    "README.en.md",
+    "README.md"
+  ]
+}

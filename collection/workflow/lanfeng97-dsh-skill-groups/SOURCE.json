@@ -1,0 +1,16 @@
+{
+  "name": "@lanfeng97/dsh-skill-groups",
+  "version": "0.1.11",
+  "tarball": "https://registry.npmjs.org/@lanfeng97/dsh-skill-groups/-/dsh-skill-groups-0.1.11.tgz",
+  "integrity": "sha512-uMe1UNs06pCkh7D3O3dNmUQC0e6x+ZUBHCaDvs4veNmefiubcWGYNeTwDkauyTk+CEnI3X+VmnGDHLiverqQIQ==",
+  "gitHead": "133cb258c6d90377fab686f15485d27e3334ea6a",
+  "repository": "git+https://github.com/LanFeng97/dsh-skill-groups.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "lib/client.js"
+  ],
+  "remoteImagesRemovedFrom": [
+    "README.md"
+  ]
+}

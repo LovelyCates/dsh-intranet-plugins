@@ -1,0 +1,15 @@
+{
+  "name": "dsh-markdown-bubble",
+  "version": "0.2.1",
+  "license": "MIT",
+  "repository": "git+https://github.com/DDDMUC/dsh-markdown-bubble.git",
+  "gitHead": "6d5097aea3a2f971cdbded0ad5e64eb0acfae22d",
+  "tarball": "https://registry.npmjs.org/dsh-markdown-bubble/-/dsh-markdown-bubble-0.2.1.tgz",
+  "integrity": "sha512-4xHn/hXZTDjuVsQXsIoIlAHXCWOoJ8DEE1KNbXe+lfTTBqhU0eD3rgORiKVOUPk710GO/Mw9uTTG3nzmyIvHQQ==",
+  "removedLifecycleScripts": [],
+  "modifiedFiles": [
+    "README.md",
+    "src/client.js"
+  ],
+  "market": null
+}

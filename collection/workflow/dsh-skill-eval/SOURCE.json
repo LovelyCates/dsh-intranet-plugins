@@ -1,0 +1,22 @@
+{
+  "name": "dsh-skill-eval",
+  "version": "1.26.0",
+  "tarball": "https://registry.npmjs.org/dsh-skill-eval/-/dsh-skill-eval-1.26.0.tgz",
+  "integrity": "sha512-7AKjfzSe+NmC6mU67pO+wjj7r5r+C37OieLsNmuzT/WB78Hf4svHOLEtqgqFGIspJ9DDUXNfr9a3WgbRcnnf4w==",
+  "gitHead": "2a0fc3ea2477a51a581b0476acc9da232d11ab37",
+  "repository": "git+https://github.com/carlslin/dsh-skill-eval.git",
+  "license": "MIT",
+  "removedLifecycleScripts": [
+    "prepare"
+  ],
+  "modifiedFiles": [
+    "README.md",
+    "README.zh.md",
+    "cordis.patch.yml",
+    "package.json"
+  ],
+  "remoteImagesRemovedFrom": [
+    "README.md",
+    "README.zh.md"
+  ]
+}

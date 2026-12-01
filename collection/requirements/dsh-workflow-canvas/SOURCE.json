@@ -1,0 +1,13 @@
+{
+  "name": "dsh-workflow-canvas",
+  "version": "1.7.4",
+  "tarball": "https://registry.npmjs.org/dsh-workflow-canvas/-/dsh-workflow-canvas-1.7.4.tgz",
+  "integrity": "sha512-ASGTtW+dvtjgTANyQiOIGQ449pBuChy6UkpdFDHU6ijwypO6HBrlJoXR3rW9v0CaBxw2X03/hZ8I9cGZgHvJ7Q==",
+  "gitHead": "f96c3b4ef1f08d98121330d0a12723b368b181f5",
+  "repository": "git+https://github.com/Wasabi2575/dsh-workflow-canvas.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "README.zh.md"
+  ]
+}

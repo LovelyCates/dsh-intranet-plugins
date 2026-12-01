@@ -1,0 +1,29 @@
+# DSH profile bundle for dated, categorised session titles.
+#
+# Selecting this bundle replaces the shipped first-prompt title provider. The
+# inserted row is the provider package itself; disabling `session-title-llm`
+# keeps only one provider registered, as the title service requires.
+- id: session-title-llm
+  disabled: true
+
+- insert:
+    - id: session-title-stamp
+      name: dsh-session-title-stamp
+      config:
+        # Refresh after a completed turn, at most once every 2 minutes, and
+        # stop automatic refreshes after 100 user messages.
+        refreshOnTurnEnd: true
+        refreshMinIntervalMs: 120000
+        refreshMaxTurns: 100
+        categoryPreset: zh
+        # MMDD matches the reference list (1027). The template can also use
+        # {YYYYMMDD}, {YYMM}, {HHmm}, {type}, {topic}, etc.
+        dateFormat: MMDD
+        # Omit timeZone to follow the host's local zone.
+        maxInputBytes: 4096
+        maxOutputTokens: 4096
+        timeoutMs: 90000
+        # Optional: repair fallback titles of live sessions on startup.
+        backfillOnStart: false
+        backfillMaxSessions: 30
+        backfillIntervalMs: 2000

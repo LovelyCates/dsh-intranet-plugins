@@ -1,0 +1,8 @@
+{
+  "name": "@lukstei/util-review-ui",
+  "version": "0.2.2-rc.5.18",
+  "tarball": "https://registry.npmjs.org/@lukstei/util-review-ui/-/util-review-ui-0.2.2-rc.5.18.tgz",
+  "integrity": "sha512-eKn+Kt1yeaVn6okQRERQMjA7upTvNQakyvIVYVzlbgsIe1zns1qtnmmjw80wBPNDKinkeFvEIRz69Fd2jx2UiA==",
+  "repository": "git+https://github.com/lukstei/dsh-plugins.git",
+  "license": "MIT"
+}

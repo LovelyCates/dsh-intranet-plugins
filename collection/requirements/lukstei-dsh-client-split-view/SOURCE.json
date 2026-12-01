@@ -1,0 +1,14 @@
+{
+  "name": "@lukstei/dsh-client-split-view",
+  "version": "0.2.2-rc.5.18",
+  "tarball": "https://registry.npmjs.org/@lukstei/dsh-client-split-view/-/dsh-client-split-view-0.2.2-rc.5.18.tgz",
+  "integrity": "sha512-z7aBq6azvUlX/cJshNZ5U69Q1/Ea/NTdEY+rPVs/tjhVal9MlYF7+i9kgWpapWrSwIki/iKPYaETbk/hDsUWUA==",
+  "repository": "git+https://github.com/lukstei/dsh-plugins.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "package.json",
+    "third-party/lukstei-util-review-ui-LICENSE",
+    "third-party/lukstei-util-review-ui.json"
+  ]
+}

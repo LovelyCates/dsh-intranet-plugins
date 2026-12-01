@@ -1,0 +1,28 @@
+{
+  "name": "dsh-data-quality",
+  "version": "0.3.30",
+  "license": "Apache-2.0",
+  "repository": "git+https://github.com/PerryLink/dsh-data-quality.git",
+  "gitHead": "ccd7ab5e6cde48017f2242c8001aca93bf1055f5",
+  "tarball": "https://registry.npmjs.org/dsh-data-quality/-/dsh-data-quality-0.3.30.tgz",
+  "integrity": "sha512-/UmMSnQ0f1FlvmzlRdfBru7l79YQ6go03+1hbolS1jKDiWMBe/whWTdk2yw0aCcQ1Pxx1QKVzTMYfb2uEV3p1A==",
+  "removedLifecycleScripts": [
+    "prepare"
+  ],
+  "modifiedFiles": [
+    "README.en.md",
+    "README.es.md",
+    "README.hi.md",
+    "README.md",
+    "README.pt.md",
+    "package.json"
+  ],
+  "market": {
+    "source": "awesome-dsh-plugin",
+    "stars": 56,
+    "starsCheckedAt": "2026-12-01T03:46:37.813Z",
+    "downloads": 4138,
+    "downloadsStart": "2026-11-01",
+    "downloadsEnd": "2026-11-30"
+  }
+}

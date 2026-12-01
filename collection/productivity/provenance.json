@@ -1,0 +1,150 @@
+[
+  {
+    "slug": "dsh-office-tools",
+    "name": "dsh-office-tools",
+    "version": "1.0.9",
+    "license": "MIT",
+    "repository": "git+https://github.com/kw78/dsh-office-tools.git",
+    "tarball": "https://registry.npmjs.org/dsh-office-tools/-/dsh-office-tools-1.0.9.tgz",
+    "integrity": "sha512-925OR4geIE8a5hY+Za6Kqih22jkOrqT9dmuWWXMlLhXD/4nXY03Gf2LQB2tM6WE3fZyqLQLWyvBa80sXyVu0bg==",
+    "gitHead": "9541dd07b2a8de794762bcffe84fdfe85a22313f",
+    "modifiedFiles": [
+      "README.md",
+      "README.zh.md",
+      "package.json"
+    ]
+  },
+  {
+    "slug": "dsh-outline-lint",
+    "name": "dsh-outline-lint",
+    "version": "0.1.6",
+    "license": "MIT",
+    "repository": "git+https://github.com/zjukop3/dsh-verify-kit.git",
+    "tarball": "https://registry.npmjs.org/dsh-outline-lint/-/dsh-outline-lint-0.1.6.tgz",
+    "integrity": "sha512-EXCzQK6ojjIjhltM2CoLlf7HmPxn/egch8P6DgnuSiEKvtiBZNWFjBiuZjouAx44toNGlsx5taYJzysDUtgDCQ==",
+    "gitHead": "511fef9d157fb22c15df2b3eacfefcb013df528d",
+    "modifiedFiles": [
+      "README.md",
+      "src/index.js"
+    ]
+  },
+  {
+    "slug": "dsh-plugin-mermaid-gb-svg",
+    "name": "dsh-plugin-mermaid-gb-svg",
+    "version": "0.1.5",
+    "license": "MIT",
+    "repository": "git+https://github.com/sandyyst/dsh-plugin-mermaid-gb-svg.git",
+    "tarball": "https://registry.npmjs.org/dsh-plugin-mermaid-gb-svg/-/dsh-plugin-mermaid-gb-svg-0.1.5.tgz",
+    "integrity": "sha512-hZRSXWNw6xPLcJnqI2xwv2+xuoq/b55bAxge3iueo/XMFJELK1WsGXkpmXBNMzW9qqIvReL+CybUJapVOexE5g==",
+    "gitHead": "03f46b12befd3825aea36c629b5fb24fd2f4d2f8",
+    "modifiedFiles": [
+      "README.md",
+      "README.zh.md",
+      "lib/index.js",
+      "package.json"
+    ]
+  },
+  {
+    "slug": "dsh-plugin-fact-vault",
+    "name": "dsh-plugin-fact-vault",
+    "version": "0.1.0",
+    "license": "MIT",
+    "repository": "git+https://github.com/121212165/dsh-plugin-fact-vault.git",
+    "tarball": "https://registry.npmjs.org/dsh-plugin-fact-vault/-/dsh-plugin-fact-vault-0.1.0.tgz",
+    "integrity": "sha512-2NSZ3fBCrf3JiEIlGIipzR2gRxYQfvt+QrF8xohvst5aEQswzIJENYylg1kdbUsCnQMxHRXw2sW6HXS0ih0aiA==",
+    "gitHead": "525a1577a1d115ea25d20ebaeaa6d7a5ee26cd30",
+    "modifiedFiles": [
+      "package.json"
+    ]
+  },
+  {
+    "slug": "dsh-plugin-highlight-notes",
+    "name": "dsh-plugin-highlight-notes",
+    "version": "0.2.0",
+    "license": "MIT",
+    "repository": "git+https://github.com/raven3005672/dsh-plugin-highlight-notes.git",
+    "tarball": "https://registry.npmjs.org/dsh-plugin-highlight-notes/-/dsh-plugin-highlight-notes-0.2.0.tgz",
+    "integrity": "sha512-EVYJOJBAc74ays/FESL95G9TS96CPnY4R+j4XqBmudc/wXNnkUgcN3nfsdiboVOrIKpS6GEuwLO7cDa6LvKPpQ==",
+    "gitHead": "e769fc8bbe5bc3a4fb27b4dedbf8bc41c038bb13",
+    "modifiedFiles": [
+      "README.md",
+      "lib/index.js",
+      "package.json"
+    ]
+  },
+  {
+    "slug": "dsh-plugin-session-archive",
+    "name": "dsh-plugin-session-archive",
+    "version": "0.1.2",
+    "license": "MIT",
+    "repository": "git+https://github.com/SSHOOTING/dsh-plugin-session-archive.git",
+    "tarball": "https://registry.npmjs.org/dsh-plugin-session-archive/-/dsh-plugin-session-archive-0.1.2.tgz",
+    "integrity": "sha512-01w3YdVitXYP3AvzuUAEayKErCv5INncfG6P2yG/6Z2bUPeGQCfAMkYqJkCpBPH8nX/Wa6jZgi1nrN1SrOpzOQ==",
+    "gitHead": null,
+    "modifiedFiles": [
+      "package.json"
+    ]
+  },
+  {
+    "slug": "dsh-plugin-message-history",
+    "name": "dsh-plugin-message-history",
+    "version": "1.0.6",
+    "license": "MIT",
+    "repository": "git+https://github.com/Domush/dsh-plugin-message-history.git",
+    "tarball": "https://registry.npmjs.org/dsh-plugin-message-history/-/dsh-plugin-message-history-1.0.6.tgz",
+    "integrity": "sha512-QKn0vz7nap+IB2kwKs4RKkx01qG8wVhMhHmceTGaHikAmXfi8WGieUQQihL+rbw9DopJtXz4CRzCjs9gDgqSwA==",
+    "gitHead": "3f1fc011fa0a8e8cc09d22fc9f34d534b32a0585",
+    "modifiedFiles": [
+      "README.md",
+      "index.js"
+    ]
+  },
+  {
+    "slug": "dsh-table-ingest",
+    "name": "dsh-table-ingest",
+    "version": "0.2.6",
+    "license": "Apache-2.0",
+    "repository": "git+https://github.com/PerryLink/dsh-table-ingest.git",
+    "tarball": "https://registry.npmjs.org/dsh-table-ingest/-/dsh-table-ingest-0.2.6.tgz",
+    "integrity": "sha512-zGKmvGijA0mGNK8TBlsMMMC02x4i0pQf4MBBCnupDNHynyNkBcUt8TybnHDvs/zdJHo0L7CeIlIocmQ/ZE0Ssg==",
+    "gitHead": "b2d63d357e256de66cf4d787b941d2a53427573b",
+    "modifiedFiles": [
+      "README.en.md",
+      "README.es.md",
+      "README.hi.md",
+      "README.md",
+      "README.pt.md",
+      "lib/index.mjs",
+      "package.json",
+      "samples/quickstart/run.mjs"
+    ]
+  },
+  {
+    "slug": "dsh-sticky-note-panel",
+    "name": "dsh-sticky-note-panel",
+    "version": "1.0.11",
+    "license": "MIT",
+    "repository": "git+https://github.com/stallenlu/dsh-sticky-notes.git",
+    "tarball": "https://registry.npmjs.org/dsh-sticky-note-panel/-/dsh-sticky-note-panel-1.0.11.tgz",
+    "integrity": "sha512-w0FkwvmdgyvXhfPKFlXihE/x1zQaCs2VPDLaTw2xcRpXry+i33wSiKFpVtBdmRjh6Xu+I82mRnGksp0pr0HnbA==",
+    "gitHead": "94af2a70294921e7ab648fd2e8ac0f0a94c95c74",
+    "modifiedFiles": [
+      "client.js"
+    ]
+  },
+  {
+    "slug": "dsh-csv-analyst",
+    "name": "dsh-csv-analyst",
+    "version": "0.1.1",
+    "license": "MIT",
+    "repository": "git+https://github.com/ningbonb/dsh-csv-analyst.git",
+    "tarball": "https://registry.npmjs.org/dsh-csv-analyst/-/dsh-csv-analyst-0.1.1.tgz",
+    "integrity": "sha512-wzWEgLMimrc0fHlfPn2v/asbVb1NeSTKDtoh7X9S5DMo9Nkr7JvmplSLYg6mxA605lQ9A/4Gqhk8cdkPmH1bAw==",
+    "gitHead": "6fa2ea8952f0c14699b71c15f709c361364cf119",
+    "modifiedFiles": [
+      "README.md",
+      "README.zh.md",
+      "package.json"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "dsh-prompt-snippets",
+  "version": "1.5.0",
+  "tarball": "https://registry.npmjs.org/dsh-prompt-snippets/-/dsh-prompt-snippets-1.5.0.tgz",
+  "integrity": "sha512-sdPUMScMaOD+sWkNK1Jf04moxgz0wfPsnE1ObF19X8A1s7U/7bHhB/GfnY0C837aJDdK7k7AD/mTrQCRfikDsw==",
+  "gitHead": "80cc430128c3e00be940928f228026504b492b84",
+  "repository": "git+https://github.com/dadazhangn/dsh-prompt-snippets.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md"
+  ],
+  "remoteImagesRemovedFrom": [
+    "README.md"
+  ]
+}

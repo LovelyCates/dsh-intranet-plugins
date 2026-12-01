@@ -1,0 +1,60 @@
+# task-anchor — 本插件的 profile 挂载点。
+#
+# 不要在这里写 `id: dsh-task-anchor` 再加 `name: dsh-task-anchor`：
+# `id` 是 lib/index.js 里的 `export const name`（task-anchor），
+# `name` 必须与 package.json 的 name 完全一致（dsh-task-anchor）。
+- insert:
+    - id: task-anchor
+      name: 'dsh-task-anchor'
+      # 全部可省略；省略即为下列默认值（见 lib/policy.js normalizeConfig）。
+      config:
+        # 总开关。false 时插件挂载即返回，不注册任何 section / 监听器。
+        enabled: true
+        # 系统提示里的「中途消息处理契约」。约 320 tokens/请求，关掉可省。
+        # 关掉也会一并关掉「Suspended work」段（两者共用一个 section）。
+        contract: true
+        # turn-stopping 守卫（未完成 todo 的机械兜底）。
+        guard: true
+        # 插话时做什么：triage = 把被打断的计划记下来，落盘一份
+        # suspended-<session>.json，并在之后的系统提示里渲染「Suspended work」段；
+        # off = 不记，只保留下面的守卫。
+        onInterject: triage
+        # 守卫的推进方式：auto = 本轮结束前催一句（默认）；wait = 只记不催，等用户下一句。
+        returnPolicy: auto
+        # 插话落到某个 step 边界时要不要把回合停在那里（reject 该 step），
+        # 把插话文本交给下一回合开头交付：
+        #   off    = 不停（默认）；
+        #   always = 任何插话都停；
+        #   triage = 只停「像另一件事」的插话；文本像取消或补充修改时留在本轮里，
+        #            由模型按契约改写 todo（取消=删条目，补充=改条目）。
+        # triage 是关键词启发式（见 cancelPatterns / amendPatterns），不是语义判断。
+        # 结束一个正在跑的回合比把它记下来更强硬，所以默认 off；停回合会让宿主
+        # 播一次「任务结束」提示音。这是实验性开关，主路径是 §7.6 的同回合提示。
+        forceStop: off
+        # triage 用的标记（正则，不区分大小写）。给了就整体替换默认表；数组里的字符串
+        # 必须能被 RegExp 编译，编译失败的那条会被丢掉（不会拖垮插件）。
+        # cancelPatterns:
+        #   - 取消
+        #   - 算了
+        #   - never ?mind
+        # amendPatterns:
+        #   - 改成
+        #   - 换成
+        #   - instead
+        # 快照目录；省略时用 DSH_HOME/task-anchor，再退到 ~/.dsh/task-anchor。
+        # storeDir: ''
+        # 孤儿快照的清理阈值：写快照时顺手删掉「不属于当前会话」且超过这么多天的
+        # suspended-*.json（会话崩掉/被搁置后没人再来删的那些）。只碰本目录、只碰
+        # suspended-*.json；0 表示关闭。
+        storeTtlDays: 7
+        # true 时「本轮结束、下轮已有排队消息」也算触发条件（与插话共用同一守卫）。
+        triggerQueued: true
+        # 本轮最后一句是提问（以 ? / ？ 结尾）时不催，避免打断正常的「停下来问用户」。
+        skipWhenAsking: true
+        # 每个会话最多催几次；0 表示只观察不催。
+        maxNudgesPerSession: 6
+        # 提示里最多列几条未完成项，其余折叠成「...and N more」。
+        maxNoticeItems: 5
+        # todo 清单跨 turn 的有效期：写出后经过多少个 turn 就视为过期、不再当作任务锚。
+        # 只影响守卫；「Suspended work」段不按轮数过期（靠被挂起项是否还在清单里判断）。
+        maxStaleTurns: 3

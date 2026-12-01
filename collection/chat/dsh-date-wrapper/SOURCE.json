@@ -1,0 +1,8 @@
+{
+  "name": "dsh-date-wrapper",
+  "version": "0.4.8",
+  "tarball": "https://registry.npmjs.org/dsh-date-wrapper/-/dsh-date-wrapper-0.4.8.tgz",
+  "integrity": "sha512-U2hjHBnC8a0s/XPMtsbqxRL2QFkjl2L0ixiOUKScdtkqojhJNPj3uK4JxS1tQAUEN9Dw70v4H8+auMmwzQtVNw==",
+  "repository": "git+https://github.com/drscrewdriver/dsh-date-wrapper.git",
+  "license": "MIT"
+}

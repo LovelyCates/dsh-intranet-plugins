@@ -1,0 +1,9 @@
+{
+  "name": "dsh-session-export",
+  "version": "1.11.2",
+  "tarball": "https://registry.npmjs.org/dsh-session-export/-/dsh-session-export-1.11.2.tgz",
+  "integrity": "sha512-nl2IQziYLF5iy7xGoxn/RGPJwuEPBahjCCSPbOXnVbyq1x2f7A84wq0ohInYvN7hNSSB+hyDFiKVtEqsC05sHQ==",
+  "gitHead": "91be5354948db1f69d04efc8cafeb92960b9b7a7",
+  "repository": "git+https://github.com/kittimzhe/dsh-session-export.git",
+  "license": "MIT"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "dsh-repo-scanner",
+  "version": "0.1.3",
+  "license": "MIT",
+  "repository": "git+https://github.com/duyanta123/dsh-repo-scanner.git",
+  "gitHead": "8282001c94bebccdb5e77c5b3193b78b51fb9c45",
+  "tarball": "https://registry.npmjs.org/dsh-repo-scanner/-/dsh-repo-scanner-0.1.3.tgz",
+  "integrity": "sha512-GEifA5aQXLIaXpehgdy19OmFM0lOmspWr3Wce7PhbLsxgwnkrQxJfwYeRjyfmFDAqkpbbGIhglB0ipOcxphjMw==",
+  "removedLifecycleScripts": [
+    "prepublishOnly"
+  ],
+  "modifiedFiles": [
+    "README.md",
+    "README.zh-CN.md",
+    "package.json"
+  ],
+  "market": {
+    "source": "awesome-dsh-plugin",
+    "stars": 0,
+    "starsCheckedAt": "2026-12-01T03:46:37.813Z",
+    "downloads": 1063,
+    "downloadsStart": "2026-11-01",
+    "downloadsEnd": "2026-11-30"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "dsh-plugin-smooth-stream",
+  "version": "1.6.7",
+  "tarball": "https://registry.npmjs.org/dsh-plugin-smooth-stream/-/dsh-plugin-smooth-stream-1.6.7.tgz",
+  "integrity": "sha512-UZReqWkc0qley3yZonffJYuSaGhiaZoAvJlLAOBsugt1vOfX9nEGS92va7ERCev0xCYeHWP66RS7+8Swp33TjA==",
+  "gitHead": "77fd2312f199d2cac1458b8c111b27e49b4b2159",
+  "repository": "git+https://github.com/SpookySandwich/dsh-plugin-smooth-stream.git",
+  "license": "MIT"
+}

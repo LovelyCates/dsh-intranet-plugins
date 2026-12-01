@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rhythm">
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="#F6EFE3"/>
+  <path d="M32 14.5a18 18 0 0 1 15.9 9.4" fill="none" stroke="#C25B3A" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="32" cy="33" r="18.5" fill="none" stroke="#22312C" stroke-width="3.6"/>
+  <path d="M32 23.2c4.6 5.2 7.3 8.7 7.3 12.2a7.3 7.3 0 1 1-14.6 0c0-3.5 2.7-7 7.3-12.2Z" fill="#2F7F79"/>
+  <path d="M32 28.5c2 2.5 3.2 4.2 3.2 5.9" fill="none" stroke="#F6EFE3" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+  <path d="M45.5 44.5c2.4 1.4 3.7 3.4 3.7 5.6" fill="none" stroke="#D6A13F" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

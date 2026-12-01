@@ -1,0 +1,9 @@
+{
+  "name": "dsh-ui-alt",
+  "version": "0.2.446",
+  "tarball": "https://registry.npmjs.org/dsh-ui-alt/-/dsh-ui-alt-0.2.446.tgz",
+  "integrity": "sha512-wnxMtyBHc+GZIVZ7mhrc/42QE/+Ra7bD6Ln3p0sr3TNLzWc58wSWT4R417l3Nt4O9p5NgTNLuRMvUjwnuy7/1w==",
+  "gitHead": "e2038e1ce1ec78fc92547d3265c3780f6191982c",
+  "repository": "git+https://github.com/AomiRaku/dsh-ui-alt.git",
+  "license": "MIT"
+}

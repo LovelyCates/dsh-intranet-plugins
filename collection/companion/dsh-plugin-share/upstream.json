@@ -1,0 +1,11 @@
+{
+  "name": "dsh-plugin-share",
+  "version": "0.2.5",
+  "tarball": "https://registry.npmjs.org/dsh-plugin-share/-/dsh-plugin-share-0.2.5.tgz",
+  "integrity": "sha512-IU5/2xRyDBTyRs642D6qO+lOtRSYshhqpdndaN5MmUk4Dw/1fu90mU8sAGDlMcK6HhyUT1xTdVGrhJ1UN+FSrw==",
+  "repository": {
+    "url": "git+https://github.com/HGT158/dsh-plugin-share.git",
+    "type": "git"
+  },
+  "license": "MIT"
+}

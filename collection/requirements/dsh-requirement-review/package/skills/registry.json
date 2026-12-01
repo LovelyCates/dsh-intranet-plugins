@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "https://github.com/lichufeng123/ai-test-engineer",
+  "sourcePath": ".agents/skills",
+  "generatedAt": "2026-11-18T02:04:52.289Z",
+  "skills": [
+    {
+      "id": "requirement-spec-generate",
+      "description": "Use when prototypes, HTML demos, screenshots, rough PRDs, review notes, defect evidence, or mixed materials must become a reviewable requirement specification before rule or test-case generation.",
+      "files": [
+        {
+          "path": "requirement-spec-generate/SKILL.md",
+          "sha256": "e3c2cdeab4ef261fd5f8dd4cff62ad5f88a466ffb5921631c1bd43975e18257a"
+        }
+      ]
+    },
+    {
+      "id": "generate-business-assertions",
+      "description": "Use when reviewed requirements and current business knowledge must be converted into traceable business-flow rules, atomic assertions, change sets, and a human review gate before test-case generation.",
+      "files": [
+        {
+          "path": "generate-business-assertions/SKILL.md",
+          "sha256": "186295efa6042606395e25798244a4855fe18330f28d48f931d7d85d855459bc"
+        }
+      ]
+    },
+    {
+      "id": "test-case-generate",
+      "description": "Use when approved requirements and business rules must become reviewed functional test cases, regression impact, execution handoff, or test-discovered case updates without creating a competing baseline.",
+      "files": [
+        {
+          "path": "test-case-generate/SKILL.md",
+          "sha256": "4470236063b2ef179ed2635a5c4bcc82741ff879cca9a05ed30d8dae6f952081"
+        },
+        {
+          "path": "test-case-generate/references/list-result-consistency.md",
+          "sha256": "7fd64e9a6be0dc755844208bb64a89624f463d74c81a5324912cc069a7571d4c"
+        },
+        {
+          "path": "test-case-generate/references/permission-testing.md",
+          "sha256": "5e09c020e6981407b342bf2e7380f75b0bd88dbcec847ae113214fd297534f20"
+        },
+        {
+          "path": "test-case-generate/references/standard-test-report.md",
+          "sha256": "4de7e7ba90a070991aa4c24de6b75b598443830c77f4d3c62f05ecd38775fe56"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "dsh-session-insights",
+  "version": "0.8.3",
+  "tarball": "https://registry.npmjs.org/dsh-session-insights/-/dsh-session-insights-0.8.3.tgz",
+  "integrity": "sha512-Z05eFE48wVoq3t1EjE3XdvEG+kg05qVjiA2n2Gep0itMihkp/2CABo/F11l5TTlVFU8Gi2E6sDyIVoAoBdxr7A==",
+  "gitHead": "aac150f66166f5d06baa07c304e3b30493083286",
+  "repository": "git+https://github.com/GreenLv/dsh-session-insights.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "README.ru-RU.md",
+    "README.zh-CN.md"
+  ]
+}

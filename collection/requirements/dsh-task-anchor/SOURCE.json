@@ -1,0 +1,14 @@
+{
+  "name": "dsh-task-anchor",
+  "version": "0.4.1",
+  "tarball": "https://registry.npmjs.org/dsh-task-anchor/-/dsh-task-anchor-0.4.1.tgz",
+  "integrity": "sha512-Jvp7H6m6iiUuOy1hdxihanE/SXEgMws829ikQlUkybdi0Bp/nkHvRiPifLD7KgXF2ujFbSb6UgUBR0oFW+X68g==",
+  "gitHead": "375bb3d9569eff03f1190e8605ad9ac17a56b61f",
+  "repository": "git+https://github.com/7starsseeker/dsh-task-anchor.git",
+  "license": "Apache-2.0",
+  "modifiedFiles": [
+    "README.md",
+    "README.zh-CN.md",
+    "package.json"
+  ]
+}

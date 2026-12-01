@@ -1,0 +1,9 @@
+{
+  "name": "dsh-composer-history",
+  "version": "0.8.19",
+  "tarball": "https://registry.npmjs.org/dsh-composer-history/-/dsh-composer-history-0.8.19.tgz",
+  "integrity": "sha512-S6FCd2jwuz+Z25uH/kxVdr1Nzvwx7OxN3gBZwzHqH6SrNhyxxUDjpyWnPNgmYseMtvrQmxvT4NnoK4wpboN1Vw==",
+  "gitHead": "b629616abd8213743f1b46f031f52d2cbdec35be",
+  "repository": "git+https://github.com/PerryLink/dsh-composer-history.git",
+  "license": "Apache-2.0"
+}

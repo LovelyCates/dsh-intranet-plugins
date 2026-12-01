@@ -1,0 +1,17 @@
+{
+  "name": "dsh-plugin-bilingual-readme",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": "git+https://github.com/SSHOOTING/dsh-plugin-bilingual-readme.git",
+  "gitHead": null,
+  "tarball": "https://registry.npmjs.org/dsh-plugin-bilingual-readme/-/dsh-plugin-bilingual-readme-0.1.0.tgz",
+  "integrity": "sha512-/2Hfc00sTFW7e9ZVO6cfKIObNPx5ocBJo9m3pu4sabFmMwe5hkqxXErshL2BgDG+Ru2yc3Na853ax60ff+uCvA==",
+  "removedLifecycleScripts": [
+    "prepack"
+  ],
+  "modifiedFiles": [
+    "lib/core.js",
+    "package.json"
+  ],
+  "market": null
+}

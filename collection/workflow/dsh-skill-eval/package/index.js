@@ -1,0 +1,763 @@
+/**
+ * dsh-skill-eval — skill execution telemetry, scoring and optimization advice.
+ *
+ * Host-plane plugin. It records every `skill` tool load plus the stretch of work
+ * that follows it, then scores each skill 0-100 on two axes:
+ *
+ *   - static authoring quality (description, trigger cues, progressive
+ *     disclosure, size, examples) — computed from the live skill catalog
+ *   - live execution evidence (load failures, post-load tool errors, user
+ *     corrections, ignored loads, sibling collisions, cost) — folded from the
+ *     append-only event store
+ *
+ * The result is exposed three ways: the `skill_eval_report` tool (so the agent
+ * can read its own numbers and act on the cited fixes), a `/skill-eval` slash
+ * command, and an HTML dashboard served by the host web server.
+ *
+ * @module dsh-skill-eval
+ */
+import path from 'node:path';
+import z from '@deepseek-ai/schemastery';
+import { createAnalyzer } from "./lib/report.js";
+import { DEFAULT_THRESHOLDS, DEFAULT_WEIGHTS } from "./lib/score.js";
+import { createRecorder } from "./lib/recorder.js";
+import { manifestUrl, packageVersion, PLUGIN_VERSION } from "./lib/version.js";
+import { applySettings, FIELD_ZH, loadSettingsSync, normalizeSettings, parseFormSettings, renderConfigHtml, updateSettings, SETTINGS_FIELDS, SETTINGS_FILE, } from "./lib/settings.js";
+import { createInspectProvider } from "./lib/inspect.js";
+import { createSnapshots } from "./lib/snapshot.js";
+import { resolveDataDir } from "./lib/store.js";
+import { renderHtml, resolveLang } from "./lib/render.js";
+import { buildSettingsPayload, createOriginGate, effectiveWeightError, normalizeBasePath, readBody, readJsonBody, requestLang, statusOf, } from "./lib/http.js";
+import { registerSkillEvalCommand } from "./lib/command.js";
+import { REPORT_OUTPUT, REPORT_PARAMETERS, runReport, runReview } from "./lib/tools.js";
+export const name = 'skill-eval';
+/** Per-apply diagnostics surfaced by the `dev` view (the restart-skew detector). */
+const DIAGNOSTICS = {
+    routes: [],
+    tools: [],
+    inspectProvider: false,
+    warnings: [],
+    settingsFile: null,
+    settings: {},
+    settingsErrors: [],
+};
+// cordis 4 resolves `inject` as an array or a name -> config map, with no
+// required/optional split. Optional services are attached with `ctx.inject(...)`
+// below, which starts the callback only once that service is available.
+export const inject = ['tools', 'skills'];
+export const Config = z.object({
+    enabled: z.boolean().default(true).description('record skill telemetry and expose the report tool'),
+    dataDir: z.string().description('override the telemetry directory (default: $DSH_HOME/skill-eval/$DSH_PROFILE)'),
+    windowToolCalls: z
+        .natural()
+        .min(1)
+        .max(200)
+        .default(12)
+        .description('tool calls after a skill load that still count as evidence for that load'),
+    windowTtlMs: z
+        .natural()
+        .min(60_000)
+        .max(86_400_000)
+        .default(30 * 60_000)
+        .description('how long an open skill window keeps waiting for follow-up work'),
+    minSamples: z.natural().min(1).max(100).default(3).description('loads needed before a score stops being provisional'),
+    weights: z
+        .object({
+        static: z.natural().min(0).max(100).default(30).description('authoring quality weight'),
+        reliability: z.natural().min(0).max(100).default(25).description('load success and error weight'),
+        effectiveness: z.natural().min(0).max(100).default(30).description('user correction weight'),
+        efficiency: z.natural().min(0).max(100).default(15).description('cost weight'),
+    })
+        .description('relative weights; normalised to 100% automatically, set one to 0 to drop a dimension'),
+    thresholds: z
+        .object({
+        excellent: z.natural().min(1).max(100).default(90).description('A grade floor'),
+        good: z.natural().min(1).max(100).default(80).description('B grade floor'),
+        pass: z.natural().min(1).max(100).default(70).description('C grade floor'),
+    })
+        .description('grade bands; D stays above 60 and F below it'),
+    maxAdvice: z.natural().min(1).max(10).default(3).description('advice items returned per skill in the summary tool'),
+    tokenBudgetPerLoad: z
+        .natural()
+        .min(1000)
+        .default(20000)
+        .description('billable policy tokens a single skill load may cost before efficiency and advice react'),
+    cacheReadWeight: z
+        .number()
+        .min(0)
+        .max(1)
+        .default(0)
+        .description('how much a cached input token counts against the token budget (cache reads are near-free by default)'),
+    countTokens: z.boolean().default(true).description('attribute real provider usage to the open skill windows'),
+    redactCorrections: z
+        .boolean()
+        .default(false)
+        .description('store only a redacted placeholder for user correction text (privacy mode)'),
+    editBudgetMax: z.natural().min(1).max(10).default(4).description('edits a first-round skill may change at once'),
+    editBudgetMin: z.natural().min(1).max(10).default(1).description('edits allowed after the budget has annealed'),
+    editBudgetHorizon: z
+        .natural()
+        .min(1)
+        .default(6)
+        .description('accepted edits over which the budget anneals to its minimum'),
+    noveltyWindow: z
+        .natural()
+        .min(2)
+        .max(10)
+        .default(2)
+        .description('consecutive same-dimension edits that trigger an exploration directive'),
+    pruneMinLoads: z
+        .natural()
+        .min(1)
+        .default(12)
+        .description('loads required before a consistently low score becomes a prune recommendation'),
+    pruneMaxScore: z
+        .natural()
+        .min(0)
+        .max(100)
+        .default(60)
+        .description('score below which a well-sampled skill is a prune candidate'),
+    registerReviewTool: z
+        .boolean()
+        .default(true)
+        .description('register skill_eval_review (leakage critic + edit ledger)'),
+    adviceNoiseFloor: z
+        .boolean()
+        .default(true)
+        .description('only keep a rate-based advice severity when its bootstrap interval clears the threshold'),
+    turnReports: z.boolean().default(true).description('write one board per settled turn under reports/turns/'),
+    turnReportsKeep: z.natural().min(1).default(50).description('how many per-turn boards to keep'),
+    reportOnTurnEnd: z
+        .boolean()
+        .default(true)
+        .description('write reports/latest.md + latest.json after a turn settles (never enters the model context)'),
+    reportDir: z.string().description('override the snapshot directory (default: <dataDir>/reports)'),
+    ciResamples: z
+        .natural()
+        .min(0)
+        .max(2000)
+        .default(200)
+        .description('bootstrap resamples for the 95% score interval (0 disables it)'),
+    mcpErrorRatePercent: z
+        .natural()
+        .min(1)
+        .max(100)
+        .default(20)
+        .description('MCP server error-rate percent that raises a critical MCP fix'),
+    mcpToolErrorRatePercent: z
+        .natural()
+        .min(1)
+        .max(100)
+        .default(30)
+        .description('single MCP tool error-rate percent that raises a warning'),
+    mcpToolP95Ms: z
+        .natural()
+        .min(100)
+        .default(5000)
+        .description('per-tool MCP p95 latency that raises the mcp-tool-slow warning'),
+    mcpP95Ms: z.natural().min(100).default(3000).description('MCP p95 latency in ms that raises a slow-server warning'),
+    inspectProvider: z
+        .boolean()
+        .default(true)
+        .description('expose the eval data as a Cordis Inspect provider for developer mode'),
+    promptHint: z
+        .boolean()
+        .default(true)
+        .description('add the one-line usage hint to the system prompt (the only per-turn token cost, about 60 tokens)'),
+    registerTool: z.boolean().default(true).description('register the skill_eval_report tool'),
+    registerCommand: z.boolean().default(true).description('register the /skill-eval command'),
+    webDashboard: z
+        .boolean()
+        .default(true)
+        .description('serve the HTML dashboard and the JSON route the in-app popup reads'),
+    dashboardPath: z
+        .string()
+        .default('/skill-eval')
+        .description('path the dashboard is served on (change it when a reload could not reclaim the old route)'),
+    snapshots: z
+        .object({
+        latest: z.boolean().description('write reports/latest.md + latest.json after a turn settles'),
+        turns: z.boolean().description('write one board per settled turn under reports/turns/'),
+        keep: z.natural().min(1).max(500).description('how many per-turn boards to keep'),
+    })
+        .description('snapshot trio; when set, overrides reportOnTurnEnd, turnReports and turnReportsKeep'),
+});
+function safe(dispose) {
+    return () => {
+        try {
+            dispose();
+        }
+        catch {
+            // intentionally ignored: teardown failures must not escape into the host
+        }
+    };
+}
+function log(ctx, level, message) {
+    if (DIAGNOSTICS.warnings.length < 50)
+        DIAGNOSTICS.warnings.push(`${level}: ${message}`);
+    try {
+        const logger = typeof ctx.logger === 'function' ? ctx.logger('skill-eval') : ctx.logger;
+        logger?.[level]?.(message);
+    }
+    catch {
+        // logging is best effort
+    }
+    // `DSH_SKILL_EVAL_DEBUG=1` mirrors diagnostics to stderr, which is where a
+    // headless host (and a terminal launch) actually shows them.
+    try {
+        if (level === 'warn' || process.env.DSH_SKILL_EVAL_DEBUG === '1') {
+            console.warn('[skill-eval] ' + message);
+        }
+    }
+    catch {
+        // intentionally ignored: stderr mirror is best effort
+    }
+}
+function makeResolveSkill(ctx) {
+    return async (skillName, agent, signal) => {
+        const attempts = [
+            { scope: agent, signal },
+            { scope: agent, signal, cwd: process.cwd() },
+        ];
+        for (const options of attempts) {
+            try {
+                // snapshot() keeps the discovery-completeness flag list() drops; an
+                // incomplete catalog must mark the score provisional, not absent.
+                const snapshot = typeof ctx.skills.snapshot === 'function'
+                    ? await ctx.skills.snapshot(options)
+                    : { skills: await ctx.skills.list(options), complete: true };
+                const summary = (snapshot?.skills ?? []).find((s) => s.name === skillName);
+                if (!summary)
+                    continue;
+                const definition = await ctx.skills.get(skillName, options);
+                return { summary, definition, catalogComplete: snapshot?.complete !== false };
+            }
+            catch {
+                // try the next lookup shape
+            }
+        }
+        return null;
+    };
+}
+export function apply(ctx, config) {
+    const cfg = { ...config };
+    if (cfg.enabled === false)
+        return;
+    // Fill the same defaults the schema would, so the settings API can report
+    // effective values even when it is called from a bare config object.
+    cfg.weights = { ...DEFAULT_WEIGHTS, ...(cfg.weights ?? {}) };
+    cfg.thresholds = { ...DEFAULT_THRESHOLDS, ...(cfg.thresholds ?? {}) };
+    // Settings saved from the browser page win over the profile config; they are
+    // applied before the analyzer reads the object so a reload and a live edit
+    // behave the same way.
+    DIAGNOSTICS.routes = [];
+    DIAGNOSTICS.tools = [];
+    DIAGNOSTICS.warnings = [];
+    DIAGNOSTICS.inspectProvider = false;
+    let settingsDir = null;
+    // Profile `snapshots: {latest, turns, keep}` is applied first so it can be
+    // declared in the host config; settings.json (flat keys or aliases) still
+    // wins, matching the rest of the form ("saved values apply immediately").
+    {
+        const trio = cfg.snapshots;
+        if (trio && typeof trio === 'object') {
+            if (typeof trio.latest === 'boolean')
+                cfg.reportOnTurnEnd = trio.latest;
+            if (typeof trio.turns === 'boolean')
+                cfg.turnReports = trio.turns;
+            if (typeof trio.keep === 'number' && Number.isFinite(trio.keep))
+                cfg.turnReportsKeep = trio.keep;
+        }
+    }
+    // Diagnostics must show what was actually applied: a hand-edited value that
+    // fails validation is dropped from the config, so it must not be reported as
+    // saved (nor silently disappear without a warning).
+    const refreshSettingsDiagnostics = () => {
+        const normalized = normalizeSettings(settingsDir ? loadSettingsSync(settingsDir) : {});
+        DIAGNOSTICS.settings = normalized.values;
+        DIAGNOSTICS.settingsErrors = normalized.errors;
+        return normalized;
+    };
+    try {
+        settingsDir = resolveDataDir(cfg);
+        const { values, errors } = refreshSettingsDiagnostics();
+        applySettings(cfg, values);
+        DIAGNOSTICS.settingsFile = settingsDir ? path.join(settingsDir, SETTINGS_FILE) : null;
+        if (errors.length > 0)
+            log(ctx, 'warn', `skill-eval ignored ${errors.length} invalid saved setting(s): ${errors.map((item) => item.key).join(', ')}`);
+    }
+    catch (error) {
+        log(ctx, 'warn', `skill-eval settings load failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    if (cfg.pruneMinLoads === undefined)
+        cfg.pruneMinLoads = 12;
+    const analyzer = createAnalyzer(ctx, cfg);
+    ctx.effect(() => () => {
+        try {
+            analyzer.dispose();
+        }
+        catch {
+            // best effort on shutdown
+        }
+    }, 'skill-eval: analyzer');
+    analyzer.store.onError = (message) => {
+        DIAGNOSTICS.warnings.push(`store write failed: ${message}`);
+        log(ctx, 'warn', `skill-eval store write failed: ${message}`);
+    };
+    const recorder = createRecorder(ctx, cfg, {
+        store: analyzer.store,
+        resolveSkill: makeResolveSkill(ctx),
+    });
+    ctx.effect(() => () => {
+        try {
+            void recorder.dispose();
+        }
+        catch {
+            // best effort on shutdown
+        }
+    }, 'skill-eval: recorder');
+    // A settled turn writes the aggregated report to disk. This is the "result
+    // after every run" surface: it costs zero tokens because it never touches the
+    // model context.
+    // Always create the snapshotter and read the switches live: reportOnTurnEnd
+    // only controls latest.md/json, turnReports controls the per-turn boards, and
+    // a settings save must not need a restart (the UI promises immediate apply).
+    const snapshots = createSnapshots({
+        analyzer,
+        dir: cfg.reportDir ? String(cfg.reportDir) : path.join(analyzer.store.dir, 'reports'),
+        log: (message) => log(ctx, 'warn', message),
+        enabled: () => cfg.reportOnTurnEnd !== false,
+        turnReports: () => cfg.turnReports !== false,
+        turnReportsKeep: () => cfg.turnReportsKeep ?? 50,
+    });
+    if (snapshots) {
+        const offTurnStopping = ctx.on('agent/turn-stopping', (payload) => {
+            try {
+                // Label the board with the turn that actually settled. Without this a
+                // concurrent subagent turn (or a new load inside the debounce) would
+                // make the writer pick whatever turnLoads is globally newest.
+                const sessionId = payload?.agent ? String(payload.agent.id) : null;
+                const turn = typeof payload?.turn === 'number' ? payload.turn : null;
+                snapshots.request(sessionId ? { sessionId, turn } : null);
+            }
+            catch {
+                // intentionally ignored: snapshot request is best effort on turn stop
+            }
+        });
+        ctx.effect(() => () => {
+            try {
+                if (typeof offTurnStopping === 'function')
+                    offTurnStopping();
+            }
+            catch {
+                // best effort
+            }
+            void snapshots.dispose();
+        }, 'skill-eval: snapshots');
+    }
+    const reportDeps = () => ({
+        manifestUrl,
+        moduleVersion: PLUGIN_VERSION,
+        diagnostics: DIAGNOSTICS,
+    });
+    if (cfg.registerTool !== false) {
+        ctx.effect(() => {
+            const disposers = [];
+            DIAGNOSTICS.tools.push('skill_eval_report');
+            disposers.push(ctx.tools.register({
+                name: 'skill_eval_report',
+                description: 'Report recorded skill execution telemetry with a 0-100 score, an A-F grade and evidence-cited fixes. Use it when the user asks how a skill performed, why it is unreliable, or how to improve a skill. Every fix is backed by a recorded signal (failed loads, post-load tool errors, user corrections, ignored loads, sibling collisions, load latency) or a static authoring check.',
+                parameters: REPORT_PARAMETERS,
+                output: REPORT_OUTPUT,
+                async execute(args) {
+                    try {
+                        return await runReport(analyzer, args ?? {}, cfg, reportDeps());
+                    }
+                    catch (error) {
+                        return `skill_eval_report failed: ${error instanceof Error ? error.message : String(error)}`;
+                    }
+                },
+            }));
+            return () => {
+                for (const dispose of disposers)
+                    safe(dispose)();
+            };
+        }, 'skill-eval: report tool');
+    }
+    if (cfg.registerReviewTool !== false) {
+        ctx.effect(() => {
+            DIAGNOSTICS.tools.push('skill_eval_review');
+            const dispose = ctx.tools.register({
+                name: 'skill_eval_review',
+                description: 'Screen a proposed skill edit for leakage before applying it (benchmark names, hardcoded answers/dates/paths, task-specific logic) and record the hypothesis + verdict in the audit ledger. Use it before rewriting a skill because of eval feedback.',
+                parameters: {
+                    type: 'object',
+                    properties: {
+                        skill: { type: 'string', description: 'skill being edited' },
+                        dimension: {
+                            type: 'string',
+                            enum: ['static', 'reliability', 'effectiveness', 'efficiency', 'mcp', 'lifecycle'],
+                            description: 'which dimension this edit targets (drives the exploration directive)',
+                        },
+                        hypothesis: { type: 'string', description: 'what should improve and how it will be measured' },
+                        diff: { type: 'string', description: 'the proposed change, as a diff or the new body text' },
+                    },
+                    required: ['skill'],
+                    additionalProperties: false,
+                },
+                output: {
+                    schema: { type: 'string', description: 'verdict and reasons' },
+                    render(_args, value) {
+                        return [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value) }];
+                    },
+                },
+                async execute(args) {
+                    return runReview(analyzer, args);
+                },
+            });
+            return () => safe(dispose);
+        }, 'skill-eval: review tool');
+    }
+    if (cfg.registerCommand !== false) {
+        registerSkillEvalCommand(ctx, analyzer, cfg, () => ({
+            reportDir: cfg.reportDir,
+            settingsDir,
+            settingsKeys: SETTINGS_FIELDS.map((field) => field.key),
+            manifestUrl,
+            moduleVersion: PLUGIN_VERSION,
+            diagnostics: DIAGNOSTICS,
+        }));
+    }
+    if (cfg.webDashboard !== false) {
+        const base = normalizeBasePath(cfg.dashboardPath, '/skill-eval', (message) => log(ctx, 'warn', message));
+        // The client bundle ships a fixed route contract: data/settings stay under
+        // /skill-eval even when the *pages* move, otherwise a custom dashboardPath
+        // silently breaks the panel and the native config form. Both canonical and
+        // custom-base aliases are registered below so either URL works.
+        const clientBase = '/skill-eval';
+        const dataPath = `${clientBase}/data`;
+        const gate = createOriginGate();
+        ctx.inject(['webServer'], (c) => {
+            c.effect(() => {
+                gate.rememberOrigin(c.webServer);
+                return () => { };
+            }, 'skill-eval: origin');
+        });
+        const { trustedWrite, trustedRead } = gate;
+        // The board's dev tab shows what the agent's `view:"dev"` report shows in
+        // short form: which generation is loaded, whether the package on disk moved
+        // ahead of it (the ESM-cache restart trap), how many routes this generation
+        // claimed, and whether the event store is healthy.
+        const diagnosticsPayload = () => {
+            const diskVersion = packageVersion();
+            return {
+                moduleVersion: PLUGIN_VERSION ?? null,
+                diskVersion,
+                skew: Boolean(PLUGIN_VERSION && diskVersion && PLUGIN_VERSION !== diskVersion),
+                routes: DIAGNOSTICS.routes.length,
+                tools: DIAGNOSTICS.tools.length,
+                inspectProvider: Boolean(DIAGNOSTICS.inspectProvider),
+                settingsFile: DIAGNOSTICS.settingsFile ?? null,
+                warnings: DIAGNOSTICS.warnings.length,
+            };
+        };
+        const writeReport = async (req, res) => {
+            if (!trustedRead(req)) {
+                res.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
+                res.end('cross-site report read rejected');
+                return;
+            }
+            const report = await analyzer.build();
+            res.writeHead(200, {
+                'content-type': 'application/json; charset=utf-8',
+                'cache-control': 'no-store',
+            });
+            // The pages may live under a custom dashboardPath; ship their exact
+            // paths so the client never hardcodes a route the host did not register.
+            const pages = PLUGIN_VERSION
+                ? { board: `${base}/board/${PLUGIN_VERSION}`, config: `${base}/board/${PLUGIN_VERSION}/config` }
+                : { board: base, config: `${base}/config` };
+            res.end(JSON.stringify({ ...report, dev: diagnosticsPayload(), pages }, null, 2));
+        };
+        const servePageAt = (pageBase) => async (req, res) => {
+            try {
+                if (!trustedRead(req)) {
+                    res.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });
+                    res.end('cross-site board read rejected');
+                    return;
+                }
+                const report = await analyzer.build();
+                const lang = resolveLang(req.headers?.['accept-language'], requestLang(req));
+                res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+                res.end(renderHtml(report, { base: pageBase, lang }));
+            }
+            catch (error) {
+                log(ctx, 'warn', `dashboard failed: ${error instanceof Error ? error.message : String(error)}`);
+                res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' });
+                res.end('skill-eval dashboard failed');
+            }
+        };
+        const handleConfig = async (req, res, url, pageBase = base) => {
+            const lang = resolveLang(req.headers?.['accept-language'], url.searchParams.get('lang'));
+            const send = (status, html) => {
+                res.writeHead(status, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+                res.end(html);
+            };
+            try {
+                if (req.method === 'POST') {
+                    if (!trustedWrite(req)) {
+                        send(403, 'cross-site settings write rejected');
+                        return;
+                    }
+                    const body = await readBody(req);
+                    const submitted = parseFormSettings(body);
+                    const { values, errors } = normalizeSettings(submitted);
+                    const weightError = effectiveWeightError(values, (cfg.weights ?? {}));
+                    if (weightError)
+                        errors.push(weightError);
+                    if (errors.length > 0) {
+                        send(400, renderConfigHtml({ config: cfg, base: pageBase, errors, lang }));
+                        return;
+                    }
+                    if (settingsDir)
+                        await updateSettings(settingsDir, values);
+                    applySettings(cfg, values);
+                    analyzer.invalidate();
+                    refreshSettingsDiagnostics();
+                    send(200, renderConfigHtml({ config: cfg, base: pageBase, saved: true, lang }));
+                    return;
+                }
+                send(200, renderConfigHtml({
+                    config: cfg,
+                    base: pageBase,
+                    saved: url.searchParams.get('saved') === '1',
+                    errors: [],
+                    lang,
+                }));
+            }
+            catch (error) {
+                const status = statusOf(error) === 413 ? 413 : 500;
+                send(status, status === 413 ? 'request body too large' : 'config failed');
+            }
+        };
+        // The JSON API is its own exact route so the popup keeps working even when
+        // the page route below cannot be reclaimed after a reload (the host keeps
+        // routes registered by a previous instance). The versioned alias is new on
+        // every release, so even a hot reload that cannot reclaim `dataPath` gets a
+        // working URL for the current generation.
+        const settingsPayload = () => buildSettingsPayload(SETTINGS_FIELDS, FIELD_ZH, cfg, PLUGIN_VERSION);
+        const handleSettingsApi = async (req, res) => {
+            const send = (status, payload) => {
+                res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+                res.end(JSON.stringify(payload, null, 2));
+            };
+            try {
+                if (req.method === 'POST') {
+                    if (!trustedWrite(req, { requireHeader: true })) {
+                        send(403, { saved: false, errors: [{ key: 'origin', message: 'cross-site settings write rejected' }] });
+                        return;
+                    }
+                    const body = await readJsonBody(req);
+                    const { values, errors } = normalizeSettings(body);
+                    const weightError = effectiveWeightError(values, (cfg.weights ?? {}));
+                    if (weightError)
+                        errors.push(weightError);
+                    if (errors.length > 0) {
+                        send(400, { saved: false, errors, values: settingsPayload().values });
+                        return;
+                    }
+                    if (settingsDir)
+                        await updateSettings(settingsDir, values);
+                    applySettings(cfg, values);
+                    analyzer.invalidate();
+                    refreshSettingsDiagnostics();
+                    send(200, { saved: true, errors: [], values: settingsPayload().values });
+                    return;
+                }
+                send(200, settingsPayload());
+            }
+            catch (error) {
+                const status = statusOf(error) === 413 ? 413 : 500;
+                send(status, {
+                    saved: false,
+                    errors: [{ key: 'server', message: status === 413 ? 'request body too large' : 'settings failed' }],
+                });
+            }
+        };
+        // The JSON API is registered under the canonical base (the client bundle
+        // fetches it there) and mirrored under a custom dashboardPath so a moved
+        // board keeps working when the canonical route is owned by an older
+        // generation. The prefix handler below also answers `/data` + `/settings`
+        // suffixes under the custom base.
+        const mirror = (p) => base !== clientBase ? [`${base}${p}`, ...(PLUGIN_VERSION ? [`${base}${p}/${PLUGIN_VERSION}`] : [])] : [];
+        const dataPaths = [...(PLUGIN_VERSION ? [`${dataPath}/${PLUGIN_VERSION}`] : []), dataPath, ...mirror('/data')];
+        // Settings API: the native plugin-config page renders this instead of the
+        // standalone HTML form. Versioned alias for the same hot-reload reason.
+        const settingsPaths = [
+            ...(PLUGIN_VERSION ? [`${clientBase}/settings/${PLUGIN_VERSION}`] : []),
+            `${clientBase}/settings`,
+            ...mirror('/settings'),
+        ];
+        for (const routePath of settingsPaths)
+            ctx.inject(['webServer'], (c) => {
+                c.effect(() => {
+                    let dispose;
+                    try {
+                        dispose = c.webServer.register({ kind: 'exact', path: routePath, handler: handleSettingsApi });
+                        DIAGNOSTICS.routes.push(routePath);
+                    }
+                    catch (error) {
+                        log(ctx, 'warn', `settings route ${routePath} not registered: ${error instanceof Error ? error.message : String(error)}`);
+                        return () => { };
+                    }
+                    return () => safe(dispose);
+                }, 'skill-eval: settings route');
+            });
+        for (const routePath of dataPaths)
+            ctx.inject(['webServer'], (c) => {
+                c.effect(() => {
+                    let dispose;
+                    try {
+                        dispose = c.webServer.register({
+                            kind: 'exact',
+                            path: routePath,
+                            async handler(req, res) {
+                                try {
+                                    await writeReport(req, res);
+                                }
+                                catch (error) {
+                                    log(ctx, 'warn', `data failed: ${error instanceof Error ? error.message : String(error)}`);
+                                    res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' });
+                                    res.end('skill-eval data failed');
+                                }
+                            },
+                        });
+                        DIAGNOSTICS.routes.push(routePath);
+                    }
+                    catch (error) {
+                        log(ctx, 'warn', `data route ${routePath} not registered: ${error instanceof Error ? error.message : String(error)}`);
+                        return () => { };
+                    }
+                    return () => safe(dispose);
+                }, 'skill-eval: data route');
+            });
+        // Exact routes are matched before any prefix route, so registering the page
+        // and the settings page exactly keeps them working even when a previous
+        // generation still owns the `${base}` prefix (routes cannot be reclaimed).
+        // Exact page routes cannot be reclaimed once an older generation owns them
+        // (hot reload replaces the plugin but the host keeps the old route). The
+        // versioned alias is therefore the reliable URL for the current generation,
+        // and the canonical paths stay as best-effort for a clean start.
+        const boardVersion = PLUGIN_VERSION || null;
+        const versionedBase = boardVersion ? `${base}/board/${boardVersion}` : null;
+        const configAt = (pageBase) => async (req, res) => {
+            const origin = `http://${req.headers?.host ?? 'localhost'}`;
+            await handleConfig(req, res, new URL(req.url ?? `${pageBase}/config`, origin), pageBase);
+        };
+        // Each route renders links/actions against its OWN base: the versioned page
+        // must post to the versioned config route, otherwise a hot reload sends the
+        // save back to a route the previous generation still owns.
+        const pageRoutes = [
+            { path: base, handler: servePageAt(base) },
+            { path: `${base}/config`, handler: configAt(base) },
+            ...(versionedBase
+                ? [
+                    { path: versionedBase, handler: servePageAt(versionedBase) },
+                    { path: `${versionedBase}/config`, handler: configAt(versionedBase) },
+                ]
+                : []),
+        ];
+        for (const pageRoute of pageRoutes)
+            ctx.inject(['webServer'], (c) => {
+                c.effect(() => {
+                    let dispose;
+                    try {
+                        dispose = c.webServer.register({ kind: 'exact', path: pageRoute.path, handler: pageRoute.handler });
+                        DIAGNOSTICS.routes.push(pageRoute.path);
+                    }
+                    catch (error) {
+                        log(ctx, 'warn', `page route ${pageRoute.path} not registered: ${error instanceof Error ? error.message : String(error)}`);
+                        return () => { };
+                    }
+                    return () => safe(dispose);
+                }, 'skill-eval: page route');
+            });
+        ctx.inject(['webServer'], (c) => {
+            c.effect(() => {
+                let dispose;
+                try {
+                    dispose = c.webServer.register({
+                        kind: 'prefix',
+                        path: base,
+                        async handler(req, res) {
+                            let origin = 'http://localhost';
+                            try {
+                                origin = c.webServer.getOrigin();
+                            }
+                            catch {
+                                // keep the fallback origin
+                            }
+                            const url = new URL(req.url ?? base, origin);
+                            try {
+                                if (url.pathname.replace(/\/$/, '').endsWith('/data')) {
+                                    await writeReport(req, res);
+                                    return;
+                                }
+                                if (url.pathname.replace(/\/$/, '').endsWith('/config')) {
+                                    await handleConfig(req, res, url);
+                                    return;
+                                }
+                                const report = await analyzer.build();
+                                const lang = resolveLang(req.headers?.['accept-language'], url.searchParams.get('lang'));
+                                res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+                                res.end(renderHtml(report, { base, lang }));
+                            }
+                            catch (error) {
+                                log(ctx, 'warn', `dashboard failed: ${error instanceof Error ? error.message : String(error)}`);
+                                res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' });
+                                res.end('skill-eval dashboard failed');
+                            }
+                        },
+                    });
+                    DIAGNOSTICS.routes.push(base);
+                }
+                catch (error) {
+                    log(ctx, 'warn', `dashboard route ${base} not registered: ${error instanceof Error ? error.message : String(error)}`);
+                    return () => { };
+                }
+                return () => safe(dispose);
+            }, 'skill-eval: dashboard');
+        });
+    }
+    // Developer-mode surface: the eval data registers next to the harness's own
+    // Service/Event/Config providers, so `cordis_inspect_query` can read it.
+    if (cfg.inspectProvider !== false) {
+        ctx.inject(['cordisInspect'], (c) => {
+            c.effect(() => {
+                try {
+                    const dispose = c.cordisInspect.register(createInspectProvider(analyzer));
+                    DIAGNOSTICS.inspectProvider = true;
+                    log(ctx, 'info', 'inspect provider "skill-eval" registered');
+                    return dispose;
+                }
+                catch (error) {
+                    log(ctx, 'warn', `inspect provider not registered: ${error instanceof Error ? error.message : String(error)}`);
+                    return () => { };
+                }
+            }, 'skill-eval: inspect provider');
+        });
+    }
+    ctx.inject(['systemPrompt'], (c) => {
+        c.effect(() => {
+            const stop = c.systemPrompt.section({
+                name: 'skill-eval:usage',
+                order: 118,
+                text: () => cfg.promptHint === false
+                    ? ''
+                    : 'Skill telemetry is recorded for every `skill` load. When asked how a skill performed or how to improve it, call `skill_eval_report` (pass {"skill":"<name>"} for one skill) and act on the cited fixes instead of guessing. Before editing a skill named in the report, screen the change with `skill_eval_review` (leakage critic) and record the hypothesis; ask `skill_eval_report` with view:"loop" for the next step and view:"validity" for what the evidence can and cannot support.',
+            });
+            return () => safe(stop);
+        }, 'skill-eval: prompt section');
+    });
+    log(ctx, 'info', `skill-eval: recording enabled, data dir ${analyzer.store.dir}`);
+}

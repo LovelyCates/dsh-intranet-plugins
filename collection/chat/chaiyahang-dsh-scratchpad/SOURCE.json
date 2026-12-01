@@ -1,0 +1,12 @@
+{
+  "name": "@chaiyahang/dsh-scratchpad",
+  "version": "0.6.0",
+  "tarball": "https://registry.npmjs.org/@chaiyahang/dsh-scratchpad/-/dsh-scratchpad-0.6.0.tgz",
+  "integrity": "sha512-X+uhDwQPt/CUY4JJ3cJn+T601wroOQieDj+Ak6E3X3GAowXWOiqGUemqtmn/GyBC+aIiy8HlwPOyDxcVKBTn9Q==",
+  "gitHead": "517b55d10339efb05a9912e35b571fe9518c473d",
+  "repository": "git+https://github.com/Chaiyahang/dsh-scratchpad.git",
+  "license": "MIT",
+  "localChanges": [
+    "Omit scratchpad.search.alt (Primary+Alt+F), which conflicts with native session.fork in DSH 0.2.2-rc.5. The main scratchpad.search command and the search field remain available."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "dsh-session-clock",
+  "version": "0.1.2",
+  "tarball": "https://registry.npmjs.org/dsh-session-clock/-/dsh-session-clock-0.1.2.tgz",
+  "integrity": "sha512-8xeGBqudv9bWpyzdgRtpAYEOzRNyvkki7qMdN+nIimbE2EiGshWpYQ+aBCtLh5RiNX5b80vrCEKP4vJHkwbMJw==",
+  "repository": "git+https://github.com/xfgil/dsh-session-clock.git",
+  "license": "MIT"
+}

@@ -1,0 +1,1757 @@
+/**
+ * Host half of the scratchpad panel.
+ *
+ * Notes and their attachments live here, not in the browser: one JSON document
+ * plus one file per attachment under the DSH data directory, so the panel and
+ * the Agent tools read and write the same durable store. The client talks to it
+ * through the authenticated shared Fetch channel at `/api/scratchpad/*`.
+ */
+import { copyFile, link, mkdir, open, readdir, readFile, rename, rm, stat, unlink, writeFile } from 'node:fs/promises';
+import { basename, join } from 'node:path';
+import os from 'node:os';
+
+const API = '/api/scratchpad';
+const DATA_VERSION = 1;
+const MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024;
+const MAX_TEXT_LENGTH = 200_000;
+const DEFAULT_LIST_LIMIT = 20;
+const MAX_LIST_LIMIT = 100;
+const EXPORT_FORMAT = 'dsh-scratchpad';
+const IMPORT_MAX_BYTES = 100 * 1024 * 1024;
+/** Attachment payload cap for JSON exports; aligned with the import cap so anything exportable re-imports. */
+const EXPORT_MAX_BYTES = IMPORT_MAX_BYTES;
+const MAX_IMPORT_NOTES = 5000;
+/** How often the orphan attachment sweep runs. */
+const GC_INTERVAL_MS = 60 * 60 * 1000;
+const MAX_TAGS = 12;
+const MAX_TAG_LENGTH = 32;
+/** Types a browser renders without executing anything; every other served file downloads. */
+const INLINE_IMAGE_TYPES = /^image\/(?:avif|bmp|gif|jpeg|jpg|png|webp|x-icon|vnd\.microsoft\.icon)$/;
+/** How long a soft-deleted note (and its attachment files) stays recoverable. */
+const DELETE_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+/** Daily snapshots live under this folder (inside the data directory); this many survive rotation. */
+const SNAPSHOT_DIR = 'snapshots';
+const SNAPSHOT_KEEP = 7;
+/** Prior texts kept per note, newest first; the file lives outside notes.json. */
+const MAX_NOTE_HISTORY = 10;
+/** Uploads not yet referenced by a note stay recoverable this long; after it the sweep reclaims them. */
+const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
+/** Hard cap on tracked pending uploads; the oldest entries give way first. */
+const PENDING_MAX = 500;
+/** Mutations hold this lock so two host processes sharing the data directory cannot interleave check-and-write. */
+const NOTES_LOCK_TIMEOUT_MS = 5000;
+/** A lock older than this belongs to a crashed holder and may be broken. */
+const NOTES_LOCK_STALE_MS = 15000;
+/**
+ * Consecutive auto-saves within this window count as one editing burst: only
+ * the text at the burst's start is recorded, so a minute of typing cannot fill
+ * the 10 slots with half-typed snapshots. Explicit checkpoints (⌘S, 记一下,
+ * Agent edits, imports) record regardless of the window.
+ */
+const HISTORY_MERGE_WINDOW_MS = 10 * 60 * 1000;
+
+/** A request-level failure with the HTTP status the channel should report. */
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+export function apply(ctx) {
+  const baseDir = resolveBaseDir(ctx);
+  const filesDir = join(baseDir, 'files');
+  const notesFile = join(baseDir, 'notes.json');
+  /** One-generation copy of the last good document, rotated in before every write. */
+  const backupFile = `${notesFile}.bak`;
+  /** Cross-process write gate; held for the duration of one mutation. */
+  const lockFile = `${notesFile}.lock`;
+
+  /** `{ revision, notes }`, loaded once and kept in memory. */
+  let cache = null;
+  let loading = null;
+  /** mtime+size last observed on disk for notes.json; a mismatch means another host process wrote. */
+  let diskStamp = null;
+  /** Serializes every mutation and the JSON write that follows it. */
+  let queue = Promise.resolve();
+  /**
+   * Uploaded attachments no note references yet. Two layers, two jobs:
+   * `recentUploads` registers synchronously so the orphan sweep — which may
+   * run before this request's queue task — always sees the file protected;
+   * the persisted `pending-uploads.json` keeps drafts alive across restarts.
+   */
+  const recentUploads = new Map();
+  const pendingFile = join(baseDir, 'pending-uploads.json');
+  let pendingUploads = null;
+  /** Per-note prior texts, keyed by note id. Derived data — no .bak rotation. */
+  const historyFile = join(baseDir, 'history.json');
+  let historyCache = null;
+
+  // -------------------------------------------------------------------
+  // Store
+  // -------------------------------------------------------------------
+
+  function enqueue(task) {
+    const run = queue.then(task, task);
+    queue = run.catch(() => {});
+    return run;
+  }
+
+  /** Cheap cross-process staleness probe: mtime+size of notes.json, null when the file is absent. */
+  async function diskStampOf() {
+    try {
+      const stats = await stat(notesFile);
+      return `${stats.mtimeMs}:${stats.size}`;
+    } catch {
+      return null;
+    }
+  }
+
+  async function load() {
+    if (cache) {
+      // Another host process (web and desktop share the data directory) may
+      // have written notes.json behind this cache. One stat per call detects
+      // that; on a mismatch drop the cache and reread, so the next write
+      // applies to the document that is actually on disk instead of silently
+      // overwriting the other process's notes. The read→stat gap remains a
+      // narrow theoretical window — the full fix is a real cross-process lock.
+      const stamp = await diskStampOf();
+      if (stamp === diskStamp) return cache;
+      cache = null;
+    }
+    if (!loading) {
+      loading = (async () => {
+        let parsed = null;
+        try {
+          parsed = JSON.parse(await readFile(notesFile, 'utf8'));
+        } catch (error) {
+          // ENOENT is a first run. Anything else is a torn or corrupt document:
+          // archive the bytes for manual recovery, then fall back to the rotated
+          // backup — which is also the right source when the live file is gone
+          // because a previous recovery already archived it.
+          const corrupt = error?.code !== 'ENOENT';
+          if (corrupt) await archiveCorruptStore(notesFile);
+          try {
+            parsed = JSON.parse(await readFile(backupFile, 'utf8'));
+            if (corrupt) ctx.logger?.warn?.('scratchpad: notes.json was unreadable; recovered from notes.json.bak');
+          } catch {
+            parsed = null;
+            if (corrupt) ctx.logger?.warn?.('scratchpad: notes.json was unreadable and notes.json.bak did not help; started an empty store (the bytes are kept as notes.json.corrupt-*)');
+          }
+        }
+        const state = sanitizeStore(parsed);
+        cache = state !== null ? state : { revision: 0, notes: [] };
+        diskStamp = await diskStampOf();
+        return cache;
+      })().finally(() => {
+        loading = null;
+      });
+    }
+    return loading;
+  }
+
+  async function writeState() {
+    await mkdir(filesDir, { recursive: true });
+    const body = `${JSON.stringify({ version: DATA_VERSION, revision: cache.revision, notes: cache.notes }, null, 2)}\n`;
+    const temp = `${notesFile}.${process.pid}.tmp`;
+    const backupTemp = `${backupFile}.${process.pid}.tmp`;
+    await writeFile(temp, body, 'utf8');
+    // Rotate the current document aside before replacing it, so the previous
+    // good generation survives a crash mid-write or a corrupting fault. The
+    // rotation is a hard link — zero bytes copied; the old inode simply lives
+    // on as the backup once the rename below swaps in the new document.
+    try {
+      await link(notesFile, backupTemp);
+      await rename(backupTemp, backupFile);
+    } catch (error) {
+      if (error?.code !== 'ENOENT') {
+        try {
+          await copyFile(notesFile, backupTemp);
+          await rename(backupTemp, backupFile);
+        } catch {}
+      }
+    }
+    await rename(temp, notesFile);
+    diskStamp = await diskStampOf();
+  }
+
+  function delay(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  /**
+   * Run `task` while holding the notes lock file. The lock closes the gap the
+   * mtime check cannot: between our stamp check and the write, another host
+   * process (web and desktop share the data directory) could write. Creation
+   * is exclusive; a lock older than NOTES_LOCK_STALE_MS belongs to a crashed
+   * holder and is broken. When the lock stays busy past the timeout we log and
+   * proceed unlocked — the mtime check still guards the common case.
+   */
+  async function withNotesLock(task) {
+    // First run: the data directory may not exist yet, and the lock lives in it.
+    await mkdir(baseDir, { recursive: true }).catch(() => {});
+    let handle = null;
+    const deadline = Date.now() + NOTES_LOCK_TIMEOUT_MS;
+    for (;;) {
+      try {
+        handle = await open(lockFile, 'wx');
+        break;
+      } catch (error) {
+        if (error?.code !== 'EEXIST') throw error;
+        if (Date.now() >= deadline) {
+          ctx.logger?.warn?.('scratchpad: notes lock stayed busy; applying the change without it (the mtime check still guards)');
+          return task(false);
+        }
+        try {
+          const stats = await stat(lockFile);
+          if (Date.now() - stats.mtimeMs > NOTES_LOCK_STALE_MS) {
+            await unlink(lockFile).catch(() => {});
+          }
+        } catch {}
+        await delay(25);
+      }
+    }
+    try {
+      await handle.writeFile(`${process.pid}\n`).catch(() => {});
+      return await task(true);
+    } finally {
+      await handle.close().catch(() => {});
+      await unlink(lockFile).catch(() => {});
+    }
+  }
+
+  /**
+   * Run one mutation against the live state, bump the revision, persist.
+   * Returning `false` from the operation declines the change: no bump, no write.
+   */
+  function mutate(operation) {
+    return enqueue(async () => {
+      return withNotesLock(async () => {
+        const state = await load();
+        const result = await operation(state);
+        if (result !== false) {
+          state.revision += 1;
+          await writeState();
+        }
+        return result;
+      });
+    });
+  }
+
+  /** Read-only pass over the live state; loads it if this is the first call. */
+  function readState() {
+    return load();
+  }
+
+  // -------------------------------------------------------------------
+  // Note history
+  // -------------------------------------------------------------------
+
+  async function loadHistory() {
+    if (historyCache) return historyCache;
+    try {
+      const parsed = JSON.parse(await readFile(historyFile, 'utf8'));
+      historyCache = parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)
+        && parsed.entries !== null && typeof parsed.entries === 'object' && !Array.isArray(parsed.entries)
+        ? parsed
+        : { version: 1, entries: {} };
+    } catch (error) {
+      // Same self-heal as notes.json: ENOENT is a first run, anything else
+      // keeps the corrupt bytes for manual recovery and starts empty.
+      const missing = error && error.code === 'ENOENT';
+      if (!missing) {
+        await archiveCorruptStore(historyFile);
+        ctx.logger?.warn?.('scratchpad: history.json was unreadable; archived it and started an empty history');
+      }
+      historyCache = { version: 1, entries: {} };
+    }
+    return historyCache;
+  }
+
+  async function writeHistory() {
+    const body = JSON.stringify(historyCache) + '\n';
+    const temp = `${historyFile}.${process.pid}.tmp`;
+    await writeFile(temp, body, 'utf8');
+    await rename(temp, historyFile);
+  }
+
+  /**
+   * Push the outgoing text of a note onto its history. Auto-saves merge by
+   * the burst window; checkpoints record unconditionally. Called INSIDE the
+   * mutation queue (never enqueue from here — that would deadlock), and its
+   * own failures are logged, never allowed to fail the save itself.
+   */
+  async function recordHistory(note, checkpoint) {
+    if (!note || typeof note.id !== 'string' || typeof note.text !== 'string') return;
+    try {
+      const doc = await loadHistory();
+      const entries = doc.entries[note.id] || (doc.entries[note.id] = []);
+      const newest = entries[0];
+      if (newest && newest.text === note.text) return;
+      if (checkpoint !== true && newest && note.updatedAt - newest.updatedAt < HISTORY_MERGE_WINDOW_MS) return;
+      entries.unshift({ text: note.text, updatedAt: note.updatedAt });
+      if (entries.length > MAX_NOTE_HISTORY) entries.length = MAX_NOTE_HISTORY;
+      await writeHistory();
+    } catch (error) {
+      ctx.logger?.warn?.('scratchpad: could not record note history:', error instanceof Error ? error.message : String(error));
+    }
+  }
+
+  /** Forget the history of ids whose notes are gone for good. Same queue rules. */
+  async function dropHistory(ids) {
+    if (ids.length === 0) return;
+    try {
+      const doc = await loadHistory();
+      let changed = false;
+      for (const id of ids) {
+        if (doc.entries[id]) {
+          delete doc.entries[id];
+          changed = true;
+        }
+      }
+      if (changed) await writeHistory();
+    } catch (error) {
+      ctx.logger?.warn?.('scratchpad: could not prune note history:', error instanceof Error ? error.message : String(error));
+    }
+  }
+
+  /** Sweep history of ids that no longer exist anywhere in the store. */
+  async function pruneHistory() {
+    await enqueue(async () => {
+      const state = await load();
+      const doc = await loadHistory();
+      const alive = new Set(state.notes.map((note) => note.id));
+      await dropHistory(Object.keys(doc.entries).filter((id) => !alive.has(id)));
+    });
+  }
+
+  // -------------------------------------------------------------------
+  // HTTP helpers
+  // -------------------------------------------------------------------
+
+  function json(value, status = 200) {
+    return new Response(JSON.stringify(value), {
+      status,
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    });
+  }
+
+  function badRequest(message) {
+    return new HttpError(400, message);
+  }
+
+  function wrap(handler) {
+    return async (request) => {
+      try {
+        return await handler(request);
+      } catch (error) {
+        if (error instanceof HttpError) {
+          return json({ ok: false, error: { code: 'scratchpad-error', message: error.message } }, error.status);
+        }
+        ctx.logger?.warn?.(`scratchpad: ${error instanceof Error ? error.stack || error.message : String(error)}`);
+        return json({ ok: false, error: { code: 'scratchpad-error', message: 'the scratchpad failed to handle this request' } }, 500);
+      }
+    };
+  }
+
+  async function readBody(request) {
+    try {
+      return await request.json();
+    } catch {
+      throw badRequest('body is not JSON');
+    }
+  }
+
+  // -------------------------------------------------------------------
+  // Routes
+  // -------------------------------------------------------------------
+
+  async function handleList(request) {
+    const url = new URL(request.url);
+    const trash = url.searchParams.get('view') === 'trash';
+    const archive = url.searchParams.get('view') === 'archive';
+    const includeTrash = url.searchParams.get('include') === 'trash';
+    const state = await readState();
+    // Conditional poll: when the client already holds this revision, skip the
+    // payload entirely — one revision covers both the live and trash views.
+    const since = Number(url.searchParams.get('since'));
+    if (Number.isInteger(since) && since === state.revision) {
+      return json({ ok: true, revision: state.revision, unchanged: true, notes: [] });
+    }
+    const live = state.notes.filter((note) => !note.deletedAt && !note.archivedAt);
+    const archived = state.notes.filter((note) => !note.deletedAt && note.archivedAt);
+    const trashed = state.notes.filter((note) => note.deletedAt);
+    // The client hides the history button for notes without recorded versions,
+    // so each live note carries its count (history is in memory — free here).
+    const hist = await loadHistory();
+    const withCount = (note) => ({ ...note, historyCount: hist.entries[note.id]?.length ?? 0 });
+    if (includeTrash && !trash && !archive) {
+      // Combined poll: all three lists in one response; one revision covers all.
+      return json({
+        ok: true,
+        revision: state.revision,
+        notes: live.map(withCount),
+        archived: archived.map(withCount),
+        trashed,
+      });
+    }
+    return json({
+      ok: true,
+      revision: state.revision,
+      notes: trash ? trashed : archive ? archived.map(withCount) : live.map(withCount),
+    });
+  }
+
+  async function handleSave(request) {
+    const body = await readBody(request);
+    const input = body?.note;
+    if (input === null || typeof input !== 'object') throw badRequest('missing note');
+    const note = writeNote(input);
+    // `baseUpdatedAt` is the updatedAt the client last saw for this note. When
+    // it no longer matches the stored note, someone else (another window or an
+    // Agent tool) changed it in between — refuse instead of clobbering, and
+    // hand the stored version back so the client can offer a resolution.
+    const baseUpdatedAt = Number.isFinite(body?.baseUpdatedAt) ? Math.round(body.baseUpdatedAt) : null;
+    let stored = null;
+    let revision = 0;
+    await mutate(async (state) => {
+      const index = state.notes.findIndex((item) => item.id === note.id);
+      if (index < 0) {
+        state.notes.push(note);
+        // A checkpointed first save (记一下 / ⌘S on a new note) records the
+        // finished version, so it can be restored after later edits.
+        if (body?.checkpoint === true) await recordHistory(note, true);
+        revision = state.revision + 1;
+        return;
+      }
+      if (baseUpdatedAt !== null && state.notes[index].updatedAt !== baseUpdatedAt) {
+        stored = state.notes[index];
+        return false;
+      }
+      // Checkpoints record even when the text is unchanged: the autosave may
+      // have persisted this text milliseconds before ⌘S arrived, and ⌘S must
+      // still make it a version (recordHistory dedupes identical texts).
+      if (state.notes[index].text !== note.text || body?.checkpoint === true) {
+        await recordHistory(state.notes[index], body?.checkpoint === true);
+      }
+      // Authorship tracks the TEXT, not the writer: metadata-only saves (pin,
+      // tags, attachments) keep the Agent flag, a text rewrite hands the note
+      // to the user. The client's own source field is never trusted.
+      note.source = state.notes[index].text === note.text ? (state.notes[index].source || null) : null;
+      state.notes[index] = note;
+      revision = state.revision + 1;
+    });
+    if (stored !== null) {
+      return json({
+        ok: false,
+        error: { code: 'scratchpad-conflict', message: 'the note changed elsewhere since it was loaded' },
+        note: stored,
+      }, 409);
+    }
+    // The response carries the fresh history count so the panel can show or
+    // hide the history button immediately after a checkpoint save.
+    const histDoc = await loadHistory();
+    return json({ ok: true, revision, note: { ...note, historyCount: histDoc.entries[note.id]?.length ?? 0 } });
+  }
+
+  async function handleDeleteNote(request) {
+    const body = await readBody(request);
+    if (body?.emptyTrash === true) {
+      // Empty the trash: hard-delete every soft-deleted note and its files now.
+      await forceSnapshot('pre-empty-trash');
+      const removedIds = [];
+      const attachments = await mutate((state) => {
+        const removed = [];
+        const kept = [];
+        for (const note of state.notes) {
+          if (note.deletedAt) removed.push(note);
+          else kept.push(note);
+        }
+        if (removed.length === 0) return [];
+        for (const note of removed) removedIds.push(note.id);
+        state.notes = kept;
+        return removed.flatMap((note) => note.attachments);
+      });
+      await dropHistory(removedIds);
+      await removeFiles(attachments);
+      return json({ ok: true });
+    }
+    const id = typeof body?.id === 'string' ? body.id : '';
+    if (!id) throw badRequest('missing note id');
+    const removedIds = [];
+    if (body?.permanent === true) {
+      // Hard delete from the trash view: drop the document and its files now.
+      const attachments = await mutate((state) => {
+        const index = state.notes.findIndex((item) => item.id === id);
+        if (index < 0) return [];
+        const [removed] = state.notes.splice(index, 1);
+        removedIds.push(removed.id);
+        return removed.attachments;
+      });
+      await dropHistory(removedIds);
+      await removeFiles(attachments);
+      return json({ ok: true });
+    }
+    await mutate((state) => {
+      const index = state.notes.findIndex((item) => item.id === id);
+      if (index < 0 || state.notes[index].deletedAt) return false;
+      // Soft delete: the note and the files behind its attachments stay on
+      // disk for the retention window so a delete can be undone.
+      state.notes[index] = { ...state.notes[index], deletedAt: Date.now() };
+    });
+    return json({ ok: true });
+  }
+
+  /** Permanently drop notes whose soft-delete grace period has elapsed. */
+  async function purgeExpired() {
+    const state = await readState();
+    const cutoff = Date.now() - DELETE_RETENTION_MS;
+    if (!state.notes.some((note) => note.deletedAt && note.deletedAt <= cutoff)) return;
+    const removedIds = [];
+    const expired = await mutate((current) => {
+      const removed = [];
+      const kept = [];
+      for (const note of current.notes) {
+        if (note.deletedAt && note.deletedAt <= cutoff) removed.push(note);
+        else kept.push(note);
+      }
+      if (removed.length === 0) return false;
+      for (const note of removed) removedIds.push(note.id);
+      current.notes = kept;
+      return removed.flatMap((note) => note.attachments);
+    });
+    if (expired !== false) {
+      await dropHistory(removedIds);
+      await removeFiles(expired);
+    }
+  }
+
+  async function handleUpload(request) {
+    const url = new URL(request.url);
+    const name = (url.searchParams.get('name') || 'attachment').slice(0, 200);
+    const type = (url.searchParams.get('type') || '').slice(0, 200);
+    // A declared length is rejected before buffering, so an oversized upload
+    // costs no memory; chunked bodies without the header fall through to the
+    // byte-count check after the read, exactly like handleImport.
+    const declared = Number(request.headers.get('content-length') || 0);
+    if (Number.isFinite(declared) && declared > MAX_ATTACHMENT_BYTES) throw new HttpError(413, 'attachment exceeds 25 MB');
+    const bytes = Buffer.from(await request.arrayBuffer());
+    if (bytes.byteLength === 0) throw badRequest('empty file');
+    if (bytes.byteLength > MAX_ATTACHMENT_BYTES) throw new HttpError(413, 'attachment exceeds 25 MB');
+    const attachment = await saveAttachment(bytes, name, type);
+    return json({ ok: true, attachment });
+  }
+
+  async function handleDeleteFile(request) {
+    const body = await readBody(request);
+    const storedName = typeof body?.storedName === 'string' ? body.storedName : '';
+    if (!/^[A-Za-z0-9-]{1,80}(?:\.[A-Za-z0-9]{1,10})?$/.test(storedName)) throw badRequest('missing attachment name');
+    const state = await readState();
+    const referenced = state.notes.some((note) => note.attachments.some((item) => item.storedName === storedName));
+    if (!referenced) {
+      await removeFiles([{ storedName }]);
+      // A registration or pending entry for a deleted file protects nothing;
+      // drop both now (the pending write serializes with the other writers).
+      for (const [key, entry] of recentUploads) {
+        if (entry.storedName === storedName) recentUploads.delete(key);
+      }
+      await enqueue(async () => {
+        const pending = await loadPending();
+        const kept = pending.filter((item) => item.storedName !== storedName);
+        if (kept.length !== pending.length) {
+          pendingUploads = kept;
+          try {
+            await writePending();
+          } catch (error) {
+            ctx.logger?.warn?.('scratchpad: could not prune pending uploads:', error instanceof Error ? error.message : String(error));
+          }
+        }
+      });
+    }
+    return json({ ok: true });
+  }
+
+  async function handleExport(request, idFilter = null) {
+    const url = new URL(request.url);
+    const withAttachments = url.searchParams.get('attachments') !== '0';
+    // Optional ids filter (query fallback): the panel's bulk-selection exports
+    // just those notes. GET queries have proven unreliable on the channel, so
+    // the client normally POSTs the ids instead (handleExportPost).
+    const rawIds = url.searchParams.getAll('ids');
+    const queryFilter = rawIds.length > 0
+      ? new Set(rawIds.flatMap((value) => String(value).split(',')).filter((id) => /^[A-Za-z0-9-]{1,80}$/.test(id)))
+      : null;
+    const effectiveFilter = idFilter !== null ? idFilter : queryFilter;
+    const state = await readState();
+    // The export is built as one in-memory base64 document, so guard it with
+    // the same budget the importer accepts and point at the two supported
+    // exits — a selection (ids filter) or a text-only export — instead of
+    // risking the host process on a single oversized request.
+    if (withAttachments) {
+      let payloadBytes = 0;
+      for (const note of state.notes) {
+        if (note.deletedAt) continue;
+        if (effectiveFilter !== null && !effectiveFilter.has(note.id)) continue;
+        for (const attachment of note.attachments) payloadBytes += attachment.size;
+      }
+      if (payloadBytes > EXPORT_MAX_BYTES) {
+        throw new HttpError(413, 'export exceeds 100 MB of attachments; export a selection or pass attachments=0');
+      }
+    }
+    const notes = [];
+    for (const note of state.notes) {
+      if (note.deletedAt) continue;
+      if (effectiveFilter !== null && !effectiveFilter.has(note.id)) continue;
+      const attachments = [];
+      for (const attachment of note.attachments) {
+        const entry = {
+          id: attachment.id,
+          name: attachment.name,
+          type: attachment.type,
+          size: attachment.size,
+          kind: attachment.kind,
+        };
+        if (withAttachments) {
+          try {
+            const bytes = await readFile(join(filesDir, attachment.storedName));
+            entry.data = bytes.toString('base64');
+          } catch {
+            entry.missing = true;
+          }
+        }
+        attachments.push(entry);
+      }
+      notes.push({
+        id: note.id,
+        text: note.text,
+        tags: note.tags,
+        pinned: note.pinned,
+        createdAt: note.createdAt,
+        updatedAt: note.updatedAt,
+        attachments,
+      });
+    }
+    const exportedAt = new Date().toISOString();
+    const stamp = `${exportedAt.slice(0, 10).replace(/-/g, '')}-${exportedAt.slice(11, 19).replace(/:/g, '')}`;
+    const document = { format: EXPORT_FORMAT, version: 1, exportedAt, notes };
+    return new Response(JSON.stringify(document, null, 2), {
+      status: 200,
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'content-disposition': `attachment; filename="scratchpad-${stamp}.json"`,
+        'cache-control': 'no-store',
+      },
+    });
+  }
+
+  /** Filtered export via POST body — the one channel that carries params reliably. */
+  async function handleExportPost(request) {
+    const body = await readBody(request);
+    const ids = Array.isArray(body?.ids)
+      ? body.ids.filter((id) => typeof id === 'string' && /^[A-Za-z0-9-]{1,80}$/.test(id))
+      : [];
+    if (ids.length === 0) throw badRequest('missing export ids');
+    return handleExport(request, new Set(ids));
+  }
+
+  /** Text exit-ramp: every live note as one Markdown file (no attachments). */
+  async function handleExportMarkdown(request) {
+    const body = await readBody(request);
+    const ids = Array.isArray(body?.ids)
+      ? body.ids.filter((id) => typeof id === 'string' && /^[A-Za-z0-9-]{1,80}$/.test(id))
+      : [];
+    const idFilter = ids.length > 0 ? new Set(ids) : null;
+    // Section labels arrive in the panel's language (DICTS strings, sanitized
+    // below); a bare API call falls back to the English defaults.
+    const labels = readExportLabels(body?.labels);
+    const state = await readState();
+    const live = state.notes
+      .filter((note) => !note.deletedAt && !note.archivedAt)
+      .filter((note) => !idFilter || idFilter.has(note.id))
+      .sort((left, right) => left.updatedAt - right.updatedAt);
+    const archived = state.notes
+      .filter((note) => !note.deletedAt && note.archivedAt)
+      .filter((note) => !idFilter || idFilter.has(note.id))
+      .sort((left, right) => left.archivedAt - right.archivedAt);
+    const parts = [`# ${labels.title}`, '', '> ' + new Date().toISOString().slice(0, 19).replace('T', ' ') + ' · ' + (live.length + archived.length) + ' notes', ''];
+    const renderNote = (note) => {
+      const when = note.archivedAt || note.updatedAt;
+      const d = new Date(when);
+      const pad = (value) => String(value).padStart(2, '0');
+      const stamp = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      parts.push('## ' + stamp, '');
+      if (note.tags.length > 0) parts.push('> ' + note.tags.map((tag) => '#' + tag).join(' '), '');
+      parts.push(note.text.trim() === '' ? labels.empty : note.text, '', '---', '');
+    };
+    for (const note of live) renderNote(note);
+    if (archived.length > 0) {
+      parts.push(`# ${labels.archive}`, '');
+      for (const note of archived) renderNote(note);
+    }
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
+    return new Response(parts.join('\n'), {
+      status: 200,
+      headers: {
+        'content-type': 'text/markdown; charset=utf-8',
+        'content-disposition': `attachment; filename="scratchpad-${stamp}.md"`,
+        'cache-control': 'no-store',
+      },
+    });
+  }
+
+  /**
+   * Merge a backup back in: same-id notes are replaced, new ids are appended.
+   * Attachment ids are re-minted so a repeated import never collides with the
+   * files it created last time; replaced notes' old files are removed.
+   */
+  async function handleImport(request) {
+    const declared = Number(request.headers.get('content-length') || 0);
+    if (Number.isFinite(declared) && declared > IMPORT_MAX_BYTES) throw new HttpError(413, 'import is larger than 100 MB');
+    const body = await readBody(request);
+    const document = body?.document;
+    if (document === null || typeof document !== 'object' || document.format !== EXPORT_FORMAT) {
+      throw badRequest('not a scratchpad export');
+    }
+    const rawNotes = Array.isArray(document.notes) ? document.notes.slice(0, MAX_IMPORT_NOTES) : [];
+    const stagedFiles = [];
+    const stagedNotes = [];
+    let totalBytes = 0;
+    try {
+      for (const raw of rawNotes) {
+        if (raw === null || typeof raw !== 'object') continue;
+        const attachments = [];
+        const rawAttachments = Array.isArray(raw.attachments) ? raw.attachments : [];
+        for (const rawAttachment of rawAttachments) {
+          if (rawAttachment === null || typeof rawAttachment !== 'object') continue;
+          const data = typeof rawAttachment.data === 'string' ? rawAttachment.data : '';
+          if (data === '') continue;
+          const payload = data.includes(',') ? data.slice(data.indexOf(',') + 1) : data;
+          const bytes = Buffer.from(payload, 'base64');
+          if (bytes.byteLength === 0) continue;
+          if (bytes.byteLength > MAX_ATTACHMENT_BYTES) throw new HttpError(413, 'an attachment exceeds 25 MB');
+          totalBytes += bytes.byteLength;
+          if (totalBytes > IMPORT_MAX_BYTES) throw new HttpError(413, 'import is larger than 100 MB');
+          const saved = await saveAttachment(bytes, rawAttachment.name, rawAttachment.type, false);
+          stagedFiles.push(saved);
+          attachments.push(saved);
+        }
+        const note = readNote({
+          id: raw.id,
+          text: raw.text,
+          tags: raw.tags,
+          pinned: raw.pinned,
+          createdAt: raw.createdAt,
+          updatedAt: raw.updatedAt,
+          attachments,
+        });
+        if (note !== null) {
+          note.deletedAt = 0;
+          stagedNotes.push(note);
+        }
+      }
+    } catch (error) {
+      await removeFiles(stagedFiles);
+      throw error;
+    }
+    if (stagedNotes.length === 0) throw badRequest('the export contains no importable notes');
+
+    // A merge replaces same-id notes wholesale; keep a snapshot so a bad
+    // import can be rolled back by hand from snapshots/<ts>-pre-import/.
+    await forceSnapshot('pre-import');
+    const obsolete = await mutate(async (state) => {
+      const removed = [];
+      for (const note of stagedNotes) {
+        const index = state.notes.findIndex((item) => item.id === note.id);
+        if (index < 0) {
+          state.notes.push(note);
+          continue;
+        }
+        const current = state.notes[index];
+        // A text-only export carries no attachment payloads; keep the live files
+        // instead of silently dropping them from the merged note.
+        const next = note.attachments.length === 0 && current.attachments.length > 0
+          ? { ...note, attachments: current.attachments }
+          : note;
+        if (current.text !== next.text) await recordHistory(current, true);
+        if (next.attachments !== current.attachments) removed.push(...current.attachments);
+        state.notes[index] = next;
+      }
+      return removed;
+    });
+    await removeFiles(obsolete);
+    return json({ ok: true, imported: stagedNotes.length, skipped: rawNotes.length - stagedNotes.length });
+  }
+
+  /** Earlier texts of one note, newest first. */
+  async function handleNoteHistory(request) {
+    const url = new URL(request.url);
+    const id = url.searchParams.get('id') || '';
+    if (!id) throw badRequest('missing note id');
+    const state = await readState();
+    if (!state.notes.some((note) => note.id === id)) return json({ ok: true, history: [] });
+    const doc = await loadHistory();
+    return json({ ok: true, history: doc.entries[id] || [] });
+  }
+
+  async function handleFile(request) {
+    const url = new URL(request.url);
+    const id = url.searchParams.get('id') || '';
+    const requestedThumb = url.searchParams.get('variant') === 'thumb';
+    if (!id) throw badRequest('missing attachment id');
+    const state = await readState();
+    let attachment = null;
+    for (const note of state.notes) {
+      const match = note.attachments.find((item) => item.id === id);
+      if (match) {
+        attachment = match;
+        break;
+      }
+    }
+    if (!attachment) {
+      const pending = await loadPending();
+      attachment = pending.find((item) => item.id === id) || null;
+    }
+    if (!attachment) return new Response('not found', { status: 404 });
+    let bytes;
+    let servedName = null;
+    try {
+      servedName = requestedThumb && attachment.thumbName ? attachment.thumbName : attachment.storedName;
+      bytes = await readFile(join(filesDir, servedName));
+    } catch {
+      if (servedName === null || servedName === attachment.storedName) return new Response('not found', { status: 404 });
+      servedName = attachment.storedName;
+      try {
+        bytes = await readFile(join(filesDir, servedName));
+      } catch {
+        return new Response('not found', { status: 404 });
+      }
+    }
+    // Inline only what a browser renders without running code — bitmaps, plus
+    // PDF for the browser's own viewer. svg/html and friends stay opaque bytes
+    // that download instead of rendering, so a hostile upload (or import) can
+    // never execute script in the app origin. The sandbox CSP is a second
+    // belt: even a mistyped document renders with no scripting and a unique
+    // origin.
+    const servingThumb = requestedThumb && servedName === attachment.thumbName;
+    const servedType = servingThumb ? 'image/webp' : attachment.type;
+    const inline = (INLINE_IMAGE_TYPES.test(servedType) || servedType === 'application/pdf') && url.searchParams.get('download') !== '1';
+    // PDFs opt out of the sandbox CSP: the browser's PDF viewer is a plugin
+    // context a sandboxed document cannot spawn, so a sandboxed PDF renders
+    // as a blank frame. The type above is exact-matched and nosniff is set;
+    // viewer script stays isolated from the app origin.
+    const headers = {
+      'content-type': inline ? servedType : 'application/octet-stream',
+      'content-length': String(bytes.byteLength),
+      'content-disposition': `${inline ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(attachment.name)}`,
+      'cache-control': 'private, max-age=31536000, immutable',
+      'x-content-type-options': 'nosniff',
+    };
+    if (!(inline && servedType === 'application/pdf')) headers['content-security-policy'] = 'sandbox';
+    return new Response(bytes, { status: 200, headers });
+  }
+
+  // -------------------------------------------------------------------
+  // Attachments on disk
+  // -------------------------------------------------------------------
+
+  /** Pending uploads, loaded once and kept in memory; corrupt bytes self-heal like the other documents. */
+  async function loadPending() {
+    if (pendingUploads) return pendingUploads;
+    try {
+      const parsed = JSON.parse(await readFile(pendingFile, 'utf8'));
+      pendingUploads = Array.isArray(parsed) ? parsed.map(readPendingEntry).filter(Boolean) : [];
+    } catch (error) {
+      if (error?.code !== 'ENOENT') {
+        await archiveCorruptStore(pendingFile);
+        ctx.logger?.warn?.('scratchpad: pending-uploads.json was unreadable; archived it and started empty');
+      }
+      pendingUploads = [];
+    }
+    return pendingUploads;
+  }
+
+  async function writePending() {
+    const body = `${JSON.stringify(pendingUploads)}\n`;
+    const temp = `${pendingFile}.${process.pid}.tmp`;
+    await writeFile(temp, body, 'utf8');
+    await rename(temp, pendingFile);
+  }
+
+  async function saveAttachment(bytes, name, type, track = true) {
+    const id = newId();
+    const kind = type.startsWith('image/') ? 'image' : 'file';
+    const extension = extensionOf(name);
+    const storedName = extension ? `${id}${extension}` : id;
+    const attachment = { id, name, type, size: bytes.byteLength, kind, storedName };
+    // Register BEFORE the file lands: the awaits below yield to the event
+    // loop, and an orphan sweep that slips between the write and a later
+    // registration would see an unreferenced file and delete it. If the write
+    // then fails, the stale registration protects nothing and expires.
+    recentUploads.set(id, { ...attachment, savedAt: Date.now() });
+    if (recentUploads.size > PENDING_MAX) {
+      const oldest = recentUploads.keys().next().value;
+      if (oldest !== undefined) recentUploads.delete(oldest);
+    }
+    await mkdir(filesDir, { recursive: true });
+    await writeFile(join(filesDir, storedName), bytes);
+    if (track) {
+      // Import passes track=false: its staged files become note-referenced or
+      // rolled back within the same request, so there is nothing to persist.
+      // Writers serialize through the mutation queue so a concurrent first
+      // loadPending cannot lose the entry to a cache overwrite.
+      return enqueue(async () => {
+        const list = await loadPending();
+        if (!list.some((item) => item.id === id)) list.push({ ...attachment, savedAt: Date.now() });
+        if (list.length > PENDING_MAX) list.splice(0, list.length - PENDING_MAX);
+        try {
+          await writePending();
+        } catch (error) {
+          ctx.logger?.warn?.('scratchpad: could not persist the pending upload:', error instanceof Error ? error.message : String(error));
+        }
+        return attachment;
+      });
+    }
+    return attachment;
+  }
+
+  async function removeFiles(attachments) {
+    await Promise.all(attachments.map(async (attachment) => {
+      if (!attachment || typeof attachment.storedName !== 'string' || attachment.storedName === '') return;
+      try {
+        await unlink(join(filesDir, attachment.storedName));
+      } catch {}
+    }));
+  }
+
+  /** Delete attachment files that no note (live or in the trash) references. */
+  async function sweepOrphans() {
+    await enqueue(async () => {
+      const state = await load();
+      const pending = await loadPending();
+      const referenced = new Set();
+      const noteNames = new Set();
+      for (const note of state.notes) {
+        for (const attachment of note.attachments) {
+          referenced.add(attachment.storedName);
+          if (attachment.thumbName) referenced.add(attachment.thumbName);
+          noteNames.add(attachment.storedName);
+          if (attachment.thumbName) noteNames.add(attachment.thumbName);
+        }
+      }
+      // Pending entries and in-memory registrations exist to keep just-uploaded
+      // files alive until the note save lands; drop the ones a note now
+      // references or that expired — they no longer protect anything.
+      const now = Date.now();
+      for (const [key, entry] of recentUploads) {
+        if (noteNames.has(entry.storedName) || now - entry.savedAt > PENDING_TTL_MS) recentUploads.delete(key);
+      }
+      for (const entry of recentUploads.values()) {
+        referenced.add(entry.storedName);
+        if (entry.thumbName) referenced.add(entry.thumbName);
+      }
+      const kept = pending.filter((entry) => !noteNames.has(entry.storedName) && now - entry.savedAt <= PENDING_TTL_MS);
+      if (kept.length !== pending.length) {
+        pendingUploads = kept;
+        try {
+          await writePending();
+        } catch (error) {
+          ctx.logger?.warn?.('scratchpad: could not prune pending uploads:', error instanceof Error ? error.message : String(error));
+        }
+      }
+      for (const entry of kept) {
+        referenced.add(entry.storedName);
+        if (entry.thumbName) referenced.add(entry.thumbName);
+      }
+      let entries;
+      try {
+        entries = await readdir(filesDir);
+      } catch {
+        return;
+      }
+      const orphans = [];
+      for (const name of entries) {
+        if (referenced.has(name)) continue;
+        orphans.push({ storedName: name });
+      }
+      if (orphans.length > 0) await removeFiles(orphans);
+    });
+  }
+
+  // -------------------------------------------------------------------
+  // Daily snapshots
+  // -------------------------------------------------------------------
+
+  /**
+   * Snapshot the whole store (notes document + every referenced attachment)
+   * into snapshots/<timestamp>/. Attachments are hard linked, so a snapshot
+   * costs near-zero bytes on APFS/ext4 and files hard-deleted later stay
+   * recoverable for as long as the snapshot folder survives rotation.
+   */
+  async function takeSnapshot(label) {
+    return enqueue(async () => {
+      const state = await load();
+      const dir = join(baseDir, SNAPSHOT_DIR, snapshotStamp(label));
+      const snapshotFiles = join(dir, 'files');
+      await mkdir(snapshotFiles, { recursive: true });
+      const body = JSON.stringify({ version: DATA_VERSION, revision: state.revision, notes: state.notes }, null, 2) + '\n';
+      await writeFile(join(dir, 'notes.json'), body, 'utf8');
+      const names = new Set();
+      for (const note of state.notes) {
+        for (const attachment of note.attachments) {
+          names.add(attachment.storedName);
+          if (attachment.thumbName) names.add(attachment.thumbName);
+        }
+      }
+      await Promise.all([...names].map(async (name) => {
+        const from = join(filesDir, name);
+        const to = join(snapshotFiles, name);
+        try {
+          await link(from, to);
+        } catch (error) {
+          if (error?.code === 'ENOENT') return;
+          try {
+            await copyFile(from, to);
+          } catch (copyError) {
+            // A snapshot missing an attachment is a silent data-loss hole; say so.
+            ctx.logger?.warn?.('scratchpad: snapshot could not capture attachment ' + name + ': '
+              + (copyError instanceof Error ? copyError.message : String(copyError)));
+          }
+        }
+      }));
+      await rotateSnapshots();
+      return dir;
+    });
+  }
+
+  /** Keep only the newest SNAPSHOT_KEEP snapshot folders. */
+  async function rotateSnapshots() {
+    const root = join(baseDir, SNAPSHOT_DIR);
+    let entries;
+    try {
+      entries = await readdir(root);
+    } catch {
+      return;
+    }
+    // Only touch machine-generated names, never a folder a user dropped in.
+    const stale = entries
+      .filter((name) => /^\d{4}-\d{2}-\d{2}T/.test(name))
+      .sort()
+      .reverse()
+      .slice(SNAPSHOT_KEEP);
+    await Promise.all(stale.map((name) => rm(join(root, name), { recursive: true, force: true }).catch(() => {})));
+  }
+
+  /**
+   * One snapshot per calendar day (UTC): skip when the newest snapshot folder
+   * is already from today. Forced snapshots (pre-import etc.) count as today's.
+   */
+  async function ensureDailySnapshot() {
+    let entries;
+    try {
+      entries = await readdir(join(baseDir, SNAPSHOT_DIR));
+    } catch {
+      entries = [];
+    }
+    const newest = entries.filter((name) => /^\d{4}-\d{2}-\d{2}T/.test(name)).sort().pop();
+    if (newest && newest.slice(0, 10) === new Date().toISOString().slice(0, 10)) return;
+    await takeSnapshot();
+  }
+
+  /** Best-effort snapshot before a destructive operation; never blocks it. */
+  function forceSnapshot(label) {
+    return takeSnapshot(label).catch((error) => {
+      ctx.logger?.warn?.('scratchpad: pre-change snapshot failed:', error instanceof Error ? error.message : String(error));
+    });
+  }
+
+  // -------------------------------------------------------------------
+  // Agent tools
+  // -------------------------------------------------------------------
+
+  function textOutput() {
+    return {
+      schema: { type: 'string' },
+      render: (_args, value) => [{ type: 'text', text: String(value) }],
+    };
+  }
+
+  function toolTimes(note) {
+    const updated = new Date(note.updatedAt).toISOString();
+    const created = new Date(note.createdAt).toISOString();
+    return `created ${created}, updated ${updated}`;
+  }
+
+  function previewOf(note) {
+    const text = note.text.replace(/\s+/g, ' ').trim();
+    if (text === '') return '(empty note)';
+    return text.length > 120 ? `${text.slice(0, 120)}…` : text;
+  }
+
+  function toolSummary(note) {
+    const tags = note.tags.length > 0 ? note.tags.map((tag) => `#${tag}`).join(' ') : null;
+    const bits = [`[${note.id}]`, note.archivedAt ? 'archived' : null, note.pinned ? 'pinned' : null, tags, previewOf(note), `(${note.attachments.length} attachment${note.attachments.length === 1 ? '' : 's'}, updated ${new Date(note.updatedAt).toISOString()})`];
+    return bits.filter(Boolean).join(' ');
+  }
+
+  function findNote(state, id) {
+    return state.notes.find((item) => item.id === id && !item.deletedAt);
+  }
+
+  /** Execute for scratchpad_attach, declared standalone to keep the definition object flat. */
+  const attachExecute = async (args, exec) => {
+    exec.signal.throwIfAborted();
+    const id = typeof args?.id === 'string' ? args.id : '';
+    const path = typeof args?.path === 'string' ? args.path.trim() : '';
+    if (path === '') throw new Error('path must be a local file path');
+    const displayName = (typeof args?.name === 'string' && args.name.trim() !== '')
+      ? args.name.trim().slice(0, 200)
+      : (basename(path) || 'attachment');
+    const state = await readState();
+    if (!findNote(state, id)) return `No scratchpad note with id "${id}". Call scratchpad_list to see the available notes.`;
+    let bytes;
+    try {
+      bytes = await readFile(path);
+    } catch {
+      throw new Error('could not read that file — check that the path exists and is readable');
+    }
+    if (bytes.byteLength === 0) throw new Error('that file is empty');
+    if (bytes.byteLength > MAX_ATTACHMENT_BYTES) throw new Error('that file exceeds the 25 MB attachment limit');
+    const attachment = await saveAttachment(bytes, displayName, mimeFromExtension(basename(path)));
+    const outcome = await mutate((current) => {
+      const note = findNote(current, id);
+      if (!note) return false;
+      note.attachments.push(attachment);
+      note.updatedAt = Date.now();
+      return true;
+    });
+    if (outcome !== true) {
+      // The note vanished mid-flight; the stored copy would be an orphan, so
+      // remove it now instead of waiting for the sweep.
+      await removeFiles([attachment]);
+      return `No scratchpad note with id "${id}". The file was not attached.`;
+    }
+    return 'Attached ' + attachment.name + ' (' + attachment.kind + ', ' + attachment.size + ' bytes) to scratchpad note ' + id + '.';
+  };
+
+  const tools = [
+    {
+      name: 'scratchpad_list',
+      description: 'List the notes in the user\'s Scratchpad panel (the sidebar "便签" page), newest first. Use it before answering questions about what the user has jotted down, or to find a note id for scratchpad_read / scratchpad_append / scratchpad_delete. For keyword lookup with context snippets prefer scratchpad_search. Returns one line per note with its id, a preview, pin state, attachment count and update time.',
+      parameters: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          query: { type: 'string', description: 'Optional case-insensitive text filter applied to note text, tags and attachment names.' },
+          tag: { type: 'string', description: 'Only notes carrying this tag (case-insensitive, exact tag).' },
+          limit: { type: 'integer', description: `Maximum notes to return (1-${MAX_LIST_LIMIT}, default ${DEFAULT_LIST_LIMIT}).` },
+        },
+      },
+      output: textOutput(),
+      async execute(args, exec) {
+        exec.signal.throwIfAborted();
+        const state = await readState();
+        const query = typeof args?.query === 'string' ? foldText(args.query.trim()) : '';
+        const tag = typeof args?.tag === 'string' ? foldText(args.tag.trim()) : '';
+        const limit = Math.min(Math.max(Number.isInteger(args?.limit) ? args.limit : DEFAULT_LIST_LIMIT, 1), MAX_LIST_LIMIT);
+        const matching = state.notes
+          .filter((note) => !note.deletedAt)
+          .filter((note) => tag === '' || note.tags.some((item) => foldText(item) === tag))
+          .filter((note) => query === ''
+            || foldText(note.text).includes(query)
+            || note.tags.some((item) => foldText(item).includes(query))
+            || note.attachments.some((item) => foldText(item.name).includes(query)))
+          .sort((left, right) => right.updatedAt - left.updatedAt)
+          .slice(0, limit);
+        if (matching.length === 0) return state.notes.length === 0 ? 'The scratchpad is empty.' : 'No scratchpad note matches that query.';
+        const header = `${state.notes.length} note${state.notes.length === 1 ? '' : 's'} in the scratchpad (showing ${matching.length}):`;
+        const lines = [header, ...matching.map((note) => `- ${toolSummary(note)}`)];
+        const census = new Map();
+        for (const note of state.notes) {
+          if (note.deletedAt) continue;
+          for (const tag of note.tags) census.set(tag, (census.get(tag) || 0) + 1);
+        }
+        if (census.size > 0) {
+          const listing = [...census.entries()].sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0])).map(([tag, count]) => '#' + tag + '(' + count + ')').join(' ');
+          lines.push('', 'Tag census (use these exact tags when tagging): ' + listing);
+        }
+        return lines.join('\n');
+      },
+    },
+    {
+      name: 'scratchpad_search',
+      description: 'Search the user\'s Scratchpad notes for keywords and get each matching note with context snippets — the text right around every hit — so relevance is visible without reading notes in full. A note matches when every given keyword appears in its text, tags or attachment names. Use scratchpad_list to browse recent notes, and scratchpad_read to fetch the full text of a hit.',
+      parameters: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['query'],
+        properties: {
+          query: { type: 'string', description: 'Space-separated keywords; a note matches when every keyword is found (case-insensitive).' },
+          tag: { type: 'string', description: 'Only notes carrying this tag (case-insensitive, exact tag).' },
+          limit: { type: 'integer', description: 'Maximum notes to return (1-' + MAX_LIST_LIMIT + ', default ' + DEFAULT_LIST_LIMIT + ').' },
+        },
+      },
+      output: textOutput(),
+      async execute(args, exec) {
+        exec.signal.throwIfAborted();
+        const keywords = (typeof args?.query === 'string' ? foldText(args.query) : '').split(/\s+/).filter(Boolean);
+        if (keywords.length === 0) throw new Error('query must contain at least one keyword');
+        const tag = typeof args?.tag === 'string' ? foldText(args.tag.trim()) : '';
+        const limit = Math.min(Math.max(Number.isInteger(args?.limit) ? args.limit : DEFAULT_LIST_LIMIT, 1), MAX_LIST_LIMIT);
+        const state = await readState();
+        const matching = state.notes
+          .filter((note) => !note.deletedAt)
+          .filter((note) => tag === '' || note.tags.some((item) => foldText(item) === tag))
+          .filter((note) => keywords.every((keyword) => foldText(note.text).includes(keyword)
+            || note.tags.some((item) => foldText(item).includes(keyword))
+            || note.attachments.some((item) => foldText(item.name).includes(keyword))))
+          .sort((left, right) => right.updatedAt - left.updatedAt);
+        if (matching.length === 0) return 'No scratchpad note matches those keywords.';
+        const shown = Math.min(matching.length, limit);
+        const lines = [matching.length + ' note' + (matching.length === 1 ? '' : 's') + ' matched (' + shown + ' shown):'];
+        for (const note of matching.slice(0, limit)) {
+          const bits = ['[' + note.id + ']', note.archivedAt ? 'archived' : null, note.pinned ? 'pinned' : null];
+          if (note.tags.length > 0) bits.push(note.tags.map((item) => '#' + item).join(' '));
+          bits.push('(' + note.attachments.length + ' attachment' + (note.attachments.length === 1 ? '' : 's') + ', updated ' + new Date(note.updatedAt).toISOString() + ')');
+          lines.push('- ' + bits.filter(Boolean).join(' '));
+          for (const snippet of searchSnippets(note.text, keywords)) lines.push('  · ' + snippet);
+          for (const item of note.tags.filter((tagItem) => keywords.some((keyword) => foldText(tagItem).includes(keyword)))) {
+            lines.push('  · tag hit: #' + item);
+          }
+          for (const item of note.attachments.filter((file) => keywords.some((keyword) => foldText(file.name).includes(keyword)))) {
+            lines.push('  · attachment hit: ' + item.name);
+          }
+        }
+        return lines.join('\n');
+      },
+    },
+    {
+      name: 'scratchpad_read',
+      description: 'Read one Scratchpad note in full, by id. Returns the complete text plus every attachment with its absolute file path, so a file can be read, opened, or attached elsewhere. Attachments live under the DSH data directory; their paths stay valid until the note or attachment is deleted.',
+      parameters: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['id'],
+        properties: {
+          id: { type: 'string', description: 'The note id from scratchpad_list.' },
+        },
+      },
+      output: textOutput(),
+      async execute(args, exec) {
+        exec.signal.throwIfAborted();
+        const id = typeof args?.id === 'string' ? args.id : '';
+        const state = await readState();
+        const note = findNote(state, id);
+        if (!note) return `No scratchpad note with id "${id}". Call scratchpad_list to see the available notes.`;
+        const lines = [
+          `Note ${note.id}`,
+          `${toolTimes(note)}${note.pinned ? ', pinned' : ''}`,
+        ];
+        if (note.tags.length > 0) lines.push(`Tags: ${note.tags.join(', ')}`);
+        lines.push('', note.text === '' ? '(empty note)' : note.text);
+        if (note.attachments.length > 0) {
+          lines.push('', `Attachments (${note.attachments.length}):`);
+          for (const attachment of note.attachments) {
+            lines.push(`- ${attachment.name} — ${attachment.kind}, ${attachment.type || 'unknown type'}, ${attachment.size} bytes — ${join(filesDir, attachment.storedName)}`);
+          }
+        }
+        return lines.join('\n');
+      },
+    },
+    {
+      name: 'scratchpad_create',
+      description: 'Create a new note in the user\'s Scratchpad panel. Use it when the user asks to remember, note down, or capture something ("记一下", "remember this", "add a note"). The note appears in the panel; keep the text faithful to what the user wants remembered rather than paraphrasing your own answer.',
+      parameters: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['text'],
+        properties: {
+          text: { type: 'string', description: 'The note body to store.' },
+          tags: { type: 'array', items: { type: 'string' }, description: 'Optional tags (max 12, each max 32 characters) shown in the panel filter bar.' },
+          pinned: { type: 'boolean', description: 'Pin the note to the top of the panel (default false).' },
+        },
+      },
+      output: textOutput(),
+      async execute(args, exec) {
+        exec.signal.throwIfAborted();
+        const text = typeof args?.text === 'string' ? args.text.slice(0, MAX_TEXT_LENGTH) : '';
+        if (text.trim() === '') throw new Error('text must not be empty');
+        const now = Date.now();
+        const note = {
+          id: newId(),
+          text,
+          tags: readTags(args?.tags),
+          pinned: args?.pinned === true,
+          createdAt: now,
+          updatedAt: now,
+          attachments: [],
+          source: 'agent',
+        };
+        await mutate((state) => {
+          state.notes.push(note);
+        });
+        return `Created scratchpad note ${note.id}: ${previewOf(note)}`;
+      },
+    },
+    {
+      name: 'scratchpad_append',
+      description: 'Append text as a new paragraph to an existing Scratchpad note. Use it to add a follow-up thought, a conclusion, or context the user asked to keep with the note. Use scratchpad_update instead when the existing text itself must be rewritten.',
+      parameters: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['id', 'text'],
+        properties: {
+          id: { type: 'string', description: 'The note id from scratchpad_list.' },
+          text: { type: 'string', description: 'Text to append on a new line.' },
+        },
+      },
+      output: textOutput(),
+      async execute(args, exec) {
+        exec.signal.throwIfAborted();
+        const id = typeof args?.id === 'string' ? args.id : '';
+        const addition = typeof args?.text === 'string' ? args.text.slice(0, MAX_TEXT_LENGTH) : '';
+        if (addition.trim() === '') throw new Error('text must not be empty');
+        const state = await readState();
+        if (!findNote(state, id)) return `No scratchpad note with id "${id}". Call scratchpad_list to see the available notes.`;
+        // The operation reports the text it actually stored, so the answer is
+        // computed from this tool's own write — not a re-read another mutation
+        // (or a deletion) may already have raced past.
+        const saved = await mutate(async (current) => {
+          const note = findNote(current, id);
+          if (!note) return false;
+          await recordHistory(note, true);
+          note.text = note.text.trimEnd() === '' ? addition : `${note.text.trimEnd()}\n${addition}`;
+          note.updatedAt = Date.now();
+          note.source = 'agent';
+          return note.text;
+        });
+        if (typeof saved !== 'string') return `No scratchpad note with id "${id}". It was deleted while the tool was running.`;
+        return `Appended to scratchpad note ${id} (${saved.length} characters now).`;
+      },
+    },
+    {
+      name: 'scratchpad_update',
+      description: 'Replace the text of an existing Scratchpad note. Use it to rewrite, shorten, or restructure a note the user already has; prefer scratchpad_append when keeping the existing text and adding more.',
+      parameters: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['id', 'text'],
+        properties: {
+          id: { type: 'string', description: 'The note id from scratchpad_list.' },
+          text: { type: 'string', description: 'The complete replacement text for the note.' },
+          tags: { type: 'array', items: { type: 'string' }, description: 'Optional replacement tag list; omit to keep the current tags.' },
+        },
+      },
+      output: textOutput(),
+      async execute(args, exec) {
+        exec.signal.throwIfAborted();
+        const id = typeof args?.id === 'string' ? args.id : '';
+        const text = typeof args?.text === 'string' ? args.text.slice(0, MAX_TEXT_LENGTH) : '';
+        const state = await readState();
+        if (!findNote(state, id)) return `No scratchpad note with id "${id}". Call scratchpad_list to see the available notes.`;
+        const saved = await mutate(async (current) => {
+          const note = findNote(current, id);
+          if (!note) return false;
+          if (note.text !== text) await recordHistory(note, true);
+          note.text = text;
+          if (Array.isArray(args?.tags)) note.tags = readTags(args.tags);
+          note.updatedAt = Date.now();
+          note.source = 'agent';
+          return note.text;
+        });
+        if (typeof saved !== 'string') return `No scratchpad note with id "${id}". It was deleted while the tool was running.`;
+        return `Updated scratchpad note ${id} (${saved.length} characters).`;
+      },
+    },
+    {
+      name: 'scratchpad_delete',
+      description: 'Hide a Scratchpad note from the panel. Use it only when the user explicitly asks to remove or forget a note. The note stays recoverable by the user for 7 days, then it and its attachments are purged for good.',
+      parameters: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['id'],
+        properties: {
+          id: { type: 'string', description: 'The note id from scratchpad_list.' },
+        },
+      },
+      output: textOutput(),
+      async execute(args, exec) {
+        exec.signal.throwIfAborted();
+        const id = typeof args?.id === 'string' ? args.id : '';
+        const state = await readState();
+        const note = findNote(state, id);
+        if (!note) return `No scratchpad note with id "${id}". Nothing was deleted.`;
+        const outcome = await mutate((current) => {
+          const index = current.notes.findIndex((item) => item.id === id);
+          if (index < 0 || current.notes[index].deletedAt) return false;
+          current.notes[index] = { ...current.notes[index], deletedAt: Date.now() };
+          return true;
+        });
+        if (outcome !== true) return `No scratchpad note with id "${id}". It was deleted while the tool was running.`;
+        return `Deleted scratchpad note ${id}.`;
+      },
+    },
+    {
+      name: 'scratchpad_archive',
+      description: 'Archive or unarchive a Scratchpad note. Archived notes leave the main list, never expire, and remain searchable — scratchpad_list and scratchpad_search mark them as "archived". Use it when the user asks to put finished notes away, or pass unarchive: true to bring an archived note back to the main list.',
+      parameters: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['id'],
+        properties: {
+          id: { type: 'string', description: 'The note id from scratchpad_list or scratchpad_search.' },
+          unarchive: { type: 'boolean', description: 'Pass true to move an archived note back to the main list (default: archive it).' },
+        },
+      },
+      output: textOutput(),
+      async execute(args, exec) {
+        exec.signal.throwIfAborted();
+        const id = typeof args?.id === 'string' ? args.id : '';
+        const archiving = args?.unarchive !== true;
+        const state = await readState();
+        if (!findNote(state, id)) return `No scratchpad note with id "${id}". Call scratchpad_list to see the available notes.`;
+        const outcome = await mutate((current) => {
+          const note = findNote(current, id);
+          if (!note) return false;
+          note.archivedAt = archiving ? Date.now() : 0;
+          note.updatedAt = Date.now();
+          return true;
+        });
+        if (outcome !== true) return `No scratchpad note with id "${id}". It was deleted while the tool was running.`;
+        return (archiving ? 'Archived scratchpad note ' : 'Unarchived scratchpad note ') + id + '.';
+      },
+    },
+    {
+      name: 'scratchpad_attach',
+      description: "Attach a local file to an existing Scratchpad note. The file is copied into the scratchpad store (the original stays where it is) and shows up in the panel — images and PDF preview inline, everything else downloads. Use it when the user asks to keep a file with a note ('attach the screenshot', 'put the report in a note'), typically right after the file was generated or located. Size limit 25 MB.",
+      parameters: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['id', 'path'],
+        properties: {
+          id: { type: 'string', description: 'The note id from scratchpad_list or scratchpad_search.' },
+          path: { type: 'string', description: 'Absolute path of the local file to attach.' },
+          name: { type: 'string', description: "Optional display name shown in the panel (default: the file's base name)." },
+        },
+      },
+      timeoutMs: 10000,
+      execute: attachExecute,
+    },
+  ];
+
+  // Per-tool metadata the newer Harness tool registries understand: a stalled
+  // disk call is capped instead of hanging the turn, and the read-only tools
+  // may run in parallel with each other (writes stay exclusive). On hosts that
+  // ignore the fields this degrades to the previous behavior.
+  for (const definition of tools) {
+    if (definition.timeoutMs === undefined) definition.timeoutMs = 10000;
+    if (definition.name === 'scratchpad_list' || definition.name === 'scratchpad_search' || definition.name === 'scratchpad_read') {
+      definition.isConcurrencySafe = () => true;
+    }
+  }
+
+  // -------------------------------------------------------------------
+  // Registration
+  // -------------------------------------------------------------------
+
+  ctx.effect(() => {
+    void load().catch((error) => ctx.logger?.warn?.('scratchpad: could not load notes:', error instanceof Error ? error.message : String(error)));
+    const sweep = () => {
+      void purgeExpired().catch((error) => ctx.logger?.warn?.('scratchpad: purge sweep failed:', error instanceof Error ? error.message : String(error)));
+      void sweepOrphans().catch((error) => ctx.logger?.warn?.('scratchpad: orphan sweep failed:', error instanceof Error ? error.message : String(error)));
+      void ensureDailySnapshot().catch((error) => ctx.logger?.warn?.('scratchpad: daily snapshot failed:', error instanceof Error ? error.message : String(error)));
+      void pruneHistory().catch((error) => ctx.logger?.warn?.('scratchpad: history prune failed:', error instanceof Error ? error.message : String(error)));
+    };
+    sweep();
+    const sweeper = setInterval(sweep, 60 * 60 * 1000);
+    return () => clearInterval(sweeper);
+  }, 'scratchpad: warm the note store and sweep expired deletes');
+
+  ctx.inject(['connection'], (scoped) => {
+    try {
+      const connection = scoped.get('connection');
+      if (!connection || typeof connection.fetch?.register !== 'function') return;
+      const register = connection.fetch.register.bind(connection.fetch);
+      // One route per PATH: the registry keys exact routes by pathname and keeps
+      // the allowed methods on that one entry. Registering GET and POST for the
+      // same path separately throws and would abort the whole batch.
+      const definitions = [
+        { path: `${API}/notes`, handlers: { GET: handleList, POST: handleSave } },
+        { path: `${API}/notes/delete`, handlers: { POST: handleDeleteNote } },
+        { path: `${API}/notes/history`, handlers: { GET: handleNoteHistory } },
+        { path: `${API}/files`, handlers: { GET: handleFile, POST: handleUpload } },
+        { path: `${API}/files/delete`, handlers: { POST: handleDeleteFile } },
+        { path: `${API}/export`, handlers: { GET: handleExport, POST: handleExportPost } },
+        { path: `${API}/export-md`, handlers: { POST: handleExportMarkdown } },
+        { path: `${API}/import`, handlers: { POST: handleImport } },
+      ].map(({ path, handlers }) => ({
+        path,
+        methods: Object.keys(handlers),
+        fetch: wrap(async (request) => {
+          const handler = handlers[request.method];
+          return handler ? handler(request) : new Response('not found', { status: 404 });
+        }),
+      }));
+
+      // A previous plugin generation may still own a path after a hot reload.
+      // Patch that entry in place instead of failing, and re-check on a timer in
+      // case the retired generation's disposer removes it later.
+      const ensure = () => {
+        for (const route of definitions) {
+          const existing = connection.fetchRoutes?.get?.(route.path);
+          if (existing) {
+            existing.fetch = route.fetch;
+            existing.methods = new Set(route.methods);
+            existing.requestBody = 'buffered';
+            continue;
+          }
+          try {
+            scoped.effect(() => register({
+              path: route.path,
+              methods: route.methods,
+              requestBody: 'buffered',
+              fetch: route.fetch,
+            }), `scratchpad: ${route.path}`);
+          } catch (error) {
+            ctx.logger?.warn?.(`scratchpad: could not register ${route.path}: ${error instanceof Error ? error.message : String(error)}`);
+          }
+        }
+      };
+      ensure();
+      scoped.effect(() => {
+        const timer = setInterval(ensure, 5000);
+        return () => clearInterval(timer);
+      }, 'scratchpad: route watchdog');
+    } catch (error) {
+      ctx.logger?.warn?.(`scratchpad: route registration failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  });
+
+  ctx.inject(['tools'], (scoped) => {
+    for (const definition of tools) {
+      scoped.effect(() => {
+        try {
+          scoped.tools.register(definition);
+        } catch (error) {
+          // A single tool failing to register must not take down the rest;
+          // the warning keeps the failure diagnosable (same contract as routes).
+          ctx.logger?.warn?.('scratchpad: tool ' + definition.name + ' could not register: '
+            + (error instanceof Error ? error.message : String(error)));
+        }
+      }, 'scratchpad: tool ' + definition.name);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------
+// Pure helpers
+// ---------------------------------------------------------------------
+
+function resolveBaseDir(ctx) {
+  try {
+    const dshHomePath = typeof ctx.get === 'function' ? ctx.get('dshHomePath') : undefined;
+    if (typeof dshHomePath === 'function') {
+      const dir = dshHomePath('scratchpad');
+      if (typeof dir === 'string' && dir !== '') return dir;
+    }
+  } catch {}
+  const home = process.env.DSH_HOME || join(os.homedir(), '.dsh');
+  return join(home, 'scratchpad');
+}
+
+function newId() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') return globalThis.crypto.randomUUID();
+  return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2, 10)}`;
+}
+
+function extensionOf(name) {
+  if (typeof name !== 'string') return '';
+  const match = /\.[A-Za-z0-9]{1,10}$/.exec(name);
+  return match ? match[0].toLowerCase() : '';
+}
+
+function toTime(value) {
+  return Number.isFinite(value) && value > 0 ? Math.round(value) : Date.now();
+}
+
+function readAttachment(input) {
+  if (input === null || typeof input !== 'object') return null;
+  const id = typeof input.id === 'string' ? input.id : '';
+  const storedName = typeof input.storedName === 'string' ? input.storedName : '';
+  const thumbName = typeof input.thumbName === 'string' ? input.thumbName : '';
+  if (!/^[A-Za-z0-9-]{1,80}$/.test(id)) return null;
+  if (!/^[A-Za-z0-9-]{1,80}(?:\.[A-Za-z0-9]{1,10})?$/.test(storedName)) return null;
+  if (thumbName !== '' && !/^[A-Za-z0-9-]{1,80}(?:\.[A-Za-z0-9]{1,10})?$/.test(thumbName)) return null;
+  const name = typeof input.name === 'string' ? input.name.slice(0, 200) : 'attachment';
+  const type = typeof input.type === 'string' ? input.type.slice(0, 200) : '';
+  const size = Number.isFinite(input.size) && input.size >= 0 ? Math.round(input.size) : 0;
+  const kind = input.kind === 'image' ? 'image' : 'file';
+  return { id, name, type, size, kind, storedName, thumbName: thumbName || null };
+}
+
+/** Normalize tags: trimmed, single-spaced, unique case-insensitively, bounded. */
+/** Normalize a persisted pending-upload entry; null means "drop it". */
+function readPendingEntry(input) {
+  if (input === null || typeof input !== 'object') return null;
+  const attachment = readAttachment(input);
+  if (attachment === null) return null;
+  return {
+    ...attachment,
+    savedAt: Number.isFinite(input.savedAt) && input.savedAt > 0 ? Math.round(input.savedAt) : Date.now(),
+  };
+}
+
+/** Normalize tags: trimmed, single-spaced, unique case-insensitively, bounded. */
+function readTags(input) {
+  if (!Array.isArray(input)) return [];
+  const tags = [];
+  for (const raw of input) {
+    if (typeof raw !== 'string') continue;
+    const tag = raw.replace(/\s+/g, ' ').trim().slice(0, MAX_TAG_LENGTH);
+    if (tag === '') continue;
+    if (tags.some((existing) => existing.toLowerCase() === tag.toLowerCase())) continue;
+    tags.push(tag);
+    if (tags.length >= MAX_TAGS) break;
+  }
+  return tags;
+}
+
+/** Normalize a parsed store document; null means "not a store document". */
+function sanitizeStore(parsed) {
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+  return {
+    revision: Number.isInteger(parsed.revision) ? parsed.revision : 0,
+    notes: Array.isArray(parsed.notes) ? parsed.notes.map(readNote).filter(Boolean) : [],
+  };
+}
+
+/** Timestamped snapshot folder name; labels make forced snapshots identifiable. */
+function snapshotStamp(label) {
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  return label ? stamp + '-' + label : stamp;
+}
+
+/** Width- and case-insensitive search form. NFKC folds full-width letters,
+ * punctuation and spaces onto their ASCII shapes, so a query typed in one
+ * width matches notes written in the other; toLowerCase handles the rest. */
+function foldText(value) {
+  return String(value).normalize('NFKC').toLowerCase();
+}
+
+/**
+ * Context windows around keyword hits in a note's text: at most three snippets,
+ * overlapping windows on one line merged, each trimmed and ellipsized.
+ */
+function searchSnippets(text, keywords) {
+  const lines = String(text).split('\n');
+  const lowered = lines.map((line) => {
+    // A length-preserving fold indexes the original line directly; a
+    // length-changing fold cannot, so that line keeps plain case-folding.
+    const folded = foldText(line);
+    return folded.length === line.length ? folded : line.toLowerCase();
+  });
+  const spans = [];
+  for (const keyword of keywords) {
+    for (let index = 0; index < lines.length; index += 1) {
+      const at = lowered[index].indexOf(keyword);
+      if (at < 0) continue;
+      const from = Math.max(0, at - 40);
+      const to = Math.min(lines[index].length, at + keyword.length + 60);
+      const last = spans[spans.length - 1];
+      if (last && last.index === index && from <= last.to) {
+        last.to = Math.max(last.to, to);
+      } else {
+        spans.push({ index, from, to });
+      }
+      if (spans.length >= 3) return spans.map((span) => snippetOf(lines, span));
+    }
+  }
+  return spans.map((span) => snippetOf(lines, span));
+}
+
+function snippetOf(lines, span) {
+  const source = lines[span.index];
+  const raw = source.slice(span.from, span.to).replace(/\s+/g, ' ').trim();
+  return (span.from > 0 ? '…' : '') + raw + (span.to < source.length ? '…' : '');
+}
+
+/** Mime types worth getting right for Agent-attached files; unknown types download as opaque bytes. */
+const ATTACH_MIME = {
+  avif: 'image/avif',
+  bmp: 'image/bmp',
+  gif: 'image/gif',
+  ico: 'image/vnd.microsoft.icon',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  pdf: 'application/pdf',
+  txt: 'text/plain',
+  md: 'text/markdown',
+  csv: 'text/csv',
+};
+
+function mimeFromExtension(name) {
+  const extension = extensionOf(name);
+  return extension ? (ATTACH_MIME[extension.slice(1)] || '') : '';
+}
+
+/** Move an unreadable document aside, keeping the bytes for manual recovery. */
+async function archiveCorruptStore(path) {
+  try {
+    await rename(path, `${path}.corrupt-${new Date().toISOString().replace(/[:.]/g, '-')}`);
+  } catch {}
+}
+
+/**
+ * Labels for the Markdown export, sent by the panel in its own language.
+ * Each is collapsed to a single line without Markdown control characters and
+ * capped, so a hostile value can at worst distort a heading in a local file;
+ * missing, empty or non-string entries fall back to the English defaults.
+ */
+function readExportLabels(input) {
+  const defaults = { title: 'Scratchpad', archive: 'Archive', empty: '(empty)' };
+  if (input === null || typeof input !== 'object') return defaults;
+  return {
+    title: exportLabel(input.title) ?? defaults.title,
+    archive: exportLabel(input.archive) ?? defaults.archive,
+    empty: exportLabel(input.empty) ?? defaults.empty,
+  };
+}
+
+function exportLabel(value) {
+  if (typeof value !== 'string') return null;
+  const label = value.replace(/[\p{C}]+/gu, ' ').replace(/[>#]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  return label === '' ? null : label;
+}
+
+function readNote(input) {
+  if (input === null || typeof input !== 'object') return null;
+  const id = typeof input.id === 'string' ? input.id : '';
+  if (!/^[A-Za-z0-9-]{1,80}$/.test(id)) return null;
+  const text = typeof input.text === 'string' ? input.text.slice(0, MAX_TEXT_LENGTH) : '';
+  const attachments = Array.isArray(input.attachments) ? input.attachments.map(readAttachment).filter(Boolean) : [];
+  return {
+    id,
+    text,
+    tags: readTags(input.tags),
+    pinned: input.pinned === true,
+    createdAt: toTime(input.createdAt),
+    updatedAt: toTime(input.updatedAt),
+    deletedAt: Number.isFinite(input.deletedAt) && input.deletedAt > 0 ? Math.round(input.deletedAt) : 0,
+    archivedAt: Number.isFinite(input.archivedAt) && input.archivedAt > 0 ? Math.round(input.archivedAt) : 0,
+    attachments,
+    source: input.source === 'agent' ? 'agent' : null,
+  };
+}
+
+/** Validate a client-supplied note; throws a 400 on malformed input. */
+function writeNote(input) {
+  const note = readNote(input);
+  if (note === null) throw new HttpError(400, 'note is malformed');
+  // Client saves are always live; only the delete routes soft-delete.
+  note.deletedAt = 0;
+  // Incoming client source fields are neutralized here; handleSave decides
+  // authorship against the stored note (an unchanged text keeps it).
+  note.source = null;
+  return note;
+}

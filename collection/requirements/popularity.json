@@ -1,0 +1,279 @@
+{
+  "source": "插件市场快照与 npm 官方下载统计，下载不是独立用户数。",
+  "market": [
+    {
+      "id": "dsh-prompt-clarifier",
+      "downloads": 939,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 1
+    },
+    {
+      "id": "@lukstei/dsh-client-favicon",
+      "downloads": 2735,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 1
+    },
+    {
+      "id": "@lukstei/dsh-client-split-view",
+      "downloads": 2713,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 1
+    },
+    {
+      "id": "dsh-todo-checklist",
+      "downloads": 1125,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 2
+    },
+    {
+      "id": "dsh-todo-board",
+      "downloads": 2654,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 6
+    },
+    {
+      "id": "dsh-task-anchor",
+      "downloads": 1326,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 0
+    },
+    {
+      "id": "dsh-session-insights",
+      "downloads": 3495,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 3
+    },
+    {
+      "id": "@lukstei/dsh-scratch-dir",
+      "downloads": 2769,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 1
+    },
+    {
+      "id": "@lukstei/dsh-session-handoff",
+      "downloads": 2734,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 1
+    },
+    {
+      "id": "@ryuu-64/dsh-session-tools",
+      "downloads": 2573,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 2
+    },
+    {
+      "id": "dsh-skill-toggles",
+      "downloads": 1153,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 0
+    },
+    {
+      "id": "@linxin666/dsh-client-ui-skill-explorer",
+      "downloads": 120086,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 10696
+    },
+    {
+      "id": "dsh-plan-note",
+      "downloads": 1895,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 3
+    },
+    {
+      "id": "@nanmicoder/dsh-agent-teams",
+      "downloads": 56515,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 3157
+    },
+    {
+      "id": "dsh-workflow-canvas",
+      "downloads": 5417,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 39
+    },
+    {
+      "id": "@lukstei/dsh-debug",
+      "downloads": 2771,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 1
+    },
+    {
+      "id": "@lukstei/dsh-log",
+      "downloads": 2692,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 1
+    },
+    {
+      "id": "dsh-workspace-rules",
+      "downloads": 2609,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 0
+    },
+    {
+      "id": "@michengai/dsh-skills-manager",
+      "downloads": 141194,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 631
+    },
+    {
+      "id": "@michengai/dsh-archive-manager",
+      "downloads": 119335,
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "stars": 410
+    }
+  ],
+  "npm": [
+    {
+      "id": "dsh-requirement-review",
+      "downloads": 586,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "dsh-plan-note",
+      "downloads": 1934,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "dsh-workflow-canvas",
+      "downloads": 6173,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "dsh-task-anchor",
+      "downloads": 1345,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "dsh-skill-toggles",
+      "downloads": 1180,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "dsh-todo-checklist",
+      "downloads": 1168,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "dsh-session-insights",
+      "downloads": 3547,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "dsh-prompt-clarifier",
+      "downloads": 953,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@linxin666/dsh-client-ui-skill-explorer",
+      "downloads": 122382,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@linxin666/dsh-agents",
+      "downloads": 59246,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@nanmicoder/dsh-agent-teams",
+      "downloads": 58346,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@ryuu-64/dsh-session-tools",
+      "downloads": 2717,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "dsh-todo-board",
+      "downloads": 2749,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "dsh-workspace-rules",
+      "downloads": 2631,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@lukstei/dsh-scratch-dir",
+      "downloads": 3056,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@lukstei/dsh-session-handoff",
+      "downloads": 2997,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@lukstei/dsh-debug",
+      "downloads": 3040,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@lukstei/dsh-client-split-view",
+      "downloads": 2986,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@lukstei/dsh-client-favicon",
+      "downloads": 2991,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@lukstei/dsh-log",
+      "downloads": 2954,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@michengai/dsh-skills-manager",
+      "downloads": 144625,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    },
+    {
+      "id": "@michengai/dsh-archive-manager",
+      "downloads": 123299,
+      "start": "2026-11-01",
+      "end": "2026-11-30"
+    }
+  ]
+}

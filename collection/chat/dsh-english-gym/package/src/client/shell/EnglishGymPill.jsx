@@ -1,0 +1,114 @@
+import React, { useEffect } from 'react'
+import { useStyle } from '../core/style.js'
+import { refreshStats, store, useShared } from '../core/store.js'
+import { useCoachSubscription } from '../features/coach/useCoachStream.js'
+
+function coachBadgeInfo(coach) {
+  if (!coach) return { label: '口语', tone: 'is-idle', title: '口语实战伴随运行中，点击查看复盘流' }
+  if (coach.analyzing) return { label: '口语…', tone: 'is-analyzing', title: '正在后台分析刚才的指令…' }
+  const unread = Number(coach.unread) || 0
+  const latest = coach.latest
+  if (unread > 0 && latest) {
+    const suffix = unread > 1 ? '·' + unread : ''
+    if (latest.mode === 'en2zh' && latest.score !== null && latest.score !== undefined) {
+      const score = Number(latest.score)
+      const tone = score >= 85 ? 'ok' : score >= 65 ? 'info' : 'warn'
+      return {
+        label: score + '分' + suffix,
+        tone,
+        title: (latest.verdict ? latest.verdict + ' · ' : '') + '点击查看完整口语复盘',
+      }
+    }
+    return {
+      label: '新表达' + suffix,
+      tone: 'info',
+      title: '已为你提炼地道口语英文，点击查看',
+    }
+  }
+  return {
+    label: '口语',
+    tone: 'is-idle',
+    title: latest ? '口语实战伴随运行中 · 点击查看历史复盘' : '口语实战伴随运行中，发送中/英文指令即可自动分析',
+  }
+}
+
+// Inline trigger under the composer (compact).
+export function EnglishGymPill(props) {
+  useStyle()
+  useCoachSubscription()
+  const shared = useShared()
+  const sessionId = props && typeof props.sessionId === 'string' ? props.sessionId : ''
+  useEffect(() => {
+    store.setSessionId(sessionId)
+    return () => {
+      if (sessionId && store.sessionId === sessionId) store.setSessionId('')
+    }
+  }, [sessionId])
+  useEffect(() => {
+    if (!store.stats) refreshStats()
+    const refreshIfVisible = () => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+        refreshStats()
+      }
+    }
+    const interval = setInterval(refreshIfVisible, 60 * 1000)
+    const onFocus = () => refreshStats()
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') refreshStats()
+    }
+    if (typeof window !== 'undefined') window.addEventListener('focus', onFocus)
+    if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      clearInterval(interval)
+      if (typeof window !== 'undefined') window.removeEventListener('focus', onFocus)
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [])
+  const stats = shared.stats
+  const liveCoachOn = Boolean(shared.settings && shared.settings.liveCoach)
+  const coachInfo = liveCoachOn ? coachBadgeInfo(shared.coach) : null
+
+  return (
+    <div className="eg-root eg-entry">
+      <button
+        className="eg-pill"
+        onClick={() => store.toggle()}
+        title="English Gym — 短语造句 + 单词拼写"
+        aria-label="English Gym"
+        aria-expanded={shared.open ? 'true' : 'false'}
+      >
+        <span className="eg-mono">EG</span>
+        {stats && stats.streakDays > 0 ? (
+          <span className="eg-pill-item eg-streak" title={'连续学习 ' + stats.streakDays + ' 天'}>
+            {stats.streakDays + '天'}
+          </span>
+        ) : null}
+        {stats && stats.reviewCount > 0 ? (
+          <span
+            className="eg-pill-item is-review"
+            title={'有 ' + stats.reviewCount + ' 个单词到期复习，点击直接开始'}
+            onClick={(e) => {
+              e.stopPropagation()
+              store.openWordReview()
+            }}
+          >
+            {'待复习 ' + stats.reviewCount}
+          </span>
+        ) : null}
+        {coachInfo ? (
+          <span
+            className={'eg-pill-item is-coach ' + coachInfo.tone}
+            title={coachInfo.title}
+            onClick={(e) => {
+              e.stopPropagation()
+              store.openCoach()
+            }}
+          >
+            <i className="eg-coach-dot" aria-hidden="true" />
+            {coachInfo.label}
+          </span>
+        ) : null}
+      </button>
+    </div>
+  )
+}

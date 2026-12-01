@@ -1,0 +1,16 @@
+{
+  "name": "dsh-planning-with-files",
+  "version": "1.0.1",
+  "tarball": "https://registry.npmjs.org/dsh-planning-with-files/-/dsh-planning-with-files-1.0.1.tgz",
+  "integrity": "sha512-69zUHl8MTiYy/OiDQoduw7Xr95KZ8JdsELAqD3h7877gwucdLmtP8i1dSzTprVGm7prNYwIVl4jKbD/0cx0IoQ==",
+  "repository": "git+https://github.com/OthmanAdi/planning-with-files.git",
+  "license": "MIT",
+  "licenseSource": "https://raw.githubusercontent.com/OthmanAdi/planning-with-files/fcd8e8c6657043b540e92665af2dff56237aa221/LICENSE",
+  "removedLifecycleScripts": [
+    "prepublishOnly"
+  ],
+  "modifiedFiles": [
+    "LICENSE",
+    "package.json"
+  ]
+}

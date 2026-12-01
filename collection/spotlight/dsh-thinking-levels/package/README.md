@@ -1,0 +1,359 @@
+# dsh-thinking-levels
+
+**Per-round thinking-level (`reasoning_effort`) control for [DeepSeek Harness (dsh)](https://github.com/deepseek-ai/deepseek-harness): pick `Auto` (a mask) in the session model selector and the plugin schedules `low` / `high` / `max` from the recent tool-call history before submitting the API effort — or fix a wire level (`off` / `on` / `minimal` / `low` / `medium` / `high` / `xhigh` / `max`) manually. Cheap tool rounds stay cheap; heavy work never starves.**
+
+- [English README](./README.md)
+> **Optional transport dependency.** The opt-in *Third-party takeover* (since 4.4.x) drives the `dsh-llm-openai-completions` transport across three wire protocols (openai-completions / openai-responses / anthropic) and is declared as an **optional peer** — the same LLM-transport tier other plugins depend on. Without it installed, custom-gateway compat fixes still ride the official `llm-pi-ai` compat surface. See the [CHANGELOG](./CHANGELOG.md).
+
+- [中文 README](./README.zh.md)
+- [日本語 README](./README.ja.md)
+- [한국어 README](./README.ko.md)
+- [README en français](./README.fr.md)
+- [Deutsche README](./README.de.md)
+- [README in italiano](./README.it.md)
+- [README на русском](./README.ru.md)
+- [README en español](./README.es.md)
+- [README em português](./README.pt.md)
+- [Installation guide](./INSTALL.md)
+- [中文安装指南](./INSTALL.zh.md)
+- [日本語インストールガイド](./INSTALL.ja.md)
+- [한국어 설치 안내](./INSTALL.ko.md)
+- [Guide d'installation en français](./INSTALL.fr.md)
+- [Installationsanleitung auf Deutsch](./INSTALL.de.md)
+- [Guida all'installazione in italiano](./INSTALL.it.md)
+- [Руководство по установке на русском](./INSTALL.ru.md)
+- [Guía de instalación en español](./INSTALL.es.md)
+- [Guia de instalação em português](./INSTALL.pt.md)
+- [Changelog](./CHANGELOG.md)
+- [日本語 changelog](./CHANGELOG.ja.md)
+- [한국어 changelog](./CHANGELOG.ko.md)
+- [Changelog en français](./CHANGELOG.fr.md)
+- [Changelog auf Deutsch](./CHANGELOG.de.md)
+- [Changelog in italiano](./CHANGELOG.it.md)
+- [Список изменений на русском](./CHANGELOG.ru.md)
+- [Changelog en español](./CHANGELOG.es.md)
+- [Changelog em português](./CHANGELOG.pt.md)
+
+> **▼ DSH version support**
+>
+> This release declares its DSH hosts as **one bounded range** — `>=0.1.0-rc.8 <0.3.0-0` — written identically at every write point (`engines.dsh` in `package.json`, `dsh.plugin.json`, and every `@deepseek-ai/dsh-*` peer). The upper bound carries the `-0` suffix on purpose: under `includePrerelease` a bare `<0.3.0` would still admit `0.3.0-rc.*`, i.e. silently claim the next, unverified host line. Any 0.2.x rc inside the window installs without a plugin republish.
+>
+> | DSH version | Status | Notes |
+> | --- | --- | --- |
+> | ≥ 0.2.0-rc.1 | ✅ Supported | This release (4.0.x): same declarative settings surface (`.volatile()` schema fields rendered by the host; cross-plugin reads/writes through the `configForms` service), with the peer gate retargeted to the 0.2.0-rc segment |
+> | ≥ 0.1.7-rc.1 to < 0.2.0 | ✅ Supported | Use the 3.x line (3.4.3, npm dist-tag `dsh-0.1.7`): declarative settings — the host renders the Plugins form from the plugin's `.volatile()` schema fields; cross-plugin reads/writes go through the `configForms` service |
+> | < 0.1.7-rc.1 | ⚠️ Not supported | DSH 0.1.7 removed the imperative settings registration and the per-plugin card seat the earlier lines (3.0.x and below) relied on — stay on plugin 3.0.2 for 0.1.2–0.1.6 hosts. |
+>
+> The boundary is `0.1.7-rc.1`, where DSH removed the imperative settings registration (`settings.register` / `installSettingsSection`) and the client `settingsScope` service. Since that boundary the runtime-adjustable config fields are marked `.volatile()` in the schemastery schema, the host generates the settings form from that schema alone (no registration call, no client settings card), and the plugin reads the live values per request, driven by `loader/volatile-update`. The 3.1.x–3.4.x lines target the 0.1.7 declarative surface; the 4.0.x line is the same surface retargeted to the 0.2.0-rc segment.
+
+> **Version-range policy:** every compatibility line pins its host segment tightly. Lines targeting 0.1.x hosts follow `>=0.1.x-rc.1 <0.1.(x+1)-0` (3.1.x: `>=0.1.7-rc.1 <0.1.8-0`; 3.0.x: `>=0.1.5-alpha.1 <0.1.6-0`; 2.0.x: `>=0.1.2-alpha.1 <0.1.3-0`; 1.0.0-beta: `>=0.1.0-rc.8 <0.1.2-alpha.1`); lines targeting the 0.2.x segment follow `>=0.2.0-rc.1 <0.2.1-0` (4.0.x: `>=0.2.0-rc.1 <0.2.1-0`). No line ever declares an open upper bound, so a compatibility resolver can never match a plugin line against a newer host segment it was not built for. 0.4.0–0.6.0 carried no dsh peer declarations at all and are effectively compatibility-untyped — do not install them. **Since 4.4.x the 4.x line declares a single bounded range `>=0.1.0-rc.8 <0.3.0-0`** (engines and every dsh peer identical) instead of naming rcs one by one — the range formulas above describe the historical per-segment lines.
+
+> **Language support:** this plugin registers `ja` / `ko` / `fr` / `de` / `it` / `ru` / `es` / `pt` as selectable at runtime through `LocaleRuntime.addLanguage` (probing the API; on a host without it the plugin falls back to `zh` / `en` and installs every dictionary regardless). No DSH fork is required.
+
+In a multi-step tool chain, the model re-thinks before **every** tool call — and that thinking dominates the wall-clock time (a 50-step agent task can spend minutes reasoning between tools). `dsh-thinking-levels` plugs into the `agent/request` waterfall that dsh re-resolves for every step (registered with `prepend` so the session model-selection assembly cannot overwrite its decision) and injects a thinking level into the next model request.
+
+## Preview
+
+Screenshots of the live UI (dsh web):
+
+<figure>
+  <img width="460" alt="Model selector Auto dropdown injected by the plugin: levels Off / Low / High / Max / Auto, High currently selected, Auto highlighted — Auto is a mask, the plugin schedules low/high/max per step from the tool history." src="assets/官方模型的自动级别调整.png" />
+  <figcaption>Native model selector gains <strong>Auto</strong> — pick it and the plugin schedules low/high/max per step instead of a fixed wire level.</figcaption>
+</figure>
+
+<figure>
+  <img style="max-width:100%" alt="Thinking-level settings (3.0.x card shown): default level (auto scheduling), enable / allow-downgrade / allow-upgrade toggles, llm-pi-ai custom-provider model-capability table with the progressive per-model editor, and apply-to-all presets (Off/High/Max official DeepSeek style, Off/Low/Medium/High generic)." src="assets/自动思考级别配置.png" />
+  <figcaption>Thinking-level settings, 3.0.x card (screenshot kept for reference). Since 3.1.0 / DSH 0.1.7 the level, enable and scheduler toggles render as a host-generated declarative form; the custom card and its llm-pi-ai capability editor were removed with the retired seat.</figcaption>
+</figure>
+
+<figure>
+  <img style="max-width:100%" alt="Per-model capability editor for a custom openai-completions model (local-35b / Qwen3.6-35B-A3B), as shipped in the 3.0.x settings card: thinking model and vision enabled, support think effort off, thinking format qwen-chat-template (auto-filled); no takeover switch — the official compat flag lives on the provider row; context-window limit presets 64K/128K/256K/400K/512K/1M with a custom input." src="assets/自定义模型的思考接管-短路-上下文窗口限制.png" />
+  <figcaption>Per-model capability card, 3.0.x (screenshot kept for reference). Since 3.1.0 / DSH 0.1.7 the capability editor ships no more; edit `llm-pi-ai` model capabilities through the official Models settings instead.</figcaption>
+</figure>
+
+## Levels
+
+| Level | Meaning | Where |
+|---|---|---|
+| `off` | thinking disabled (manual only — never auto-picked) | model selector / default level |
+| `on` | thinking enabled (toggle-only models only): sends `enable_thinking`, never a think effort | model selector / default level |
+| `minimal` | least effort (very light tasks) | model selector / default level |
+| `low` | manual pick for simple chat tasks (cheap rounds stay cheap) | model selector / default level |
+| `medium` | medium effort | model selector / default level |
+| `high` | the official default effort | model selector / default level |
+| `xhigh` | extra high effort | model selector / default level |
+| `max` | heavy work | model selector / default level |
+| `auto` | **mask**: schedule per step from the recent tool-call history, resolved to a wire level before submission | model selector (injected by the plugin) / default level |
+
+Wire-level facts (verified against the official DeepSeek docs and dsh's `llm-deepseek` adapter): `low` maps 1:1 on deepseek-v4-flash / v4-pro, while `medium` / `xhigh` collapse onto `high`. The adapter accepts `off | low | high | max` and rejects anything else with `UNSUPPORTED_REASONING_EFFORT` — `auto` is the plugin's mask layer, never sent to the API, always resolved to a concrete wire level before injection. `on` is **not** an effort level: it is advertised only by toggle-only models (Qwen3.6-style), and it only flips `enable_thinking` true — no `reasoning_effort` is sent; an effort-capable model never advertises `on`, so a manual `on` pick on one is stripped.
+
+## Custom wire mapping
+
+For hand-declared `llm-pi-ai` models, map each level to the exact value your gateway expects (borrowed from dsh-thinking-effort): tick a level and enter its wire value, e.g. `high` → `ultra`. The mapping is stored as the model's `reasoningEfforts` table in the `llm-pi-ai` config, so the Composer selection `High` sends `ultra` to the gateway. Leaving `off` empty means "do not send".
+
+- Official preset: `Off / High / Max` (official DeepSeek style)
+- Generic preset: `Off / Low / Medium / High`
+
+> The visual editor for this mapping rode the plugin's settings card, which the DSH 0.1.7 migration removed (the seat no longer exists). Edit the `reasoningEfforts` table through the official Models settings surface instead — the host-side detection and injection read it live either way.
+
+## Effort slider (per model line)
+
+The model panel's per-line effort `<select>` became a **segment slider**: click a line's effort chip (it shows the effective level, or *Provider default*) and a full-width slider expands under that line. The stop count adapts to what the model advertises — two-stop toggle-only models, the official `off/low/high/max` set, custom gateway wire values; `auto` (when the directory carries the mask) is pinned **leftmost**, then `off`/`on`, then the strength gradient, unknown wire values last.
+
+Since 4.4.0 the selector's own effort chip shows the **user intent**, not the scheduler's resolved level: with the intent `auto` the main label stays **Auto** and the level actually sent in the last step is demoted to a secondary hint (`→ low`). Note: while the model-UI takeover below is off, the *official* selector's chip keeps showing the last resolved level — that is host projection semantics the plugin cannot restyle.
+
+Interaction follows the approved dsh-reasoning-effort visual baseline: the thumb follows the pointer continuously and **snaps on release** (one route write per gesture), the plain thumb is pure white in every theme, the thumb stays fully visible at both endpoints, and ←/→/Home/End step stop-by-stop. The select's *Provider default* reset survives as the ↺ button of the slider row.
+
+DeepSeek lines (the official route, or any gateway model whose id/name says deepseek) run the **whale-girl runner** as the thumb: an 8-frame side-run strip, ping-pong looped (720 ms per direction at rest, 420 ms while dragging), frozen under `prefers-reduced-motion`. Every other model gets the plain knob.
+
+## Model UI takeover (since 4.4.0)
+
+New setting `takeoverUi` (default **off**): the plugin no longer replaces the composer's model popup — search, grouping and loading stay with the shipped selector, and the `auto` mask still arrives through the server-side advertisement; official-model context editing lives on the settings card. Turning it on restores the ModelPanel takeover (per-line editors + popup search). Changes apply immediately — no reload needed.
+
+The strip is community whale-girl artwork sourced from [HanaAyane/dsh-reasoning-effort](https://github.com/HanaAyane/dsh-reasoning-effort) (`assets/chibi-runner-strip.png`); regenerate the inlined asset with `python tools/whale-mascot.py`.
+
+## Context-window presets
+
+The composer tool-row quick control (next to the model/effort select) edits a **context window limit**: preset stops `64K / 128K / 256K / 400K / 512K / 1M`, a custom integer input, and a clear button. The value is written to the `llm-pi-ai` model entry `contextWindow` (integer `2000`–`1000000`) — or to the `llm-deepseek` entry for official DeepSeek models.
+
+Upstream, the harness consumes it through `resolveModelInfo(...).context.contextWindow` for compaction thresholds, context-overflow detection and context-pressure projections. Because `llm-pi-ai` re-reads the live config on every resolve and the compat sync does not block model discovery, a settings edit takes effect on the next request without a restart.
+
+The plugin config also accepts `models['provider/model'].contextWindow` as a validated (integer `2000`–`1000000`) declaration at the composition/config surface.
+
+## Model-aware guard (v0.5.0)
+
+The plugin never sends a `reasoning_effort` to a model that does not advertise one. Custom
+openai-completions routes (e.g. a local Qwen3.6 without `reasoningEfforts`) are classified
+non-reasoning via `ctx.llm.resolveModelInfo`, and any effort — inherited or scheduled — is
+**stripped** instead of sent, so dsh's per-request `UNSUPPORTED_REASONING_EFFORT` rejection
+cannot fire. Unsupported fields are never passed to an API that cannot take them.
+
+Version behavior:
+
+| dsh version | `low` handling |
+|---|---|
+| rc.6 (old) | not native: the selector only shows it when a configurer-confirmed `models` override names it; the level is then advertised (selector + request validation) and passed through verbatim |
+| rc.7+ (new) | native: the plugin neither rewrites nor re-injects it; a manual `low` pick passes through unchanged |
+
+The auto scheduler may still pick `low` for supporting models — the capability guard above is
+what keeps it away from models that cannot take it.
+
+## Model-selector Auto
+
+The session model selector (next to the model) now offers **Auto** after the wire levels (injected into the model-directory metadata by the plugin):
+
+| Model-selector pick | Behavior |
+|---|---|
+| **Auto** | plugin schedules via tool history + the upgrade/downgrade toggles, resolves to `low` / `high` / `max` before submission |
+| `off` / `on` / `minimal` / `low` / `medium` / `high` / `xhigh` / `max` | **manual choice wins** — plugin does not intervene (`on` stays `on` on toggle-only models, never lifted to an effort; effort-capable models strip it) |
+| unset | the plugin's default level applies (below) |
+
+## Auto scheduler
+
+The hub is `high` (the official default). `auto` schedules between `low` / `high` / `max`; it never picks `off`.
+
+| Recent tool calls | Level |
+|---|---|
+| none (fresh prompt — the first step decides the plan, no downgrade without evidence) | `high` |
+| ≥75% simple tools, small args, downgrades allowed | `low` |
+| mixed / heavy tools | `high` |
+| very heavy payloads, upgrades allowed | `max` |
+
+The scheduling policy is the same source as [dsh-tool-turbo](https://github.com/drscrewdriver/dsh-tool-turbo) (same simple-tool whitelist / payload thresholds / 75% ratio rule).
+
+**Whitelisting third-party tool families (4.6.0).** `Config.simpleTools` (literal names) and `Config.simpleToolsRegex` (one JavaScript regex per entry, case-insensitive, no auto-anchoring — write your own `^`) both feed the same simple-ratio. The extra lists match BOTH the full tool name and the namespace-stripped bare name, so one pattern covers a whole family: `^ops_.*` whitelists every `ops_` tool at once, while `grep` keeps matching through the strip. Invalid patterns are skipped with a one-time warning; the built-in table and both scheduler gates (args threshold, args-driven upgrade) are untouched — a family whitelist only biases the downgrade ratio, never lifts a heavy call to `low` or a light session to `max`.
+
+**Where the samples come from (4.4.7+).** The scheduler folds `tool/call` events into a Session projection (`tlAutoSchedule`), so it sees real tool history on every host from 0.1.2-rc.1 on; the pre-4.4.7 `session.events` read only ever produced samples on 0.1.0-rc.8. The session's explicit pick is folded from `model/selection` events, so a level the host echoes back can never be mistaken for a manual choice. Known limitation: host `0.1.0-rc.8` exposes no `stateOf` on its projection registry (legacy plane contract), so that one line keeps the old array read — scheduling works there, the echo correction does not.
+
+## Effort trace tab
+
+The conversation view gains an **Effort 轨迹 / Effort trace** tab (next to the timeline): a run-length timeline of the levels this session's requests actually went out with —
+
+```
+↑ auto max    ×1
+= auto high   ×12
+↓ auto low    ×3
+```
+
+`↑` / `↓` / `=` is the transition against the previous (older) run by escalation rank; the tag shows the intent (`auto` — the scheduler resolved it, `manual` — an explicit pick, neutral — the configured default) and how many consecutive requests the run covers. Newest first.
+
+Data comes from the plugin's `tlAutoSchedule` session projection (stateVersion 3), folded from the same committed `request/header` events the selector chip's `Auto → level` hint reads — no HTTP feed, and a cold read rebuilds the trace of resumed/historical sessions from the log. The tab degrades silently on hosts without the conversation-view slot or the projection face (empty state, never an error).
+
+## Third-party adapter compatibility (contract for connect-plugin authors)
+
+TL reads the `llm.adapters` registry to advertise `auto` in the model directory, and makes three promises to every plugin that registers adapters there (providers-hub, the connect-* family, our-free-model, vision-router, …):
+
+1. **TL never writes to your adapter object.** Since 4.4.18 the advertisement replaces the *registry entry* with a plain-object forwarding facade instead of assigning `adapter.resolveModel` (the old in-place write recursed against providers-hub's write-through Proxy — issue #10 — and threw against vision-router's read-only Proxy — issue #9).
+2. **TL only swaps the registry entry.** The host re-reads `adapters.get(provider)` on every call, so the swap is transparent to you; your adapter stays byte-for-byte untouched, frozen and getter-only shapes included.
+3. **One facade per inner adapter, idempotent.** Re-runs (every `llm/adapters-updated`) never stack a second layer, and one adapter serving several provider routes keeps a single facade identity (the host compares adapter identity to preserve replay state).
+
+What you may rely on: your own `resolveModel` post-processing (default efforts, badges) runs first; TL appends `auto` (and gated `low`) *after* it. Calls made internally on `this` (e.g. `prepareCall` → `this.resolveModel`) bypass the facade by design — only directory/selector flows through the registry. The full shape × behaviour matrix lives in `tests/adapter-matrix.spec.ts`.
+
+## Install
+
+```bash
+# 1. install the plugin into a profile from npm (web shown; any profile works)
+#    (the web profile is a pnpm workspace root, so -w is required)
+dsh plugin --profile web add dsh-thinking-levels -w
+#    GitHub alternative:
+#    dsh plugin --profile web add https://github.com/drscrewdriver/dsh-thinking-levels.git -w
+#    local-path alternative (no network needed):
+#    dsh plugin --profile web add /absolute/path/to/dsh-thinking-levels
+
+# 2. restart dsh web (a running instance does not hot-load new bundle layers)
+dsh web
+```
+
+> Note: the dsh runtime uses pnpm 11, whose `minimumReleaseAge` supply-chain policy may block a
+> freshly published version with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION` — add the version to
+> `minimumReleaseAgeExclude` in `~/.dsh/profiles/web/pnpm-workspace.yaml` to lift the cooling period.
+
+Manual `link:` registration (alternative to `dsh plugin add`):
+
+```bash
+#    ~/.dsh/profiles/web/package.json dependencies:
+#      "dsh-thinking-levels": "link:<absolute path to dsh-thinking-levels>"
+#    ~/.dsh/profiles/web/cordis.patch.yml:
+#      - insert:
+#          - id: thinking-levels
+#            name: dsh-thinking-levels
+cd ~/.dsh/profiles/web && pnpm install && dsh web
+```
+
+## Configuration
+
+Two surfaces share one schema:
+
+- **Assembly** — the plugin row's `config:` in the profile composition (e.g. `cordis.yml`):
+  ```yaml
+  config:
+    level: auto            # off | on | minimal | low | medium | high | xhigh | max | auto — the default level when the session picks nothing
+    allowDowngrade: true   # let the scheduler drop below `high`
+    allowUpgrade: false    # forbid the scheduler lifting to `max`
+  ```
+- **Runtime** — the plugin's `.volatile()` config fields (`enabled`, `level`, `allowDowngrade`, `allowUpgrade`): DSH 0.1.7 renders the Plugins settings form from the declared schema, and committed changes reach the plugin as live config references (`loader/volatile-update`) — they apply to the next model request, no restart needed. (`models` stays a configurer-level field: edit it in the profile composition.)
+
+Per-model capability overrides (`models`, keyed `provider/model`) confirm what auto-detection
+finds; the configurer has the final word:
+
+```yaml
+config:
+  level: auto
+  models:
+    llm-pi-ai/Qwen3.6-35B-A3B:   # non-reasoning thinking model (thinking toggle + budget)
+      vision: false
+      thinking: true
+      efforts: false             # never send reasoning_effort (stripped at request time)
+    llm-pi-ai/Qwen3.8-27B:       # effort-capable model (rc.6-era adapter without low)
+      efforts: [low, high]       # confirm low → advertised in the selector + passed through
+```
+
+> For Qwen thinking on/off + budget, configure the **llm-pi-ai** route instead:
+> `compat.thinkingFormat: qwen` (→ wire `enable_thinking` + `thinking_budget` via
+> `thinkingBudgets`), or `qwen-chat-template` (→ `chat_template_kwargs.enable_thinking`) for
+> effort models like Qwen3.8-27B.
+
+Defaults: `{ enabled: true, level: 'auto', allowDowngrade: true, allowUpgrade: false, models: {} }`.
+
+> Semantics: the model-selector pick outranks the plugin's default level. Pick `auto` (mask) → plugin schedules; pick a wire level → applied directly; pick nothing → the plugin's `level` default is used. `allowDowngrade` / `allowUpgrade` constrain `auto` scheduling only.
+
+## Third-party transport takeover (three protocols)
+
+The settings card's **Third-party takeover** switch (「第三方接管」) adds a route to the
+`dsh-llm-openai-completions` transport's `providers` list. **The transport's name is
+legacy** — since the 4.4.x line it fronts three wire protocols, not just
+`openai-completions`: `openai-completions`, `openai-responses` and `anthropic`. When a
+route is taken over, its model requests are short-circuited through that transport
+(multimodal true-send, modality gate, prompt injection) and `llm-pi-ai` steps out.
+
+The per-level wire editor (`reasoningEfforts`) is **protocol-neutral** since 4.4.4: the
+host turns the table into pi-ai's `thinkingLevelMap`, which every protocol reads
+(Anthropic thinking budget, Responses reasoning effort, completions `reasoning_effort`
+string). The two completions-only compat switches (`支持 think effort` / `思考格式`)
+render *only* on `openai-completions` routes — elsewhere the host rejects them at write
+time, so they are absent from the DOM.
+
+> **Toggle-folding caveat (fixed in 4.4.5).** The Off/On collapse of a thinking model's selector is an
+> `openai-completions`-only behavior: it fires when a route is taken over **and** the
+> model carries a `reasoningEfforts` table **without** `compat.supportsReasoningEffort: true`.
+> That fold exists because pi-ai rejects a `reasoning_effort` string outside its fixed seven
+> levels — a completions-wire concern. On a Responses/Anthropic route the levels map natively
+> (thinking budget / reasoning-effort enum) and `supportsReasoningEffort` cannot be written at
+> all, so through 4.4.4 taking such a route over wrongly folded a multi-level table to Off/On.
+> Since 4.4.5 the fold additionally requires the route's `api` to be `openai-completions` (or
+> absent), so a taken-over Responses/Anthropic route keeps its full level set end to end.
+
+## Official compat surface: the short-circuit tool is retired (0.7.0-beta.1)
+
+Once custom gateways (vLLM / LM Studio / self-hosted OpenAI-compatible proxies) declare
+thinking, this plugin writes the fixes into the **official `llm-pi-ai` compat surface**
+(introduced in dsh ≥ **v0.1.0-rc.8**, commit `884f7b9c41`) —
+[dsh-llm-openai-completions](https://github.com/drscrewdriver/dsh-llm-openai-completions)
+is no longer needed for the developer-role fix and should stay uninstalled unless you
+explicitly want its three-protocol takeover (see above):
+
+- Scans `llm-pi-ai.providers` for routes that are custom gateways **and** declare a
+  `reasoningEfforts` table on any model (including `modelOverrides`), then writes:
+  - route-level `compat.supportsDeveloperRole: false` — the system prompt goes out as
+    `system`, fixing the vLLM / SGLang `Unexpected message role` 400;
+  - model-level `compat.thinkingFormat: 'qwen-chat-template'` on toggle-style thinking rows
+    (thinking table without row-level `supportsReasoningEffort`) — pi-ai then sends
+    `chat_template_kwargs.enable_thinking` (bare vLLM servers ignore the top-level
+    `enable_thinking` of the plain `qwen` format);
+- Writes go through the official settings channel (read → pure transform → whole-section
+  `settings.update('llm-pi-ai', …)`), so dsh's schema validates the write **where it is
+  written**: a dsh older than rc.8 rejects the fields with a log warning — no silent
+  misconfiguration; explicit values on any layer are never clobbered;
+- Triggers on plugin start, `llm/adapters-updated`, and `llm-pi-ai` config changes — no
+  manual config editing;
+- Response-side inline `<think>` splitting remains a **gateway concern**: bare vLLM needs
+  `--reasoning-parser qwen3` (pi-ai parses only `reasoning_content` / `reasoning` /
+  `reasoning_text`).
+
+# Dependency note
+
+The host half does **not** value-depend on `@deepseek-ai/dsh-settings` — since the DSH 0.1.7 line there is no settings registration at all: the settings form is generated by the host from the plugin's declared schemastery schema (`.volatile()` fields), and the client half talks to the `configForms` service provided by the dsh runtime. No need to install official packages into the profile manually. `dependencies` is just `@deepseek-ai/schemastery` (installed automatically with the package).
+
+## Development
+
+```bash
+npm run lint        # eslint (typescript-eslint flat config)
+npm run typecheck   # tsc --noEmit
+npm test            # vitest — 46 tests
+```
+
+Test coverage: level policy (manual pass-through incl. the extended levels, `on` clamping, auto scheduler, validation, simple-tool boundary), the model-capability guard (`reasoningEffortSupported`, `resolveEffortInjection` stripping/passthrough), session-event parsing (guards, window cap, malformed records), the config schema (defaults lockstep, out-of-band rejection, `models` overrides), and the official-compat sync (identification, explicit-value respect, identity idempotence, write-time schema gating).
+
+
+## Pricing catalog (4.3.0+)
+
+Billing samples are priced at fold time from a builtin catalog (src/price-catalog.ts): 29 model entries x region. DeepSeek V4.1-Flash / V4-Flash / V4-Pro carry the official peak/off-peak pairs (Beijing 09:00-12:00 and 14:00-18:00 on workdays are peak; the 2026 State Council holiday/make-up table is applied, with make-up-workday weekends counted as workdays); GLM / Kimi / Qwen / Doubao / MiniMax / Ernie carry flat CN rates. Each entry prices three slots per million tokens — non-cached input, cache-hit input and output — with asOf + source annotations; currency follows the entry (¥ CNY, $ USD, no FX conversion). Overseas (USD) catalog slots are intentionally empty until official pages can be re-verified.
+
+Models outside the catalog fall to the defaultPricing setting (cn / global / custom / off, default off): "off" renders the billing popover as unpriced while token counters keep working — nothing is silently estimated any more.
+
+Semantics note: a pricing or policy change only affects samples booked after the change; the first time you open an old session right after upgrading, its cumulative ledger is refolded once against the current catalog.
+
+## License
+
+MIT
+
+## TUI 终端面（dsh-tui）
+
+dsh-tui 不加载插件的 client 半边（面板/卡片/设置页），也调不到插件自有 RPC；工具调用只显示一行摘要。人可读、人可操作的面只剩宿主斜杠命令。输出约定：单行 ≤100 字符、总行 ≤40、无 ANSI、两空格对齐；写操作默认 dry、加 `--yes` 才执行；`--json` 输出单行 JSON。
+
+| 命令 | 作用 |
+|---|---|
+| `/think` | 当前档位、source、auto/降升开关、takeover |
+| `/think <level>` | 切换档位（默认 dry，`--yes` 落盘） |
+| `/think auto` | 每步自动调度 |
+
+命令由插件自己在宿主侧注册（`ctx.inject(['commands'], …)`）：命令服务缺席的老宿主线上不激活、不报错。
+
+## Effort-tier catalog, one-click sync, per-model compaction (4.8.0–4.13.0)
+
+- **Selectable languages (4.8.0):** eight more UI languages become selectable via `LocaleRuntime.addLanguage`, capability-probed with a per-entry fallback.
+- **Mainstream-model tier catalog (4.9.0):** a built-in 9-family catalog (OpenAI / Claude / Gemini 4 / Gemini 3 / DeepSeek / Grok / Qwen / GLM-Kimi-MiniMax) records each family's supported levels, wire spellings, vendor default and whether thinking can be disabled; each model line shows a read-only family badge. Every entry carries a source URL + retrieval date; unverified families show the name but no suggested ladder.
+- **One-click sync (4.10.0):** the settings card's "Model tier" section previews every model (family / current / to-write / skip reason), then writes `reasoningEfforts` through the existing `llm-pi-ai` scope. By default it only fills undeclared models; overwriting an existing declaration needs the explicit checkbox, and the official `llm-deepseek` route is never written.
+- **Auto failure signal + downward clamp (4.11.0):** repeated same-argument tool failures or an errored turn hold the auto tier at `high` (or lift to `max`); an unsupported scheduled level now clamps DOWN to the highest supported level ≤ the target.
+- **Subagent tier (4.12.0):** delegated subagents can carry their own level, detected capability-style from `agent.options.subagentDepth`; `inherit` (default) keeps pre-4.12 behavior on hosts without the field.
+- **Per-model compaction threshold (4.13.0):** when the host's `dsh-compaction-basic` config exposes `modelPolicies`, the settings card offers per-model trigger/retain ratios. It only writes edited models, never touches the `auto` switch or global ratios, and never calls the private `compactRegion()`.

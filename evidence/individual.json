@@ -1,0 +1,1502 @@
+[
+  {
+    "name": "@chaiyahang/dsh-scratchpad",
+    "sha256": "71023d652eba2a818550cb88caf47c7da4bc01c30e499ce607f2866cb8134afe",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@chaiyahang/dsh-scratchpad",
+        "id": "include:scratchpad-panel",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@jojonadam/dsh-api-contract",
+    "sha256": "71866d4411ea2aa7f58416e5569add215cfa04815d15e221aeb1f4850c97c048",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@jojonadam/dsh-api-contract",
+        "id": "include:jojo-adam-api-contract",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "@lanfeng97/dsh-skill-groups",
+    "sha256": "8fb1697c082205ac7f0a15bc7ba2f62a4b56afee5ce9416e1a834f9dfdd77efc",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@lanfeng97/dsh-skill-groups",
+        "id": "include:skill-groups",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "@lihuu/dsh-skill-bundle",
+    "sha256": "6d5d4cd92660108a58d9174d1de890b94edd80ca60f8dacfd9d22e653c1711fb",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@lihuu/dsh-skill-bundle",
+        "id": "include:dsh-skill-bundle",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "@linxin666/dsh-agents",
+    "sha256": "b8a23a651ba89ba3c5cec5a8872cced19b6c70b71d3d157245d4e27c2b0ddb9a",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@linxin666/dsh-agents",
+        "id": "include:dsh-agents",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "@linxin666/dsh-client-ui-skill-explorer",
+    "sha256": "75bc61ed4920642bb6e8b2fcbc2943561e9707829b93c828a732a2790f0bf80e",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@linxin666/dsh-client-ui-skill-explorer",
+        "id": "include:ui-skill-explorer",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "@linxin666/dsh-client-ui-task-board",
+    "sha256": "828584d218bb2de4897a84acd9af3d88f913f6b3b87799e8fec3e9091f58814e",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@linxin666/dsh-client-ui-task-board",
+        "id": "include:ui-task-board",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@lukstei/dsh-client-favicon",
+    "sha256": "16e084ae208c7949cc5f972400bcfedb09e92c4b3b6d422030c0e683d8ce821f",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@lukstei/dsh-client-favicon",
+        "id": "include:favicon",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@lukstei/dsh-client-split-view",
+    "sha256": "f437385dc090e0cd1424ec4b34bc6760d5da5fb346275759e5883dffb6d8f3e8",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@lukstei/dsh-client-split-view",
+        "id": "include:split-view",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@lukstei/dsh-debug",
+    "sha256": "5af195759c372833e6810f99a4801c8d9515f43fb9a401a1495b3117d4050975",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@lukstei/dsh-debug",
+        "id": "include:debug",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@lukstei/dsh-log",
+    "sha256": "e3d0f29a3ab81cd1fd2d7dc5307844bb08e588d3c547982185f85e269a20393a",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@lukstei/dsh-log",
+        "id": "include:file-log",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@lukstei/dsh-scratch-dir",
+    "sha256": "409dfda482a848dba1eaa3a75a0eeaf045d861bf409b1e79ffa0206f5135e59e",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@lukstei/dsh-scratch-dir",
+        "id": "include:scratch-dir",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@lukstei/dsh-session-handoff",
+    "sha256": "11b9ae67e01c81771281d4f1a9aaa11a0b3eea2cad34fa21a7411b6602011832",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@lukstei/dsh-session-handoff",
+        "id": "include:session-handoff",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@lukstei/dsh-yaml-workflow",
+    "sha256": "4f3626506852abba5cb8670ea2e32498cdd5308198ed7551065412b11f7fedbd",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@lukstei/dsh-yaml-workflow",
+        "id": "include:dsh-workflow-runner",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "@michengai/dsh-archive-manager",
+    "sha256": "b783f021c6821143a90e958ee6bb3cda5beb1208ec6cac5e211ccdf1c22b4a11",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@michengai/dsh-archive-manager",
+        "id": "include:ui-workspace-archive-manager",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@michengai/dsh-code-review",
+    "sha256": "1f4a3e67945f4c205c4092ab23a42e86ae36e0fbba564255fe011b863071a6e4",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@michengai/dsh-code-review",
+        "id": "include:michengai-code-review",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "@michengai/dsh-skills-manager",
+    "sha256": "278d784ee5d718e034be1f103929db55d156d1b44bf503622490336e43cb7400",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@michengai/dsh-skills-manager",
+        "id": "include:skills-manager",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "@nanmicoder/dsh-agent-teams",
+    "sha256": "bd70d912526d216dba87cca4098165c766f690edcf8382a987e4d0f38fc36f22",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@nanmicoder/dsh-agent-teams",
+        "id": "include:agent-teams",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "@ryuu-64/dsh-session-tools",
+    "sha256": "659d045c211141fd4d247572cc56df7701530fce3cb3bf3810d3d5e283512420",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@ryuu-64/dsh-session-tools",
+        "id": "include:session-tools-bundle",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "brooks-lint",
+    "sha256": "76903b55bc46947cc9f81ca3689b716358e90dcfb8a46c7c5198b05fc89344cc",
+    "passed": true,
+    "entries": [
+      {
+        "module": "brooks-lint",
+        "id": "include:brooks-lint-skills",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "desk-rhythm-dsh",
+    "sha256": "725361468d9b4ff2ffa43add35766e9a8397aefd7d27f886e789046de68e3eeb",
+    "passed": true,
+    "entries": [
+      {
+        "module": "desk-rhythm-dsh",
+        "id": "include:desk-rhythm",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-argp",
+    "sha256": "f9bd2f6ac6c4010dbc04f188181c919333cbf2f1fb88789b30fd7feb42746783",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-argp",
+        "id": "include:dsh-argp",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-arrowkey-nav",
+    "sha256": "a26b34e27116359e4e621fd640123027c844134a9a486d255c438f4e47592dea",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-arrowkey-nav",
+        "id": "include:dsh-arrowkey-nav",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-ascii-sharks",
+    "sha256": "ddbd15902af1775a12d54a5c1a4e5750a4f22901482d96ed8d8ce1d2ed0fc743",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-ascii-sharks",
+        "id": "include:ascii-sharks",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-better-workspace",
+    "sha256": "7f23ac9b089694cd7842b671937e760be2c3a645c5e43f6487d302a8d69613b1",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-better-workspace",
+        "id": "include:better-workspace",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-character-cards",
+    "sha256": "2c82fa69624459f6b1b406440fa20e2c0cb99dd347c7501579faa06612bc5e92",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-character-cards",
+        "id": "include:dsh-character-cards",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-chat-search",
+    "sha256": "5343b9e5e0d01e8b3dccabaadbb79a8e46c192d8be81a2b6d17ea91280de8245",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-chat-search",
+        "id": "include:conversation-search",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-chat-tree",
+    "sha256": "8f80a01e56f651357e5643e3005e3980b6ffa2bf9576531e7603e4fc43fd61d6",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-chat-tree",
+        "id": "include:dsh-chat-tree",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-citelint",
+    "sha256": "0faa4f7253f8c12a3b777b6758b49e63840532fe9d4b5665fe42976d61651897",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-citelint",
+        "id": "include:citelint",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-claude-style",
+    "sha256": "7ad9c940290eda71ee846a5fc60735d18d7f1c85645f8866827ad62fc14c9181",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-claude-style",
+        "id": "include:ui-skin-claude-style",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-composer-history",
+    "sha256": "00bacd2ce17713e2910f63ce21d9a88a2d68cbb8e9fdb694798235e8611cdd92",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-composer-history",
+        "id": "include:composer-history",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-composer-live",
+    "sha256": "ae363b570b36f896bddda73055251a723c5f6f9660c3e615c5b7e94b3e3a771c",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-composer-live",
+        "id": "include:dsh-composer-live",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-csv-analyst",
+    "sha256": "d9d8fd3b0524b3615332c7766ed8dc923e7e712a032cd37abc31af5260cb2cd0",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-csv-analyst",
+        "id": "include:csv-analyst",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-dafeiyu",
+    "sha256": "42edad7f409dc04a0f314e33929514503b66ff004ace1274cd14f8a10a8c0b3e",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-dafeiyu",
+        "id": "include:dsh-dafeiyu",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-data-quality",
+    "sha256": "320650b02b88a62e3886dcf7ff03ece8f9a39cd61ebea7b2b336a05062198043",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-data-quality",
+        "id": "include:dsh-data-quality",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-date-wrapper",
+    "sha256": "d4bea11c5594439e552efcd9b270be5f5b2dd50dddf5acbfd6849b4f3b5caa59",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-date-wrapper",
+        "id": "include:date-wrapper",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-dream-skin",
+    "sha256": "24a5b464bb3d356deafe4e22be7c0b60b317ee03e9707c25bf6651685ab1eb53",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-dream-skin",
+        "id": "include:dream-skin",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-edit-diff",
+    "sha256": "e6efd05242d0df96f37774432088d509514ffaba03348fd291ab2505805cb317",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-edit-diff",
+        "id": "include:dsh-edit-diff",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-english-gym",
+    "sha256": "99abccbde0ae4def9a751ff014bebec9c9961f8006871312f54a2dc84c3ef34a",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-english-gym",
+        "id": "include:english-gym",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-everforest",
+    "sha256": "52ed9d5ef534d7364eb3a92c6132d5faa0f87e58224ca684cf70cdd2380aaf1f",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-everforest",
+        "id": "include:everforest",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-fish-mood",
+    "sha256": "71e62807c86289ec88cde57f264a64cfc85b012a27aa970f68a0739b42fe5c43",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-fish-mood",
+        "id": "include:fish-mood",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-global-todo",
+    "sha256": "d061b3bad10cf00c9e076cc7e038b1d9e012b4023c959928f564e36284af5943",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-global-todo",
+        "id": "include:global-todo",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-if",
+    "sha256": "b11e36dab5be0ac7c24ecb2835c4606a2263e405fcabd2308e0c1e429c1b96fb",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-if",
+        "id": "include:if-command",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-islands-ui",
+    "sha256": "1919529cff4aad9252008711f2cf10b546bd22e4b44fe4cca828df2bc103180e",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-islands-ui",
+        "id": "include:islands-ui",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-json-tree-preview",
+    "sha256": "53f97a7babf553ecd911608710d3b283f952cc0992ee6dd972ac406fb1a5cfa9",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-json-tree-preview",
+        "id": "include:json-tree-preview",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-markdown-bubble",
+    "sha256": "96d84439268f688dcce09172d63b43a9faee67a7cbc44da0b3da49605847f194",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-markdown-bubble",
+        "id": "include:dsh-markdown-bubble",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-markdown-code-style",
+    "sha256": "9e00c6f02bcc91cd2abe71f4ef647e1bf4f1d14bb595bb913373abb95ddf1525",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-markdown-code-style",
+        "id": "include:dsh-markdown-code-style",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-novel-forge",
+    "sha256": "41e0c880716dcc8df254db41dac5ceac55bf9072bfe857c41b550844b9e9ba65",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-novel-forge",
+        "id": "include:dsh-novel-forge",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-novel-quality-analyzer",
+    "sha256": "f481f80c97f4a46398ca870c9d6ec0b645d4474d2b2c7f1fd4cc3e90863ae32d",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-novel-quality-analyzer",
+        "id": "include:novel-quality-analyzer",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-numberlint",
+    "sha256": "b5bad0a463d7beacba1d506f988a3417af9fed40608f0d6d452579274ea7deff",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-numberlint",
+        "id": "include:numberlint",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-office-tools",
+    "sha256": "a948066edc17612d52d7c982e4109492ac4836226da394988a05360216748be5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-office-tools",
+        "id": "include:dsh-office-tools",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-outline-lint",
+    "sha256": "a5814782232d3a6cc7fdfc7a0aaa936c08b6285ee0863658a1254a3d487a59b2",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-outline-lint",
+        "id": "include:outline-lint",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-paste-dock",
+    "sha256": "2f24d1edaf1297a2a1af40bad4745d8abc1222d228d161305a3a741fffea74a0",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-paste-dock",
+        "id": "include:dsh-paste-dock",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-patch-edit-plus",
+    "sha256": "8f15f6f1f38b0643fe8fd03b32d6cc85047f13ee4159b885d0abf09718e10f9d",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-patch-edit-plus",
+        "id": "include:dsh-patch-edit-plus",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-pim-lint",
+    "sha256": "553fe6689a39e956bf7eeef53c490c7cbaa26a98b3fbff8dcfae9a36ccb70be2",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-pim-lint",
+        "id": "include:dsh-pim-lint",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-plain-talk",
+    "sha256": "480e79f0cfcb670aa465f3ff9c2465324108a6aff2c90dd208266fd0eb12853c",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plain-talk",
+        "id": "include:plain-talk",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-plan-note",
+    "sha256": "54739ad1f1e00e85e5df0807ad920c12e666e8a3e857d4a30e781d509ecb60be",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plan-note",
+        "id": "include:dsh-plan-note",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-planning-with-files",
+    "sha256": "80cf137e9a1233e3d4aa48758174ba09d93bdb4a0506fdc7537f30219c6e985b",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-planning-with-files",
+        "id": "include:planning-with-files",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-plugin-2048",
+    "sha256": "d64173cc6e78dc03e61fbcd7019fc6116d588a781c6463fefb6d4519407f0c2d",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plugin-2048",
+        "id": "include:dsh-2048",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-plugin-bilingual-readme",
+    "sha256": "b6a99da90a216b46d1f992eda4174e088ade7d3003bfac79ffcb26279e1c254e",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plugin-bilingual-readme",
+        "id": "include:dsh-plugin-bilingual-readme",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-plugin-fact-vault",
+    "sha256": "063492867d926ca6430ed7c848e12096ad7286ca20dd40272a0555a2b75b5eab",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plugin-fact-vault",
+        "id": "include:fact-vault",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-plugin-highlight-notes",
+    "sha256": "165a44f9b1fd9c06b70e83c4fcf4e3b236b25e1304e17116e7b9c85d1e59ef21",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plugin-highlight-notes",
+        "id": "include:dsh-plugin-highlight-notes",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-plugin-mermaid-gb-svg",
+    "sha256": "4732049e895a32a93d7bccadb58d93207b4afd8336a4701c56bce3e734acceea",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plugin-mermaid-gb-svg",
+        "id": "include:mermaid-gb-svg",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-plugin-message-history",
+    "sha256": "697dda8c6e1629e0cf33b60313193b6a9d72caf1c373c48dc34431ac860252c9",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plugin-message-history",
+        "id": "include:dsh-plugin-message-history",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-plugin-session-archive",
+    "sha256": "203e5eb9db66cb71bbe9321b84576b74d7d4e7ce347216d38de84c526c046f2e",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plugin-session-archive",
+        "id": "include:dsh-plugin-session-archive",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-plugin-share",
+    "sha256": "42d61adfe699285bc595c47eb941268601de4b5d08c75f473543d94bd1a7ee0f",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plugin-share",
+        "id": "include:dsh-plugin-share",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-plugin-smooth-stream",
+    "sha256": "6c3bf8de77c92c0dcb6fff4a35ef1ef0d7ff12150dd2861bcf779a7e6661064f",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-plugin-smooth-stream",
+        "id": "include:smooth-stream",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-pomodoro-box",
+    "sha256": "581702ed2f77b76a28905b365f1af728d2bfef7bf6c4af796c6244fdc753b801",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-pomodoro-box",
+        "id": "include:pomodoro-box",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-pomodoro-pet",
+    "sha256": "6fb0ac71490762a7b6c835bde61d565b681b3b1ab3c6d512fd8d89d8e00a429e",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-pomodoro-pet",
+        "id": "include:pomodoro-pet",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-preset-doctor",
+    "sha256": "bb89c36efb325167b26a8483f3f25ec007ac0e3de6ec1bbc79628e665870a321",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-preset-doctor",
+        "id": "include:preset-manager",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-prompt-clarifier",
+    "sha256": "bc7a423656a8012d05c1481dd9b0612a96da9bbd4ed2a7796e23536c5cbbf53f",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-prompt-clarifier",
+        "id": "include:prompt-clarifier",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-prompt-history",
+    "sha256": "c399cce78d2c2b40b50925c94db8b5463944c0dd3a01b7f3d008acc9e9671b24",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-prompt-history",
+        "id": "include:dsh-prompt-history",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-prompt-snippets",
+    "sha256": "405a1c3766633aa5fb0334995877dd37c0627e3468710c42df5e18a7e17c2281",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-prompt-snippets",
+        "id": "include:prompt-snippets",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-quick-replies",
+    "sha256": "344722f74d55805e4120e9309674b9abe33d7136828ca7372492b5084888e7b0",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-quick-replies",
+        "id": "include:dsh-quick-replies",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-readme-polish",
+    "sha256": "c97a87ca213051c62bee5564175908d08b0df875a45d457d1f1c1f21287de00f",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-readme-polish",
+        "id": "include:dsh-readme-polish",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-repo-scanner",
+    "sha256": "2cb64dc4e96347ac72709f23fbaf096b27bdacffd7d10206acf91abcdfc72763",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-repo-scanner",
+        "id": "include:dsh-repo-scanner",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-requirement-review",
+    "sha256": "15addbf102cebd5de7994a008bfe73101d25ca4997d8a76cf9545500e8473cb1",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-requirement-review",
+        "id": "include:dsh-requirement-review",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-session-clock",
+    "sha256": "defff2899129d533a71faca2230f25ce7ddf265b9bd9f6a987b85917f4806393",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-session-clock",
+        "id": "include:session-clock",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-session-export",
+    "sha256": "8deb89de59d6e8fdc53dcd6c26abf00824f022847592cfb15036bb0434a227f1",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-session-export",
+        "id": "include:session-export",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-session-insights",
+    "sha256": "b982cbf24b7dfd3438cfe50d0f7e0fe40c505bf103a0c3e7c0067a1a888b35c5",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-session-insights",
+        "id": "include:session-insights",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-session-title-stamp",
+    "sha256": "7b2dbbc6db834682d28ce048ba1d8301a2d4d32402b8b4822f020b92884e996b",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-session-title-stamp",
+        "id": "include:session-title-stamp",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-sidebar-fold",
+    "sha256": "345d6f1f3597e22fd1549c07a1ff6292299ebd1eaa00901a9dfbd95796daf86e",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-sidebar-fold",
+        "id": "include:dsh-sidebar-fold",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-skill-eval",
+    "sha256": "469b8d097da114c76faaac754acaf7552dc194662927894fbc3cce200797e1af",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-skill-eval",
+        "id": "include:skill-eval",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-skill-manage",
+    "sha256": "ca4cb80d3680bb88519bc93385340dc1f407203fc2c25158c5a11a35cb2b4c18",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-skill-manage",
+        "id": "include:dsh-skill-manage",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-skill-toggles",
+    "sha256": "e245ca7ea3b515dce635e2bf5126660e58b9ef59ad0a70c309dff86d6c54eaa1",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-skill-toggles",
+        "id": "include:skill-toggles",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-soul-md",
+    "sha256": "f010eceffb44a4fa25e1164679911b27e9b5a7fd1af9fad24752482965cb0a6b",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-soul-md",
+        "id": "include:soul-md",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-sticky-note-panel",
+    "sha256": "9a83c8fe25c41e97cb2fc3a53db6a132aa0a66f3290ae10df2d25371d4f978fa",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-sticky-note-panel",
+        "id": "include:ui-sticky-notes",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-table-ingest",
+    "sha256": "840b86e8c3da828b8e3bbc3abb15fd1474113ff8f8c25af37ca356fb367937c6",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-table-ingest",
+        "id": "include:dsh-table-ingest",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-tablelint",
+    "sha256": "63e63ee66fca76fb1d8da7a3104422b3d058b8dafb3d188f30b9d64225485879",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-tablelint",
+        "id": "include:tablelint",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-task-anchor",
+    "sha256": "7f6d440c67a2bd700ad2c340d070d9ec5d62d424be374c4ab4eef9c250fe9438",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-task-anchor",
+        "id": "include:task-anchor",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-task-planning-preset",
+    "sha256": "22e36aa1b28dc1822f3f591eeb0d6a597a967703456cd93cc9ecdf9b9ee85a16",
+    "passed": true,
+    "entries": [
+      {
+        "module": "@deepseek-ai/dsh-agent-preset",
+        "id": "include:preset-task-planning",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-theme-palette",
+    "sha256": "1e3227355fd23a7d1e4ada1f254eb3e69e3012ffa1c1c33f66d8fc0ff71668fc",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-theme-palette",
+        "id": "include:dsh-theme-palette",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-thinking-levels",
+    "sha256": "9391df603ed6492f7f03fadaa5a237535e4744b79c3dd321aa0b25bf87e9eddd",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-thinking-levels",
+        "id": "include:dsh-thinking-levels",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-todo-board",
+    "sha256": "d9e7e355a02e4a5e43d4eddf787999e98a54dffa1d484346c3d64594b61bf941",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-todo-board",
+        "id": "include:todo-board",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-todo-checklist",
+    "sha256": "65c00011e4cee6c28b7112514dd46ce7c577b3cf599ef52199816c5f666f48da",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-todo-checklist",
+        "id": "include:todo",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-ui-alt",
+    "sha256": "7e14935309a7c145b33a1ca67dc581765f74b4cf4ec0c9380bf9b5ca8c4940fe",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-ui-alt",
+        "id": "include:dsh-ui-alt",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
+    "name": "dsh-whale-musume",
+    "sha256": "f08f5cd910d29d35aea95e3ff7db602e6db0b5edb52f9e3126b666815266ed32",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-whale-musume",
+        "id": "include:dsh-whale-musume",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-workflow-canvas",
+    "sha256": "4889bf4efbad7873feedf370ff4e484eef55fc23abeed48235dcb7ab66ecfb3d",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-workflow-canvas",
+        "id": "include:dsh-workflow-canvas",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-workflow-map",
+    "sha256": "c226d1fd1f5acc6788619d7e6c6c338def332646990afaad6210434b4c25655a",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-workflow-map",
+        "id": "include:workflow-map",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  },
+  {
+    "name": "dsh-workspace-rules",
+    "sha256": "4ffb25e183af21149009cae61659dc6e934f2274d4eff934dd11ce374728a7d3",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-workspace-rules",
+        "id": "include:workspace-rules",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": [],
+    "hostVersion": "0.2.2-rc.5"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "dsh-todo-board",
+  "version": "1.0.0",
+  "tarball": "https://registry.npmjs.org/dsh-todo-board/-/dsh-todo-board-1.0.0.tgz",
+  "integrity": "sha512-gfatKA4Y2r0GdK/wSfNYQU8z/O0cluiUsjPoHo732w7qRcsJX1nOHstf6Gxrrz9xOe1WhQAmN9wWVFoPWeF3kw==",
+  "gitHead": "b33b88a416ee6a991688c3d4b82943d11a0605b6",
+  "repository": "git+https://github.com/sueqet/dsh-todo-board.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "dsh-fish-mood",
+  "version": "0.1.0",
+  "tarball": "https://registry.npmjs.org/dsh-fish-mood/-/dsh-fish-mood-0.1.0.tgz",
+  "integrity": "sha512-vFrNPvAw2GWwoz8Ao00UmvjP8JXn+KqfGKHLopJZY6Q7DZNSGIxpnqeLXLv2HlKauJ6IPCaZvfRsODO0v2j19Q==",
+  "repository": {
+    "url": "git+https://github.com/ChencLi819/dsh-fish-mood.git",
+    "type": "git"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "dsh-plain-talk",
+  "version": "0.1.20",
+  "tarball": "https://registry.npmjs.org/dsh-plain-talk/-/dsh-plain-talk-0.1.20.tgz",
+  "integrity": "sha512-AnLaizQ7dP+jMjjQDZne7DR1VAvSlOW8wR4xm9sDhlpDqnoufKAi4qxb/WsOck+ublNi0GtoPH+Ekv4PXqrbnQ==",
+  "gitHead": "51c7232dd454dfa3deab349b9e41798513f51908",
+  "repository": "git+https://github.com/lizilong1993/dsh-plain-talk.git",
+  "license": "MIT"
+}

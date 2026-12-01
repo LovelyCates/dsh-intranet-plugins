@@ -1,0 +1,34 @@
+{
+  "name": "@michengai/dsh-code-review",
+  "version": "1.0.17",
+  "tarball": "https://registry.npmjs.org/@michengai/dsh-code-review/-/dsh-code-review-1.0.17.tgz",
+  "integrity": "sha512-pCtRdCX5Yy+qin9WNesPg2qtOzf51B43fnfGr7/6jGVBdcuLGGLyLQGji+32PiUkWrJO988vqvyozmF010KiyA==",
+  "repository": "git+https://github.com/MichengAI/dsh-code-review.git",
+  "license": "Apache-2.0",
+  "removedLifecycleScripts": [
+    "prepack"
+  ],
+  "modifiedFiles": [
+    "README.de.md",
+    "README.en.md",
+    "README.es.md",
+    "README.fr.md",
+    "README.ja.md",
+    "README.md",
+    "README.pt.md",
+    "README.ru.md",
+    "README.zh-CN.md",
+    "package.json"
+  ],
+  "remoteImagesRemovedFrom": [
+    "README.de.md",
+    "README.en.md",
+    "README.es.md",
+    "README.fr.md",
+    "README.ja.md",
+    "README.md",
+    "README.pt.md",
+    "README.ru.md",
+    "README.zh-CN.md"
+  ]
+}

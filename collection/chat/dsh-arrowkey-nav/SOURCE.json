@@ -1,0 +1,8 @@
+{
+  "name": "dsh-arrowkey-nav",
+  "version": "0.5.10",
+  "tarball": "https://registry.npmjs.org/dsh-arrowkey-nav/-/dsh-arrowkey-nav-0.5.10.tgz",
+  "integrity": "sha512-DPT7rWr1wyWFwnM69wX6cCpDZq1KQAouWKxdcrL8BNt4vR9evPPiGPUWaOmfSuD7HvEhkjdWfMsP0PgWKS4oNg==",
+  "repository": "git+https://github.com/drscrewdriver/dsh-arrowkey-nav.git",
+  "license": "MIT"
+}

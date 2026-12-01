@@ -1,0 +1,58 @@
+{
+  "name": "dsh-plugin-2048",
+  "version": "0.5.2",
+  "description": "DeepSeek Harness 侧边栏 2048：4×4–9×9、AUTO 托管（内置 AI）、连击与形变动画/动态模糊、每日挑战、战绩成就，会话完成或卡点时游戏内提醒。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/game.test.mjs && node test/plugin.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "2048",
+    "game",
+    "sidebar"
+  ],
+  "license": "MIT",
+  "author": "JJJACKsong",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JJJACKsong/dsh-plugin-2048.git"
+  },
+  "homepage": "https://github.com/JJJACKsong/dsh-plugin-2048#readme",
+  "bugs": {
+    "url": "https://github.com/JJJACKsong/dsh-plugin-2048/issues"
+  },
+  "engines": {
+    "dsh": ">=0.1.5-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

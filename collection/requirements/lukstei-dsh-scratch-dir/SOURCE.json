@@ -1,0 +1,12 @@
+{
+  "name": "@lukstei/dsh-scratch-dir",
+  "version": "0.2.2-rc.5.18",
+  "tarball": "https://registry.npmjs.org/@lukstei/dsh-scratch-dir/-/dsh-scratch-dir-0.2.2-rc.5.18.tgz",
+  "integrity": "sha512-QGrUgTyTtZ8qDS6FRhESCD+9N/eqLN3f+vKNkrK7LhQEiFuIkwEeDQByVeK1omSvt3inp45pXjgllK/2m0hGUA==",
+  "repository": "git+https://github.com/lukstei/dsh-plugins.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "package.json"
+  ]
+}

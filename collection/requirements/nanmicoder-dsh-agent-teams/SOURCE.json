@@ -1,0 +1,13 @@
+{
+  "name": "@nanmicoder/dsh-agent-teams",
+  "version": "0.1.32",
+  "tarball": "https://registry.npmjs.org/@nanmicoder/dsh-agent-teams/-/dsh-agent-teams-0.1.32.tgz",
+  "integrity": "sha512-jf+xjg0eWs1t83tKorgGu1SnXzuax1Qm9xpaZxzJVs9DhCyvMPOWRyOvlrf9IIr28DTUohtIHMUI1jCyG7lpow==",
+  "repository": "git+https://github.com/NanmiCoder/dsh-agent-teams.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "README_ZH.md",
+    "package.json"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@lukstei/dsh-log",
+  "version": "0.2.2-rc.5.18",
+  "tarball": "https://registry.npmjs.org/@lukstei/dsh-log/-/dsh-log-0.2.2-rc.5.18.tgz",
+  "integrity": "sha512-ORyY6z3ClWszBcTHt33sGrr8Qz/30BSmCBRwq8tfC6GzQJG1rBn4bTb7qitZbSsSAogabSGxe4PQbQoEjcVNmA==",
+  "repository": "git+https://github.com/lukstei/dsh-plugins.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README.md",
+    "package.json"
+  ]
+}

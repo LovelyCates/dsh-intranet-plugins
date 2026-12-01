@@ -1,0 +1,9 @@
+{
+  "name": "dsh-theme-palette",
+  "version": "1.13.7",
+  "tarball": "https://registry.npmjs.org/dsh-theme-palette/-/dsh-theme-palette-1.13.7.tgz",
+  "integrity": "sha512-lNYvSmaB5iUN/PHQ6yCl7WQFdCGMVRizSk+1JtCLwVviAb0J1TiaU+NUq36FMUqGoUz2gJgdpcZOeb9Dwylgvw==",
+  "gitHead": "7a9548b2d45988370e89ad8442df68bf5b8c2bc9",
+  "repository": "git+https://github.com/zuoyunlai/dsh-theme-palette.git",
+  "license": "MIT"
+}

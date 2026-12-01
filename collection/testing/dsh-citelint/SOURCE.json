@@ -1,0 +1,21 @@
+{
+  "name": "dsh-citelint",
+  "version": "0.1.5",
+  "license": "MIT",
+  "repository": "git+https://github.com/zjukop3/dsh-verify-kit.git",
+  "gitHead": "511fef9d157fb22c15df2b3eacfefcb013df528d",
+  "tarball": "https://registry.npmjs.org/dsh-citelint/-/dsh-citelint-0.1.5.tgz",
+  "integrity": "sha512-juFhtrt++45NJjGnH8RtSDBGl419CF02GyZusXnkiLi0rYvqy93L6I6sfucBaKXfU8HonWTbz6ZWUORGH+owQg==",
+  "removedLifecycleScripts": [],
+  "modifiedFiles": [
+    "src/index.js"
+  ],
+  "market": {
+    "source": "awesome-dsh-plugin",
+    "stars": 0,
+    "starsCheckedAt": "2026-12-01T03:46:37.813Z",
+    "downloads": 1900,
+    "downloadsStart": "2026-11-01",
+    "downloadsEnd": "2026-11-30"
+  }
+}

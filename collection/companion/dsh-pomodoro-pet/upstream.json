@@ -1,0 +1,11 @@
+{
+  "name": "dsh-pomodoro-pet",
+  "version": "0.10.0",
+  "tarball": "https://registry.npmjs.org/dsh-pomodoro-pet/-/dsh-pomodoro-pet-0.10.0.tgz",
+  "integrity": "sha512-Cbwt6FU6SxLCiXUMRVMzQkmSZ9llY8SAMZHce8BBJmIB5OnKnnR1dEqtzfbKvo50WGzUgz0Jqf219VAfJrZvag==",
+  "repository": {
+    "url": "git+https://github.com/gitByteFree/dsh-pomodoro-pet.git",
+    "type": "git"
+  },
+  "license": "MIT"
+}

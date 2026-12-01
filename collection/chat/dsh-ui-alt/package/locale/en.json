@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "UI improvements",
+    "description": "Keeps the overall layout of the stock UI while tightening its radii, spacing and tidiness for a calmer, more professional and more efficient look. Also adds an account balance display. Most changes can be switched on or off individually in Settings."
+  }
+}

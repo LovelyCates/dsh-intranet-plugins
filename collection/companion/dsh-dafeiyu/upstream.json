@@ -1,0 +1,11 @@
+{
+  "name": "dsh-dafeiyu",
+  "version": "0.1.23",
+  "tarball": "https://registry.npmjs.org/dsh-dafeiyu/-/dsh-dafeiyu-0.1.23.tgz",
+  "integrity": "sha512-TIgOgON+n0BCQu2BIm7ndqNHa1Xa5tBq8eNivZuF+hG8yzbnixaoNfUfGtT9sVLgSJ+1Q81Rjq0P9/vouG2t2g==",
+  "repository": {
+    "url": "git+https://github.com/QCYTSN/dsh-dafeiyu.git",
+    "type": "git"
+  },
+  "license": "SEE LICENSE IN ASSET_LICENSE.md"
+}

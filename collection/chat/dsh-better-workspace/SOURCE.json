@@ -1,0 +1,9 @@
+{
+  "name": "dsh-better-workspace",
+  "version": "0.47.1",
+  "tarball": "https://registry.npmjs.org/dsh-better-workspace/-/dsh-better-workspace-0.47.1.tgz",
+  "integrity": "sha512-lZa1qtaL3U4iqlUzN8atv5RH1/CudguGFDE6eCEq00qafIVZvYun9aMO5rqJhWvNtTYnjLv/0A4WMZKQby/rkg==",
+  "gitHead": "15dd2737adedf5179d6a02afe3f0678a3658ec5f",
+  "repository": "git+https://github.com/KannaKuron/dsh-better-workspace.git",
+  "license": "MIT"
+}

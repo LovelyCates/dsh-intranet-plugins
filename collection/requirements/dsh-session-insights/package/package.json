@@ -1,0 +1,76 @@
+{
+  "name": "dsh-session-insights",
+  "version": "0.8.3",
+  "description": "Local-first, evidence-backed session retrospectives for DeepSeek Harness",
+  "type": "module",
+  "main": "plugin/lib/index.js",
+  "exports": {
+    ".": "./plugin/lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "plugin/lib/*.js",
+    "src/dsh_session_insights/__init__.py",
+    "src/dsh_session_insights/__main__.py",
+    "src/dsh_session_insights/analyzer.py",
+    "src/dsh_session_insights/messages.py",
+    "src/dsh_session_insights/cli.py",
+    "src/dsh_session_insights/plugin_bridge.py",
+    "src/dsh_session_insights/output_safety.py",
+    "src/dsh_session_insights/semantic.py",
+    "src/dsh_session_insights/assets/__init__.py",
+    "src/dsh_session_insights/assets/dashboard.html",
+    "src/dsh_session_insights/skill/__init__.py",
+    "src/dsh_session_insights/skill/SKILL.md",
+    "src/dsh_session_insights/skill/scripts/run.py",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "SECURITY.md",
+    "src/dsh_session_insights/v4.py"
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.2.2-rc.5"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-agent": ">=0.2.2-rc.5",
+    "@deepseek-ai/dsh-commands": ">=0.2.2-rc.5",
+    "@deepseek-ai/dsh-session-query": ">=0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.5",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.5"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test tests-js/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GreenLv/dsh-session-insights"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "session-insights",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "semver": "^7.7.3"
+  },
+  "gitHead": "aac150f66166f5d06baa07c304e3b30493083286"
+}

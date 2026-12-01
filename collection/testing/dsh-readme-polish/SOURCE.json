@@ -1,0 +1,16 @@
+{
+  "name": "dsh-readme-polish",
+  "version": "0.1.2",
+  "license": "MIT",
+  "repository": "git+https://github.com/zhengqiuyang/dsh-readme-polish.git",
+  "gitHead": "8619d8ff4c53448528d2705281ba81790f88a3d0",
+  "tarball": "https://registry.npmjs.org/dsh-readme-polish/-/dsh-readme-polish-0.1.2.tgz",
+  "integrity": "sha512-7s0OdkY674C6Pz+f0TPpNYnZtAJmog39phpvWNYWMAhsEIfX0OzD/MIvIDsc+y+3QpGwgdWYAuyjU64e7lW1hA==",
+  "removedLifecycleScripts": [],
+  "modifiedFiles": [
+    "README.md",
+    "package.json",
+    "skills/readme-polish/references/components.md"
+  ],
+  "market": null
+}

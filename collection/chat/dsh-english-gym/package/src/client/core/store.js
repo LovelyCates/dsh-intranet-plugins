@@ -1,0 +1,102 @@
+import { useEffect, useReducer } from 'react'
+import { api } from './api.js'
+
+// Shared state between the inline pill and the floating board.
+export const store = {
+  open: false,
+  stats: null,
+  sessionId: '',
+  wordModeRequest: null,
+  openCoachRequest: null,
+  coach: { analyzing: false, unread: 0, latest: null, rev: 0 },
+  settings: { confetti: true, topicId: 'ai', customTopics: [], bankLink: true, bankRetries: 1, sessionLink: false, reportLevel: 'B1', fsrsRetention: 0.9, reasoningEffort: 'off', phoneticMode: 'ipa', liveCoach: false, liveCoachMode: 'both' },
+  burst: 0,
+  listeners: new Set(),
+  emit() {
+    for (const l of Array.from(this.listeners)) l()
+  },
+  subscribe(l) {
+    this.listeners.add(l)
+    return () => this.listeners.delete(l)
+  },
+  setOpen(v) {
+    this.open = v
+    this.emit()
+  },
+  toggle() {
+    this.setOpen(!this.open)
+  },
+  openWordReview() {
+    this.open = true
+    this.wordModeRequest = { mode: 'review', tick: Date.now() }
+    this.emit()
+  },
+  openCoach() {
+    this.open = true
+    this.openCoachRequest = { tick: Date.now() }
+    this.emit()
+  },
+  setCoach(patch) {
+    if (!patch || typeof patch !== 'object') return
+    this.coach = { ...this.coach, ...patch }
+    this.emit()
+  },
+  bumpCoachRev() {
+    this.coach = { ...this.coach, rev: (this.coach.rev || 0) + 1 }
+    this.emit()
+  },
+  setStats(s) {
+    this.stats = s
+    if (s && s.coach && typeof s.coach === 'object') {
+      this.settings = {
+        ...this.settings,
+        liveCoach: Boolean(s.coach.enabled),
+        liveCoachMode: s.coach.mode || this.settings.liveCoachMode,
+      }
+      this.coach = {
+        ...this.coach,
+        unread: Number(s.coach.unread) || 0,
+        latest: s.coach.latest !== undefined ? s.coach.latest : this.coach.latest,
+        ...(typeof s.coach.analyzing === 'boolean' ? { analyzing: s.coach.analyzing } : {}),
+      }
+    }
+    this.emit()
+  },
+  setWordSrs(wordSrs) {
+    if (wordSrs && typeof wordSrs === 'object') {
+      this.stats = { ...(this.stats || {}), wordSrs, reviewCount: Number(wordSrs.due) || 0 }
+      this.emit()
+    }
+  },
+  setSessionId(id) {
+    const next = typeof id === 'string' ? id : ''
+    if (this.sessionId === next) return
+    this.sessionId = next
+    this.emit()
+  },
+  setSettings(s) {
+    if (s && typeof s === 'object') {
+      this.settings = { ...this.settings, ...s }
+      this.emit()
+    }
+  },
+  celebrate() {
+    if (this.settings && this.settings.confetti === false) return
+    this.burst += 1
+    this.emit()
+  },
+}
+
+export async function refreshStats() {
+  try {
+    store.setStats(await api('/state'))
+  } catch {
+    /* ignore */
+  }
+}
+
+export function useShared() {
+  const [, force] = useReducer((x) => x + 1, 0)
+  useEffect(() => store.subscribe(force), [])
+  return store
+}

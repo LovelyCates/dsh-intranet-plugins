@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Rhythm Market",
+    "zh": "节律市场"
+  },
+  "description": {
+    "en": "Focus and health widgets for the Harness Web UI.",
+    "zh": "为 Harness 网页界面准备的专注与健康小组件。"
+  },
+  "metadata": {
+    "categories": {
+      "productivity": {
+        "title": {
+          "en": "Productivity",
+          "zh": "效率"
+        }
+      },
+      "health": {
+        "title": {
+          "en": "Health",
+          "zh": "健康"
+        }
+      }
+    },
+    "labels": {
+      "focus": {
+        "title": {
+          "en": "Focus",
+          "zh": "专注"
+        }
+      },
+      "hydration": {
+        "title": {
+          "en": "Hydration",
+          "zh": "补水"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "desk-rhythm-dsh",
+      "title": {
+        "en": "Rhythm · Pomodoro & Hydration",
+        "zh": "节律 · 番茄与喝水"
+      },
+      "description": {
+        "en": "A floating focus rhythm: one glass after every focus round, and a stand-up reminder between rounds.",
+        "zh": "悬浮的专注节律：每完成一个番茄钟，起身和喝水一起提醒。"
+      },
+      "icon": "icon.svg",
+      "author": "mengyong",
+      "metadata": {
+        "category": "productivity",
+        "keywords": [
+          "pomodoro",
+          "hydration",
+          "health",
+          "focus",
+          "widget"
+        ],
+        "labels": [
+          "focus",
+          "hydration"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.1",
+          "publishTimestamp": 1794290850,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}

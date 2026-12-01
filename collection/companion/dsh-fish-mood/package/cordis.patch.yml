@@ -1,0 +1,12 @@
+# dsh-fish-mood bundle patch:只插一行 host 插件(mood_now / mood_feel / mood_diary
+# + 实时心情提示词段 + 心跳)。
+#
+# 不给 config:默认值写在 plugin.js 的 DEFAULTS 里,channels / react / heartbeat / feel / traits 是深合并的,
+# 所以想调只要在自己的 cordis.patch.yml 里补一行,例如:
+#   - id: fish-mood
+#     config:
+#       heartbeat: { lifeChance: 0.05 }
+#       channels: { web: false }      # 只给 QQ 会话注入心情
+- insert:
+    - id: fish-mood
+      name: dsh-fish-mood

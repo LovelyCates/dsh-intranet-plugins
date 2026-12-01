@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-luna",
+  "mode": "local-fixture",
+  "calls": 1,
+  "moodRules": true,
+  "personaIdentity": true,
+  "moodTools": [
+    "mood_diary",
+    "mood_feel",
+    "mood_now"
+  ],
+  "exitCode": 0,
+  "reply": "本地测试通过。"
+}

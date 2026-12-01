@@ -1,0 +1,13 @@
+{
+  "name": "dsh-todo-checklist",
+  "version": "1.5.12",
+  "tarball": "https://registry.npmjs.org/dsh-todo-checklist/-/dsh-todo-checklist-1.5.12.tgz",
+  "integrity": "sha512-YbrCwk1b6zxlRsUjeQpVpA7Y0PzaYFKlXW9lk0m2c4Kl2pC9jMlI4RjbXIvNDc+VCYy0+82PxmobAMFtbBYAOA==",
+  "gitHead": "146f00670deacdd09b412699bbfd1c5eba1db0c7",
+  "repository": "git+https://github.com/qgd1850890306-rgb/dsh-todo-checklist.git",
+  "license": "MIT",
+  "modifiedFiles": [
+    "README-en.md",
+    "README.md"
+  ]
+}

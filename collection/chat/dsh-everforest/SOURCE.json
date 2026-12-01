@@ -1,0 +1,9 @@
+{
+  "name": "dsh-everforest",
+  "version": "1.7.2",
+  "tarball": "https://registry.npmjs.org/dsh-everforest/-/dsh-everforest-1.7.2.tgz",
+  "integrity": "sha512-egdZ8kPi+99kRSLazKzmW13+iChpadxKw+66RMiQF11r1gqqcfzMDpQGJfl1HaIdWAN3Re0BvHQ08qr+aqWVRw==",
+  "gitHead": "a2efca3f675f6adae6c97a88bfb4d1a220f017ee",
+  "repository": "git+https://github.com/FormalistBlue/dsh-everforest.git",
+  "license": "MIT"
+}

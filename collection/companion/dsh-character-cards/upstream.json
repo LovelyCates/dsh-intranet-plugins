@@ -1,0 +1,11 @@
+{
+  "name": "dsh-character-cards",
+  "version": "0.1.0",
+  "tarball": "https://registry.npmjs.org/dsh-character-cards/-/dsh-character-cards-0.1.0.tgz",
+  "integrity": "sha512-cg6lFo/AIi/TAoR5+Vfy4OzIaOaScchkRT0y8mKsdsXHvualmFUNi1G0oVLbtnunquU9RT3nPVoGyuOrVq9VIw==",
+  "repository": {
+    "url": "git+https://github.com/sildo466/dsh-character-cards.git",
+    "type": "git"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,766 @@
+// lib/tools/project-tool.js — novel_project（书目生命周期、阶段状态机、对账修复、一致性校验、承诺书）。
+// 从 project-tools.js 按工具拆出；schema 与描述原样保留。
+
+import { defineTool } from './define-tool.js';
+import {
+    defaultNovel, pathsFor, chapterRelPath, containedBookPath, newBookId,
+    PLATFORM_IDS, parsePlatform, platformOf, platformNote,
+    parseCharsSpec, charLimitsOf, charLimitsNote, charLimitsView,
+} from '../store.js';
+import { assertBookName, createFsio, sessionCwd, updateJson } from '../fsio.js';
+import { audit, requireBook, saveBook, textBlock } from './common.js';
+import { resetStage } from '../gate.js';
+import { phaseBoard, enterPhase, renderPhaseBoard, phaseLabel } from '../phases.js';
+import { loadPhaseFacts } from '../phase-io.js';
+import { breakerDigest } from '../circuit-breaker.js';
+import { validateContinuity, fullscanThreads } from '../continuity.js';
+import { loadContinuityInputs } from '../continuity-io.js';
+import { readChapterTexts } from '../chapter-io.js';
+import { parsePromiseTerms, promiseDriftSeries } from '../promise-terms.js';
+import { anchorDiff, renderAnchorDiffSummary } from '../anchor-diff.js';
+import { hasControlChars, stripControlChars, numericNullFields, ghostProposals,
+    indexMissingChapters, styleBaselineLag, ledgerStructuralIssues } from '../health.js';
+// 派生检索索引（书/.novel/index.db）的对账修复：索引落盘 io 收口在 index-store.js
+import { pruneGhostIndex, readIndexedChapters } from '../index-store.js';
+import { addPreference, removePreference } from '../preferences.js';
+import {
+    genrePromiseTemplate, selectPromiseChapters, PROMISE_REVIEW_SYSTEM,
+    buildPromiseReviewPrompt, parsePromiseReview,
+} from '../reader-promises.js';
+
+/** 阶段看板行 → 输出 schema 形状（去掉 report 对象，展平成计数）。 */
+function boardRow(b) {
+    return {
+        phase: b.phase, label: b.label, order: b.order, status: b.status,
+        current: b.current, entryOk: b.entryOk, missing: b.missing,
+        ...(b.report === null || b.report === undefined
+            ? {}
+            : { errorCount: b.report.errorCount, warningCount: b.report.warningCount }),
+    };
+}
+
+export function defineProjectTool(ctx, config, { engine } = {}) {
+    return defineTool({
+        name: 'novel_project',
+        description: '小说工程管理：init 创建本地工程，status 看概况，repair 对账，check 跑一致性校验；promise 读/写故事承诺书，promise_template 零 token 生成题材清单，promise_review 复用 annotate 做带原文证据的兑现复核（仅建议）；preference 管理用户明确确认的本书偏好，platform/chars 管理投放平台与字数口径。书 = 工作区内的一个目录；正文/大纲/人物/设定/账本目录随首次写入自动创建。',
+        parameters: {
+            action: { type: 'string', required: true, enum: ['init', 'status', 'phase', 'set_stage', 'repair', 'check', 'promise', 'promise_template', 'promise_review', 'preference', 'platform', 'chars'], description: 'init 创建新书；status 查看概况；phase 九阶段状态机；set_stage 纠正阶段；repair 对账；check 一致性；promise 读/写自由格式故事承诺书；promise_template 按题材生成本地承诺清单；promise_review 用 annotate 复核最近三章的兑现情况（仅建议）；preference 本书长期作者偏好；platform 投放平台；chars 每章字数区间。' },
+            platform: { type: 'string', description: 'init / platform：本书投放平台，qidian（起点）/ fanqie（番茄）/ jjwxc（晋江）/ qimao（七猫）/ feilu（飞卢）；platform 不传＝读当前值，传空串＝清除（回到本插件默认字数口径）。缺省不设平台＝行为与旧版完全一致。' },
+            chars: { type: 'string', description: 'init / chars：**用户给这本书定的每章字数区间**，写成「下限-上限」（如 "2500-3500"，也接受 ~ / – / 、/ 空格 分隔）。不传＝读当前值；传空串＝清除自定义（回落到平台口径或插件配置）。设了它，写章门禁/简报/细纲/提案/润色/审计全按这个区间判。' },
+            force: { type: 'boolean', description: 'phase：强行进入；promise_template：覆盖已有故事承诺书。' },
+            book: { type: 'string', required: true, description: '书目名（工作区内的目录名，如「示例书」）。' },
+            title: { type: 'string', description: 'init：书名（默认与 book 相同）。' },
+            genre: { type: 'string', description: 'init / promise_template：题材，如 玄幻/悬疑/都市；模板缺省用本书题材。' },
+            logline: { type: 'string', description: 'init：一句话故事（立意层，之后每次写章都会随上下文包出现）。' },
+            stage: { type: 'string', description: 'phase/set_stage：目标阶段。九阶段 topic/setting/character/outline/volume/chapter/writing/revision/done；兼容旧名 planning/outline/drafting/revising/done。phase 不给则返回看板。' },
+            promise: { type: 'string', description: 'promise：故事承诺书 Markdown 正文（写就存、省略则读）。写清「本书向读者承诺什么」——爽点类型、感情线走向、绝不做的事。' },
+            preference: { type: 'string', description: 'preference：要长期记住的一条本书创作偏好；必须同时 confirmed:true。省略则读取，不从正文或修改历史自动推断。' },
+            preferenceId: { type: 'string', description: 'preference：要删除的偏好 id；必须同时 confirmed:true。' },
+            confirmed: { type: 'boolean', description: 'preference：用户已明确要求长期记住/删除本条偏好时才为 true。' },
+            from: { type: 'integer', description: 'promise_review：起始章号；from/to 都省略时取最近三章。' },
+            to: { type: 'integer', description: 'promise_review：结束章号；单次最多五章、30000 字。' },
+            fullscan: { type: 'boolean', description: 'check：true=额外跑**全书深扫**（v1.4.0 主线2）——关系线停走 / 弧线停走 / hard 质量债未结 / 无 plan 伏笔，跨台账的线程自洽，纯本地零 token。改稿与收尾前建议开。' },
+        },
+        output: {
+            schema: {
+                type: 'object',
+                additionalProperties: false,
+                properties: {
+                    book: { type: 'string', required: true },
+                    action: { type: 'string', required: true },
+                    fullscan: { type: 'object', additionalProperties: false, properties: {
+                        ok: { type: 'boolean', required: true },
+                        errors: { type: 'integer', required: true },
+                        warnings: { type: 'integer', required: true },
+                        issues: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: {
+                            severity: { type: 'string', required: true },
+                            code: { type: 'string', required: true },
+                            where: { type: 'string', required: true },
+                            message: { type: 'string', required: true },
+                        } } },
+                        // P3 批次漂移读数（只读，不落债——债在 commit 批界落；无条款省略该键）：
+                        // 承诺书「可核验条款」的 10 章批覆盖率时间线 + 漂移判定（起步强、收尾塌）。
+                        promiseDrift: { type: 'object', additionalProperties: false, properties: {
+                            baseline: { type: 'number', required: true },
+                            floor: { type: 'number', required: true },
+                            drifted: { type: 'boolean', required: true },
+                            series: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: {
+                                from: { type: 'integer', required: true },
+                                to: { type: 'integer', required: true },
+                                rate: { type: 'number', required: true },
+                            } } },
+                        } },
+                    } },
+                    // 派生面漂移（check 默认就跑，纯本地只报不修）：派生面（检索索引/风格基线）
+                    // 与权威源（章节索引/账本）对不上时的缺口清单 + 账本脏行。修走 repair/build。
+                    drift: { type: 'object', additionalProperties: false, properties: {
+                        indexMissing: { type: 'array', required: true, items: { type: 'integer' } },
+                        baselineLag: { type: 'integer', required: true },
+                        ledgerIssues: { type: 'integer', required: true },
+                        ok: { type: 'boolean', required: true },
+                    } },
+                    title: { type: 'string' },
+                    genre: { type: 'string' },
+                    stage: { type: 'string' },
+                    next: { type: 'string' },
+                    forced: { type: 'boolean' },
+                    phases: { type: 'array', items: { type: 'object', additionalProperties: false, properties: {
+                        phase: { type: 'string', required: true }, label: { type: 'string', required: true },
+                        order: { type: 'integer', required: true }, status: { type: 'string', required: true },
+                        current: { type: 'boolean', required: true }, entryOk: { type: 'boolean', required: true },
+                        missing: { type: 'array', items: { type: 'string' }, required: true },
+                        errorCount: { type: 'integer' }, warningCount: { type: 'integer' },
+                    } } },
+                    breaker: { type: 'array', items: { type: 'object', additionalProperties: false, properties: {
+                        chapter: { type: 'integer', required: true }, count: { type: 'integer', required: true },
+                    } } },
+                    chapters: { type: 'array', items: { type: 'object', additionalProperties: false, properties: {
+                        chapter: { type: 'integer', required: true }, title: { type: 'string', required: true },
+                        latest: { type: 'integer', required: true }, chars: { type: 'integer', required: true },
+                        summary: { type: 'string' },
+                    } } },
+                    openForeshadows: { type: 'integer' },
+                    factCount: { type: 'integer' },
+                    approvedChapters: { type: 'integer' },
+                    approvedVia: { type: 'object', additionalProperties: false, properties: {
+                        tool: { type: 'integer', required: true }, panel: { type: 'integer', required: true },
+                    } },
+                    missing: { type: 'array', items: { type: 'string' } },
+                    orphanFiles: { type: 'array', items: { type: 'string' } },
+                    droppedApprovals: { type: 'integer' },
+                    // repair 体检（方向2/3）：路径卫生 / 幽灵提案 / 数值 null 残留 / 派生索引陈旧
+                    pathIssues: { type: 'array', items: { type: 'string' } },
+                    missingProposals: { type: 'array', items: { type: 'string' } },
+                    orphanProposals: { type: 'array', items: { type: 'string' } },
+                    stateIssues: { type: 'array', items: { type: 'string' } },
+                    indexGhostChapters: { type: 'array', items: { type: 'integer' } },
+                    indexRemoved: { type: 'integer' },
+                    indexNote: { type: 'string' },
+                    promise: { type: 'string' },
+                    hasPromise: { type: 'boolean' },
+                    // P5 锚点改写留痕（promise 写分支 major 才带）：承诺书是门禁参照物，
+                    // 方向性换血时回执与 audit（promise/save 的 anchorMajor/anchorNote）点名。
+                    anchorDiff: { type: 'object', additionalProperties: false, properties: {
+                        major: { type: 'boolean', required: true },
+                        charDelta: { type: 'number', required: true },
+                        jaccard: { type: 'number', required: true },
+                        volumes: { type: 'object', additionalProperties: false, properties: {
+                            kept: { type: 'integer', required: true },
+                            removed: { type: 'integer', required: true },
+                            added: { type: 'integer', required: true },
+                        } },
+                        genreTerms: { type: 'object', additionalProperties: false, properties: {
+                            lost: { type: 'array', items: { type: 'string' }, required: true },
+                            gained: { type: 'array', items: { type: 'string' }, required: true },
+                        } },
+                        selfDeclared: { type: 'boolean', required: true },
+                    } },
+                    note: { type: 'string' },
+                    promiseTemplate: { type: 'object', additionalProperties: false, properties: {
+                        genre: { type: 'string', required: true }, label: { type: 'string', required: true },
+                        items: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: {
+                            id: { type: 'string', required: true }, label: { type: 'string', required: true }, promise: { type: 'string', required: true },
+                        } } },
+                    } },
+                    promiseReview: { type: 'array', items: { type: 'object', additionalProperties: false, properties: {
+                        id: { type: 'string', required: true }, label: { type: 'string', required: true }, status: { type: 'string', required: true },
+                        chapter: { type: 'integer' }, quote: { type: 'string', required: true }, advice: { type: 'string', required: true },
+                    } } },
+                    reviewedChapters: { type: 'array', items: { type: 'integer' } },
+                    advisory: { type: 'boolean' },
+                    // 平台落库（T1）：不设置时省略该字段（而不是给 null），schema 只声明 string。
+                    platform: { type: 'string' },
+                    // 字数口径（自定义 > 平台 > 插件默认）：charLimits 只在设了自定义时出现；
+                    // charMin/charMax/charSource 三件套恒在——回执必须说清「按哪个数、为什么」。
+                    charLimits: { type: 'string' },
+                    charMin: { type: 'integer' },
+                    charMax: { type: 'integer' },
+                    charSource: { type: 'string' },
+                    charNote: { type: 'string' },
+                    preferences: { type: 'array', items: { type: 'object', additionalProperties: false, properties: {
+                        id: { type: 'string', required: true }, text: { type: 'string', required: true },
+                        confirmedBy: { type: 'string', required: true }, createdAt: { type: 'string', required: true }, updatedAt: { type: 'string', required: true },
+                    } } },
+                    preferenceCount: { type: 'integer' },
+                    continuity: { type: 'object', additionalProperties: false, properties: {
+                        ok: { type: 'boolean', required: true },
+                        errors: { type: 'integer', required: true },
+                        warnings: { type: 'integer', required: true },
+                        issues: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: {
+                            severity: { type: 'string', required: true },
+                            code: { type: 'string', required: true },
+                            where: { type: 'string', required: true },
+                            message: { type: 'string', required: true },
+                        } } },
+                    } },
+                },
+            },
+        },
+        isConcurrencySafe: () => false,
+        async execute(args, exec) {
+            const book = assertBookName(args.book);
+            const io = createFsio(ctx, exec, sessionCwd(exec));
+            const p = pathsFor(book);
+
+            if (args.action === 'init') {
+                // 软删除残留（面板 DELETE 把 novel.json 写成空串留审计）不算「已存在」：
+                // 重建同名书是用户的明确意图——novel.json 重建（replace），旧章文件留在
+                // 原地，跑 novel_project repair 可把它们对账成孤儿清单。此前空串会撞
+                // 「不是合法 JSON（可能被手工改坏）」的误导报错（修复 2026-10-28）。
+                const existingText = await io.readText(p.meta);
+                let softDeleted = false;
+                if (existingText !== null) {
+                    if (existingText.trim() === '') {
+                        softDeleted = true;
+                    } else {
+                        try { JSON.parse(existingText); } catch (error) {
+                            throw new Error(`${p.meta} 不是合法 JSON（可能被手工改坏）：${error.message}`);
+                        }
+                        throw new Error(`书目已存在：「${book}」。换一个书名，或直接 status 查看。`);
+                    }
+                }
+                // 平台在 init 时若给了就一并落库；不设＝与旧版完全一致（字数口径按插件配置）。
+                const initPlatform = args.platform === undefined ? '' : parsePlatform(args.platform);
+                if (initPlatform === null) {
+                    throw new Error(`不认识的平台：「${args.platform}」。可选 ${PLATFORM_IDS.join(' / ')}。`);
+                }
+                // 用户给的每章字数区间（开书时收集，落库成事实）：给了就在**第一次写盘**里带上，
+                // 免得出现「书已建好、区间还没落地」的窗口（那期间写的章按默认口径放行）。
+                const initChars = parseCharsSpec(args.chars);
+                if (!initChars.ok) throw new Error(`每章字数区间不合法：${initChars.error}`);
+                const novel = defaultNovel({
+                    title: args.title ?? book,
+                    genre: args.genre ?? '未分类',
+                    logline: args.logline ?? '',
+                    session: io.sessionId,
+                    platform: initPlatform,
+                    charLimits: initChars.limits ?? null,
+                });
+                await io.writeJson(p.meta, novel, softDeleted ? 'replace' : 'create');
+                await audit(io, p, 'init', {
+                    book, title: novel.title, genre: novel.genre,
+                    platform: initPlatform, charLimits: charLimitsOf(novel),
+                });
+                return {
+                    book, action: 'init', title: novel.title, genre: novel.genre,
+                    ...(initPlatform === '' ? {} : { platform: initPlatform }),
+                    ...charLimitsView(config, novel),
+                    next: '依次：novel_outline save_book 存全书大纲 → novel_character save 建人物卡 → novel_worldbook add 固化设定 → novel_outline save_chapter+approve 批准细纲 → novel_write_chapter 写章'
+                        + (softDeleted ? '（检测到此目录曾被面板删除：novel.json 已重建，旧正文文件仍在——novel_project repair 可对账出孤儿清单）' : ''),
+                    charNote: charLimitsNote(config, novel),
+                };
+            }
+
+            // status
+            if (args.action === 'status') {
+                const { novel } = await requireBook(io, book);
+                const facts = (await io.readJson(p.facts)) ?? [];
+                const foreshadows = (await io.readJson(p.foreshadows)) ?? [];
+                const chapters = Object.entries(novel.chapters ?? {})
+                    .map(([k, c]) => ({ chapter: Number(k), title: c.title, latest: c.latest, chars: c.chars, summary: c.summary ?? '' }))
+                    .sort((a, b) => a.chapter - b.chapter);
+                // 0.19.0：批准通道归属——自批占比是看板可见性数字（《某连载本》
+                // 168/168 工具自批是大纲漂移的第一缺口，先让 status 能看见它）。
+                const via = novel.approvals?.outlineVia && typeof novel.approvals.outlineVia === 'object'
+                    ? novel.approvals.outlineVia : {};
+                const approvedNums = Object.keys(novel.approvals?.outline ?? {})
+                    .map(Number).filter(Number.isInteger);
+                const panelApproved = approvedNums.filter((n) => via[String(n)] === 'panel').length;
+                return {
+                    book, action: 'status', title: novel.title, genre: novel.genre, stage: novel.stage,
+                    chapters, openForeshadows: foreshadows.filter((f) => f.payoffChapter === null).length,
+                    factCount: facts.length,
+                    approvedChapters: approvedNums.length,
+                    approvedVia: { tool: approvedNums.length - panelApproved, panel: panelApproved },
+                    // 概况里顺带回显生效字数口径（含出处）——status 是用户/模型查这本书
+                    // 设置的第一站，设置藏在看不到的地方等于没设。
+                    platform: platformOf(novel),
+                    ...charLimitsView(config, novel),
+                };
+            }
+
+            // phase —— 九阶段状态机（F1）：不给 stage 看板；给了则带入场条件地进入。
+            // 「设定没定就想写大纲」「大纲没过就想写正文」在这里被拦住。
+            if (args.action === 'phase') {
+                const { novel } = await requireBook(io, book);
+                const facts = await loadPhaseFacts(io, p, novel);
+                const bd = breakerDigest(novel);
+                if (args.stage === undefined || String(args.stage).trim() === '') {
+                    return {
+                        book, action: 'phase', stage: novel.stage,
+                        phases: phaseBoard(novel, facts).map(boardRow), breaker: bd.rows,
+                    };
+                }
+                // 同 platform/chars：推进阶段是「改一个字段」，走 updateJson 冲突重放，
+                // 不在旧快照上整份回写（窗口期别人的章节索引/会话归属会被抹掉）。
+                let res = null;
+                let board = null;
+                await updateJson(io, p.meta, (latest) => {
+                    if (!latest || typeof latest !== 'object') return undefined;
+                    const r = enterPhase(latest, args.stage, { force: args.force === true, facts, actor: 'agent' });
+                    if (!r.ok) {
+                        // 非版本类错误照旧冒出去（updateJson 不吞），语义与旧实现一致
+                        throw new Error(r.reason + '\n（确要强行推进用 force:true，将记入审计）');
+                    }
+                    res = r;
+                    latest.updatedAt = new Date().toISOString();
+                    board = phaseBoard(latest, facts).map(boardRow);
+                    return { value: latest };
+                });
+                if (res === null) throw new Error(`阶段推进未落盘：书目不存在或无变化（${book}）`);
+                await audit(io, p, res.forced ? 'phase/forced' : 'phase/enter', { phase: res.phase, missing: res.missing });
+                return {
+                    // stage 回显**归一后的阶段 id**（res.phase），不是入参 args.stage：
+                    // 入参可能是旧别名（planning→topic、drafting→writing…），照原样回显会让
+                    // 模型以为落库的是 planning、实际盘上写的是 topic——两处对不上。
+                    book, action: 'phase', stage: res.phase, forced: res.forced,
+                    phases: board ?? [], breaker: bd.rows,
+                };
+            }
+
+            // platform —— 本书投放平台（落库事实）：写章字数门禁与 novel_audit 的默认口径都从它派生。
+      // 不给 platform 就只读；给空串清除；给了新值就写。允许对**已有书**补设（有书无平台时
+            // 写作门禁按起点口径放行、平台审稿按番茄口径判死，两边打架）。
+            if (args.action === 'platform') {
+                const { novel } = await requireBook(io, book);
+                const current = platformOf(novel);
+                if (args.platform === undefined) {
+                    return {
+                        book, action: 'platform',
+                        ...(current === '' ? {} : { platform: current }),
+                        ...charLimitsView(config, novel),
+                        next: platformNote(current),
+                    };
+                }
+                const want = String(args.platform).trim() === '' ? null : parsePlatform(args.platform);
+                if (String(args.platform).trim() !== '' && want === null) {
+                    throw new Error(`不认识的平台：「${args.platform}」。可选 ${PLATFORM_IDS.join(' / ')}，或传空串清除。`);
+                }
+                // 读-改-写走 updateJson 冲突重放：设平台是「改一个字段」，不该顺手抹掉
+                // 窗口期内别人写进去的章节索引/会话归属/熔断计数。旧实现读一次再整份回写
+                // （saveBook），版本是写前一刻才 stat 的——REST 面板同期存过章，这里就会
+                // 静默覆盖（幽灵提案、计数清零、归属丢失）。与 REST 面 projects.js 同形。
+                const { written: platformWritten, result: platformView } = await updateJson(io, p.meta, (latest) => {
+                    if (!latest || typeof latest !== 'object') return undefined;
+                    if (want === null) delete latest.platform; else latest.platform = want;
+                    latest.updatedAt = new Date().toISOString();
+                    return {
+                        value: latest,
+                        // 回显必须在**重读后的最新内容**上算，不能在旧快照上算
+                        result: { ...charLimitsView(config, latest), next: platformNote(want === null ? '' : want) },
+                    };
+                });
+                // 未落盘守卫（同 phase/set_stage 的「未落盘」）：mutator 见 latest 缺失返回 undefined
+                // → written:false、platformView 为 undefined。旧实现把 undefined 当成功返回，
+                // 于是「书目在并发里被删」时回执缺 charMin/charMax 却报 ok——静默半失败。
+                if (!platformWritten) throw new Error(`平台设置未落盘：书目不存在或无变化（${book}）`);
+                await audit(io, p, 'project/platform', { platform: want });
+                return {
+                    book, action: 'platform',
+                    ...(want === null ? {} : { platform: want }),
+                    // 平台一改，生效区间就跟着改——把新数字当场回显（含出处），
+                    // 免得调用方以为「设了平台但门禁没变」。
+                    ...platformView,
+                };
+            }
+
+            // chars —— 本书每章字数区间（用户钦定的字数设置，优先级高于平台口径）。
+            // 落库在 novel.json.charLimits：它是**事实**，不是每次调用手传的参数——
+            // 只有落库，写章门禁/简报/细纲/提案/润色/审计六条链才可能算出同一个区间。
+            if (args.action === 'chars') {
+                const { novel } = await requireBook(io, book);
+                if (args.chars === undefined) {
+                    return {
+                        book, action: 'chars',
+                        ...charLimitsView(config, novel),
+                        next: charLimitsNote(config, novel),
+                    };
+                }
+                const parsed = parseCharsSpec(args.chars);
+                if (!parsed.ok) throw new Error(`每章字数区间不合法：${parsed.error}`);
+                // 同上：字数区间也是「改一个字段」，走 updateJson 冲突重放，不整份回写
+                const { written: charsWritten, result: charsView } = await updateJson(io, p.meta, (latest) => {
+                    if (!latest || typeof latest !== 'object') return undefined;
+                    if (parsed.limits === null) delete latest.charLimits; else latest.charLimits = parsed.limits;
+                    latest.updatedAt = new Date().toISOString();
+                    return {
+                        value: latest,
+                        result: { ...charLimitsView(config, latest), next: charLimitsNote(config, latest) },
+                    };
+                });
+                // 未落盘守卫同 platform：并发里书目被删时 mutator 返回 undefined，
+                // 不能当成「设置成功」返回缺字段的回执。
+                if (!charsWritten) throw new Error(`字数区间未落盘：书目不存在或无变化（${book}）`);
+                await audit(io, p, 'project/chars', { charLimits: parsed.limits });
+                return {
+                    book, action: 'chars',
+                    ...charsView,
+                };
+            }
+
+            // set_stage —— 显式阶段重置/纠正通道（默认 advanceStage 只前进，无撤回口）
+            if (args.action === 'set_stage') {
+                await requireBook(io, book);
+                // 同 phase/platform/chars：改阶段是「改一个字段」，走 updateJson 冲突重放。
+                // 旧实现整份回写旧快照，窗口期内别人登记的新章/会话归属会被抹掉。
+                // resetStage 对未知阶段抛错（非版本类），照旧直接冒到调用方。
+                let stage = null;
+                await updateJson(io, p.meta, (latest) => {
+                    if (!latest || typeof latest !== 'object') return undefined;
+                    resetStage(latest, args.stage);
+                    latest.updatedAt = new Date().toISOString();
+                    stage = latest.stage;
+                    return { value: latest };
+                });
+                if (stage === null) throw new Error(`阶段设置未落盘：书目不存在或无变化（${book}）`);
+                await audit(io, p, 'project/set_stage', { stage });
+                return { book, action: 'set_stage', stage, next: `阶段已设为 ${stage}` };
+            }
+
+            // repair —— novel.json 索引与磁盘对账：文件被手工删除/移动后的自愈通道
+            if (args.action === 'repair') {
+                const { novel } = await requireBook(io, book);
+                const missing = [];
+                // 方向4：老书补稳定 id（此前建的书没有 id，同名/改名后身份不可判）
+                if (typeof novel.id !== 'string' || novel.id === '') novel.id = newBookId();
+                // 方向2：路径卫生——含控制字符的章节路径先归一化再对账（否则好章被判「整章丢失」误删）
+                const pathIssues = [];
+                for (const rec of Object.values(novel.chapters ?? {})) {
+                    for (const f of rec?.files ?? []) {
+                        if (hasControlChars(f?.file)) { pathIssues.push(f.file); f.file = stripControlChars(f.file); }
+                    }
+                    if (hasControlChars(rec?.path)) { pathIssues.push(rec.path); rec.path = stripControlChars(rec.path); }
+                }
+                for (const [k, rec] of Object.entries(novel.chapters ?? {})) {
+                    const files = [];
+                    for (const f of rec.files ?? []) {
+                        // 路径收口（跟进项①）：repair 是对账工具——越书路径视为「该文件不可达」，
+                        // 进 missing 清单随对账清出索引，而不是把外来文件读进来当好章。
+                        if (containedBookPath(book, f?.file) === null) { missing.push(f?.file ?? ''); continue; }
+                        if ((await io.readText(f.file)) !== null) files.push(f);
+                        else missing.push(f.file);
+                    }
+                    if (files.length === 0) { delete novel.chapters[k]; continue; } // 整章丢失 → 移除记录
+                    rec.files = files;
+                    rec.versions = [...new Set(files.map((f) => f.version))].sort((a, b) => a - b);
+                    rec.latest = rec.versions[rec.versions.length - 1];
+                    const lastFile = files[files.length - 1].file;
+                    if (rec.path !== lastFile) rec.path = lastFile;
+                    const content = await io.readText(rec.path);
+                    if (content !== null) rec.chars = content.replace(/\s/g, '').length;
+                }
+                novel.chapters = Object.fromEntries(
+                    Object.entries(novel.chapters ?? {}).sort(([a], [b]) => Number(a) - Number(b)),
+                );
+                let droppedApprovals = 0;
+                const approvals = novel.approvals?.outline ?? {};
+                for (const k of Object.keys(approvals)) {
+                    if ((await io.readText(p.chapterOutline(Number(k)))) === null) {
+                        delete approvals[k];
+                        droppedApprovals += 1;
+                    }
+                }
+                // 孤儿正文扫描：**必须在上面的对账之后**——被整条移除的记录留下的正文，
+                // 此刻才真的成为孤儿（扫在前面会漏报）。判据是「索引是否还在用它」：
+                // files[] 与 rec.path 都算在用（path 优先是 chapterRelPath 的读取语义，
+                // 手工把 path 改指到别处时那个文件仍在被读，不是孤儿）。
+                // 只**报告**不删：这类文件可能另有用途（提案重放中途失败留下的版本稿等）。
+                const referenced = new Set();
+                for (const rec of Object.values(novel.chapters ?? {})) {
+                    for (const f of rec.files ?? []) referenced.add(f.file.split('/').pop());
+                    const used = chapterRelPath(rec, book);
+                    if (used) referenced.add(used.split('/').pop());
+                }
+                const onDisk = await io.listNames(p.chaptersDir);
+                const orphanFiles = onDisk
+                    .filter((name) => name.endsWith('.md') && !referenced.has(name))
+                    .sort();
+                // 方向3：幽灵提案——「索引有文件无」（面板点开必失败）/「文件有索引无」（冷归档）。
+                // 只报告不删：文件缺失可能是同步未落盘，把索引清掉就再也找不回这条提案。
+                const proposalIds = (novel.proposals ?? []).map((x) => x?.id).filter((id) => typeof id === 'string');
+                const proposalFilesOnDisk = (await io.listNames(p.proposalsDir))
+                    .filter((name) => name.endsWith('.json')).map((name) => name.slice(0, -5));
+                const { missing: missingProposals, orphan: orphanProposals } = ghostProposals(proposalIds, proposalFilesOnDisk);
+                // 方向2：数值字段落成 null 的体检（NaN→null 的盘面残留）
+                const styleBaseline = await io.readJson(p.styleBaseline).catch(() => null);
+                const stateIssues = numericNullFields(novel, styleBaseline);
+                // 方向2：派生检索索引对账——删章后索引会残留「查无此文」的幽灵块。
+                // 索引是派生物（删了重跑 build 即得），所以这里**真删**；不可用则记 reason 不阻断。
+                const indexResult = await pruneGhostIndex(io, p, Object.keys(novel.chapters ?? {}));
+                await saveBook(io, p, novel);
+                await audit(io, p, 'project/repair', {
+                    missingFiles: missing.length, droppedApprovals, orphan: orphanFiles.length,
+                    pathFixed: pathIssues.length, missingProposals: missingProposals.length,
+                    orphanProposals: orphanProposals.length, stateIssues: stateIssues.length,
+                    indexGhosts: indexResult.ghostChapters.length, indexRemoved: indexResult.removed,
+                    chapters: Object.keys(novel.chapters).length,
+                });
+                const facts = (await io.readJson(p.facts)) ?? [];
+                const foreshadows = (await io.readJson(p.foreshadows)) ?? [];
+                // 文案只列前 20 个：长书残留上百个时整份塞进返回值既烧 token 也没法读，
+                // 全量列表在 orphanFiles 数组里给面板/调用方。
+                const shown = orphanFiles.slice(0, 20);
+                const orphanText = orphanFiles.length > 0
+                    ? `发现 ${orphanFiles.length} 个未被索引引用的正文文件（仅报告，本工具不删除任何正文；确认可弃后请交给系统回收站）：${shown.join('、')}${orphanFiles.length > shown.length ? `…另有 ${orphanFiles.length - shown.length} 个` : ''}；`
+                    : '';
+                // 方向2/3 体检文案：只在命中时append，保持清账路径的 next 简短
+                const health = [
+                    pathIssues.length > 0 ? `已修正 ${pathIssues.length} 条含控制字符的路径（\r/\n 等会让 fs file not found）` : '',
+                    missingProposals.length > 0 ? `幽灵提案：${missingProposals.length} 条索引登记但提案文件不在（面板点开会失败）——${missingProposals.slice(0, 10).join('、')}` : '',
+                    orphanProposals.length > 0 ? `冷归档提案：${orphanProposals.length} 份提案文件已不在索引中（不删，仅报告）` : '',
+                    stateIssues.length > 0 ? `状态体检：${stateIssues.length} 处数值字段为 null（NaN→null 残留）——${stateIssues.slice(0, 6).join('、')}` : '',
+                    indexResult.ghostChapters.length > 0
+                        ? `检索索引：已清掉第 ${indexResult.ghostChapters.join('、')} 章的 ${indexResult.removed} 个残留块（这些章已从书里删除，不清的话 novel_search 会把这些旧段落当成素材找回来）`
+                        : '',
+                    !indexResult.ok ? `检索索引这次没对账：${indexResult.reason}（不影响写作；想恢复检索时跑 novel_search build 重建索引）` : '',
+                ].filter((x) => x !== '');
+                return {
+                    book, action: 'repair', stage: novel.stage, missing, droppedApprovals, orphanFiles,
+                    pathIssues,
+                    ...(missingProposals.length > 0 ? { missingProposals } : {}),
+                    ...(orphanProposals.length > 0 ? { orphanProposals } : {}),
+                    ...(stateIssues.length > 0 ? { stateIssues } : {}),
+                    ...(indexResult.ghostChapters.length > 0 ? { indexGhostChapters: indexResult.ghostChapters, indexRemoved: indexResult.removed } : {}),
+                    ...(indexResult.ok ? {} : { indexNote: `检索索引未对账：${indexResult.reason}` }),
+                    chapters: Object.entries(novel.chapters).map(([k, c]) => ({ chapter: Number(k), title: c.title, latest: c.latest, chars: c.chars, summary: c.summary ?? '' })),
+                    openForeshadows: foreshadows.filter((f) => f.payoffChapter === null).length,
+                    factCount: facts.length,
+                    next: `对账完成：清理 ${missing.length} 个失效文件引用，撤销 ${droppedApprovals} 个无细纲批准；${orphanText}现余 ${Object.keys(novel.chapters).length} 章。`
+                        + (health.length > 0 ? `体检：${health.join('；')}。` : ''),
+                };
+            }
+
+            // check —— 全书一致性校验（纯函数，零 token）：死人复活 / 伏笔倒挂 / 索引缺失 / 账本冲突
+            // v1.4.0 主线2：fullscan=true 额外跑**全书深扫**（关系线停走 / 弧线停走 / hard 质量债未结 /
+            // 无 plan 伏笔）——跨台账的「线程」自洽，仍零 token、纯本地。
+            if (args.action === 'check') {
+                const { novel } = await requireBook(io, book);
+                const inputs = await loadContinuityInputs(io, p, novel);
+                const c = validateContinuity(inputs);
+                let fullscan = null;
+                if (args.fullscan === true) {
+                    const relations = (await io.readJson(p.relations)) ?? [];
+                    const arcs = (await io.readJson(p.arcs)) ?? [];
+                    const debts = novel.quality?.debts ?? {};
+                    const maxWritten = Object.keys(novel.chapters ?? {}).reduce((m, k) => Math.max(m, Number(k) || 0), 0);
+                    const issues = fullscanThreads({ relations, arcs, foreshadows: inputs.foreshadows, debts, maxWritten, facts: inputs.facts, cast: novel.cast ?? [] });
+                    const errors = issues.filter((i) => i.severity === 'error').length;
+                    const warnings = issues.filter((i) => i.severity === 'warning').length;
+                    fullscan = { ok: errors === 0, errors, warnings, issues: issues.map((i) => ({ severity: i.severity, code: i.code, where: i.where, message: i.message })) };
+                    // P3 批次漂移读数（与写章链 ⑩/⑪ 维同判据同口径：promise-terms.js 单一实现）：
+                    // 承诺书「可核验条款」逐章词频按 10 章批拉时间线——「起步强、收尾塌」是
+                    // 温水式换轨的机器信号（长篇连载在第 2-3 批就该亮灯）。只读不落债——
+                    // 债在 commit 批界落 major（fullscan 是只读通道，写盘语义不属于它）。
+                    const promiseText = (await io.readText(p.promise).catch(() => null)) ?? '';
+                    const pTerms = parsePromiseTerms(promiseText).terms;
+                    if (pTerms.length > 0) {
+                        // 正文走 readChapterTexts 直读（inputs.texts 只在有死亡实体时才装全量，
+                        // 不可靠——漂移判据缺正文等于瞎算）：升序章节行喂批次时间线。
+                        const pRows = await readChapterTexts(io, book, novel);
+                        const pd = promiseDriftSeries(pRows.map((r) => ({ no: r.n, content: r.text })), pTerms);
+                        fullscan.promiseDrift = {
+                            baseline: pd.baseline, floor: pd.floor, drifted: pd.drifted,
+                            series: pd.series,
+                        };
+                    }
+                    await audit(io, p, 'project/check_fullscan', { errors, warnings, promiseDrift: fullscan.promiseDrift?.drifted === true });
+                }
+                // ④ 派生面漂移对账（check 默认就跑，纯本地只报不修）：
+                //   · 检索索引（派生物）落后于章节索引（权威源）——novel_search 会召不回这些章；
+                //   · 风格基线落后（建基线后又写了几章）——对照带在漂移，该重建；
+                //   · 各台账脏行（缺章号/非对象）——会被时间线守卫静默排除，指认出来。
+                // 索引不可用时按「未建」处理（缺口=全部已写章，不谎报无缺口）；
+                // 文案区分「未建索引」（正常状态，build 一次建齐）与「增量落后」（build 续建），
+                // 同一数值两种成因，措辞分开免得未建索引的新书被全缺口长清单吓到。
+                const { chapters: indexedChapters, ok: indexOk } = await readIndexedChapters(io, p);
+                const styleBaseline = await io.readJson(p.styleBaseline).catch(() => null);
+                const indexMissing = indexMissingChapters(novel, indexedChapters);
+                const baselineLag = styleBaselineLag(novel, styleBaseline);
+                const cognitionRows = (await io.readJson(p.cognition).catch(() => [])) ?? [];
+                const ledgerIssues = ledgerStructuralIssues({
+                    facts: inputs.facts ?? [], relations: inputs.relations ?? [], arcs: inputs.arcs ?? [],
+                    foreshadows: inputs.foreshadows ?? [], pledges: inputs.pledges ?? [], cognition: cognitionRows,
+                });
+                const drift = {
+                    indexMissing,
+                    baselineLag,
+                    ledgerIssues: ledgerIssues.length,
+                    ok: indexMissing.length === 0 && baselineLag === 0 && ledgerIssues.length === 0,
+                };
+                return {
+                    book, action: 'check',
+                    continuity: { ok: c.ok, errors: c.stats.errors, warnings: c.stats.warnings, issues: c.issues },
+                    drift,
+                    ...(fullscan !== null ? { fullscan } : {}),
+                    next: (c.ok
+                        ? `一致性校验通过（${c.stats.chapters} 章 / ${c.stats.facts} 条账本 / ${c.stats.foreshadows} 条伏笔 / 死亡实体 ${c.stats.deaths}）。`
+                        : `发现 ${c.stats.errors} 处硬伤、${c.stats.warnings} 处警告——修完再往后写；索引类问题可试 repair 对账。`)
+                        + (drift.ok === false
+                            ? `\n派生面漂移：${drift.indexMissing.length > 0
+                                ? (indexOk
+                                    ? `第${drift.indexMissing.slice(0, 8).join('、')}${drift.indexMissing.length > 8 ? '…' : ''}章未进检索索引（novel_search build 续建这几章）；`
+                                    : `检索索引还没建过（已写 ${drift.indexMissing.length} 章均未入索引，属正常状态；novel_search build 一次建齐）；`)
+                                : ''}${drift.baselineLag > 0 ? `风格基线落后 ${drift.baselineLag} 章（novel_style build 重建）；` : ''}${drift.ledgerIssues > 0 ? `${drift.ledgerIssues} 行台账缺章号/非对象（被时间线守卫静默排除，核对后补章号或删除）` : ''}`
+                            : '')
+                        + (fullscan !== null
+                            ? (fullscan.ok
+                                ? '\n全书深扫（线程自洽）通过 ✓'
+                                : `\n全书深扫：${fullscan.errors} 处硬伤、${fullscan.warnings} 处警告——关系线/弧线停走或 hard 质量债未结，先看上面清单再往下写。`)
+                            : ''),
+                };
+            }
+
+            // promise —— 故事承诺书：写清「本书向读者承诺什么」，每次写章自动注入上下文
+            if (args.action === 'promise') {
+                await requireBook(io, book);
+                const incoming = args.promise === undefined ? '' : String(args.promise).trim();
+                if (incoming === '') {
+                    const cur = (await io.readText(p.promise)) ?? '';
+                    return { book, action: 'promise', promise: cur, hasPromise: cur.trim() !== '' };
+                }
+                // P5 锚点改写留痕（承诺书与全书大纲同为门禁参照物）：覆盖已有承诺书时做
+                // 结构 diff，方向性换血（如删除整段「绝不做的事」、题材词群替换）在回执
+                // 与 audit（promise/save 的 anchorMajor/anchorNote）里点名，不拦。
+                const oldPromise = await io.readText(p.promise);
+                const diff = anchorDiff({ oldText: oldPromise, newText: incoming });
+                await io.writeJson(p.readerPromises, { schemaVersion: 1, genre: 'custom', label: '手工承诺书', items: [] });
+                await io.writeText(p.promise, `${incoming}\n`, 'auto');
+                await audit(io, p, 'promise/save', {
+                    chars: incoming.replace(/\s/g, '').length,
+                    ...(diff.applicable ? { anchorOverwritten: true, anchorMajor: diff.major, ...(diff.major ? { anchorNote: renderAnchorDiffSummary(diff) } : {}) } : {}),
+                });
+                return {
+                    book, action: 'promise', promise: incoming, hasPromise: true,
+                    ...(diff.major ? { anchorDiff: { major: diff.major, charDelta: diff.charDelta, jaccard: diff.jaccard, volumes: diff.volumes, genreTerms: diff.genreTerms, selfDeclared: diff.selfDeclared }, note: `⚠️ ${renderAnchorDiffSummary(diff)}——承诺书是门禁参照物之一，本次方向性改写后，请同步核对全书大纲/可核验条款是否还在同一立意上` } : {}),
+                    next: '承诺书已保存——之后每次写章都会随上下文包注入；正文若与承诺冲突，内容门禁/审稿环节会指出来。',
+                };
+            }
+            if (args.action === 'promise_template') {
+                const { novel } = await requireBook(io, book);
+                const existing = await io.readTextWithVersion(p.promise);
+                if ((existing.text ?? '').trim() !== '' && args.force !== true) {
+                    throw new Error('故事承诺书已存在；确认覆盖时请传 force:true');
+                }
+                const template = genrePromiseTemplate(args.genre ?? novel.genre);
+                await io.writeTextAtVersion(p.promise, `${template.markdown}\n`, existing.version);
+                const promiseTemplate = { genre: template.genre, label: template.label, items: template.items };
+                await io.writeJson(p.readerPromises, { schemaVersion: 1, ...promiseTemplate });
+                await audit(io, p, 'promise/template', { genre: template.genre, itemCount: template.items.length });
+                return {
+                    book, action: 'promise_template', promise: template.markdown, hasPromise: true, promiseTemplate,
+                    next: `已生成「${template.label}」承诺清单；可用 promise_review 复核最近三章，复核只给建议、不阻断写作。`,
+                };
+            }
+            if (args.action === 'promise_review') {
+                if (engine === null || engine === undefined) throw new Error('承诺兑现复核需要模型引擎；当前环境不可用');
+                const { novel } = await requireBook(io, book);
+                const stored = await io.readJson(p.readerPromises);
+                if (!stored || !Array.isArray(stored.items) || stored.items.length === 0
+                    || typeof stored.genre !== 'string' || typeof stored.label !== 'string'
+                    || stored.items.some((item) => typeof item?.id !== 'string' || item.id === ''
+                        || typeof item?.label !== 'string' || typeof item?.promise !== 'string')) {
+                    throw new Error('尚无结构化承诺清单；请先运行 promise_template（手工承诺书不会自动猜测清单）');
+                }
+                const ids = new Set(stored.items.map((item) => item.id));
+                if (ids.size !== stored.items.length) throw new Error('承诺清单含重复 id，请重新运行 promise_template');
+                const template = { genre: stored.genre, label: stored.label, items: stored.items };
+                const chapters = [];
+                for (const key of Object.keys(novel.chapters ?? {}).sort((a, b) => Number(a) - Number(b))) {
+                    const n = Number(key);
+                    if (!Number.isInteger(n) || n < 1) continue;
+                    const rec = novel.chapters[key];
+                    const rel = chapterRelPath(rec, book);
+                    if (rel === null) continue;
+                    const content = await io.readText(rel);
+                    if (content !== null && content.trim() !== '') chapters.push({ n, title: rec.title ?? `第${n}章`, content });
+                }
+                const selected = selectPromiseChapters(chapters, { from: args.from, to: args.to });
+                const result = await engine.run('annotate', {
+                    system: PROMISE_REVIEW_SYSTEM,
+                    prompt: buildPromiseReviewPrompt({ template, chapters: selected }),
+                    maxTokens: 4096, timeoutMs: 180000, signal: exec?.signal,
+                });
+                if (!result.ok) {
+                    const failure = result.error ?? {};
+                    throw new Error(`承诺兑现复核模型调用失败（${failure.code ?? 'ENGINE_FAILURE'}）：${failure.message ?? '未知错误'}${failure.advice ? `；${failure.advice}` : ''}`);
+                }
+                const review = parsePromiseReview(result.text, { template, chapters: selected });
+                await audit(io, p, 'promise/review', {
+                    from: selected[0].n, to: selected[selected.length - 1].n,
+                    statuses: review.map((item) => item.status),
+                });
+                return {
+                    book, action: 'promise_review', reviewedChapters: selected.map((chapter) => chapter.n), advisory: true,
+                    promiseReview: review.map((item) => ({
+                        id: item.id, label: item.label, status: item.status,
+                        ...(item.chapter === null ? {} : { chapter: item.chapter }), quote: item.quote, advice: item.advice,
+                    })),
+                    next: '兑现复核仅供参考，不进入写章门禁、质量债或评分；证据不足的项会明确标为 uncertain。',
+                };
+            }
+            if (args.action === 'preference') {
+                await requireBook(io, book);
+                const current = (await io.readJson(p.preferences)) ?? { schemaVersion: 1, scope: 'book', items: [] };
+                if (args.preference !== undefined && args.preferenceId !== undefined) throw new Error('添加与删除不能同时进行：preference 与 preferenceId 只传一个');
+                if (args.preferenceId !== undefined) {
+                    const removed = removePreference(current, args.preferenceId, { confirmed: args.confirmed === true });
+                    await io.writeJson(p.preferences, removed.document);
+                    await audit(io, p, 'preference/remove', { id: removed.item.id });
+                    return { book, action: 'preference', preferences: removed.document.items, preferenceCount: removed.document.items.length, next: `已删除偏好：${removed.item.text}` };
+                }
+                if (args.preference !== undefined) {
+                    const added = addPreference(current, args.preference, { confirmed: args.confirmed === true, now: new Date().toISOString() });
+                    if (added.added) {
+                        await io.writeJson(p.preferences, added.document);
+                        await audit(io, p, 'preference/add', { id: added.item.id });
+                    }
+                    return { book, action: 'preference', preferences: added.document.items, preferenceCount: added.document.items.length, next: added.added ? `已记住本书偏好：${added.item.text}` : '这条偏好已经存在，未重复记录' };
+                }
+                return { book, action: 'preference', preferences: current.items ?? [], preferenceCount: (current.items ?? []).length, next: '读取偏好不会新增记录；只有 confirmed:true 的明确请求才会写入。' };
+            }
+        },
+        render: (_args, v) => textBlock(
+            v.action === 'init'
+                ? `已创建《${v.title}》（${v.genre}）。下一步：${v.next}`
+                : v.action === 'phase'
+                    ? renderPhaseBoard(v.phases, { current: phaseLabel(v.stage) })
+                        + (v.breaker.length > 0
+                            ? `\n\n熔断计数：${v.breaker.map((b) => `第${b.chapter}章 ×${b.count}`).join('、')}（≥3 即拒绝再写，改细纲或场景契约可解除）`
+                            : '')
+                        + (v.forced ? '\n（force 放行：入场条件未满足仍推进，已记审计）' : '')
+                : v.action === 'repair'
+                    ? `${v.next}`
+                    : v.action === 'check'
+                        ? `一致性校验：${v.continuity.ok ? '未发现硬伤 ✓' : `${v.continuity.errors} 处硬伤`}（${v.continuity.warnings} 处警告）\n`
+                            + (v.continuity.issues.length === 0
+                                ? '全部检查项通过。'
+                                : v.continuity.issues.map((i) => `${i.severity === 'error' ? '✗' : '⚠'} [${i.where}] ${i.message}`).join('\n'))
+                            + (v.fullscan !== undefined
+                                ? `\n\n—— 全书深扫（${v.fullscan.errors} 错 / ${v.fullscan.warnings} 警）——\n`
+                                    + (v.fullscan.issues.length === 0
+                                        ? '线程自洽 ✓'
+                                        : v.fullscan.issues.map((i) => `${i.severity === 'error' ? '✗' : '⚠'} [${i.code}] ${i.message}`).join('\n'))
+                                : '')
+                        : v.action === 'promise'
+                            ? (v.hasPromise
+                                ? `故事承诺书（${String(v.promise ?? '').replace(/\s/g, '').length} 字）：\n${v.promise}`
+                                : '故事承诺书尚未建立——novel_project promise 写入后，每次写章都会注入上下文（承诺写了才有人看）。')
+                                + (typeof v.note === 'string' ? `\n\n${v.note}` : '')
+                            : v.action === 'promise_template'
+                                ? `${v.next}\n\n${v.promise}`
+                                : v.action === 'promise_review'
+                                    ? `承诺兑现复核（第 ${(v.reviewedChapters ?? []).join('、')} 章；仅建议，不影响门禁）\n${(v.promiseReview ?? []).map((item) => `- ${item.label}：${item.status}${item.chapter === undefined ? '' : `（第${item.chapter}章）`}${item.quote ? `\n  证据：${item.quote}` : ''}${item.advice ? `\n  建议：${item.advice}` : ''}`).join('\n')}`
+                            : v.action === 'preference'
+                                ? `${v.next}\n${(v.preferences ?? []).length === 0 ? '（本书尚无长期偏好）' : v.preferences.map((item) => `- ${item.id}：${item.text}`).join('\n')}`
+                            : v.action === 'set_stage'
+                                ? String(v.next ?? '')
+                                // render 抛错＝宿主把**整次输出判无效**（模型拿不到回执数据，define-tool.js
+                                // 头部同类缺陷）——新增 action 必须在这里补分支，别让它们漏进 status 兜底。
+                                : v.action === 'chars'
+                                    ? `每章字数口径：${v.charMin}–${v.charMax} 字${v.charLimits ? `（自定义 ${v.charLimits}）` : ''}\n${v.next}`
+                                    : v.action === 'platform'
+                                        ? `本书平台：${v.platform ?? '未设置'}；生效字数 ${v.charMin}–${v.charMax} 字\n${v.next}`
+                                        : `《${v.title}》 stage=${v.stage}；章节 ${v.chapters?.length ?? 0}；账本 ${v.factCount} 条；未回收伏笔 ${v.openForeshadows}。`
+        ),
+    });
+}

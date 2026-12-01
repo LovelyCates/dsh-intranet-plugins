@@ -1,0 +1,95 @@
+{
+  "name": "dsh-islands-ui",
+  "version": "1.3.0",
+  "description": "Islands UI — a floating-island interface skin for DeepSeek Harness: rounded panels, a persistent left rail, a pinned-session shelf and an adjustable accent color.",
+  "icon": "./assets/icon-180.png",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "DawnCHL",
+    "url": "https://github.com/DawnCHL"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DawnCHL/dsh-islands-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DawnCHL/dsh-islands-ui/issues"
+  },
+  "homepage": "https://github.com/DawnCHL/dsh-islands-ui#readme",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "skin",
+    "ui",
+    "web-ui",
+    "islands",
+    "floating",
+    "sidebar",
+    "accent-color"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./skin.json": "./skin.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./icon-180": "./assets/icon-180.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "skin.json",
+    "screenshots.json",
+    "locale/*.json",
+    "icon.svg",
+    "assets/",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "docs/host-contracts.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [],
+      "immediately": true
+    },
+    "engines": {
+      "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.1 <0.3.0-0",
+      "node": ">=20",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "surfaces": [
+        "web"
+      ]
+    }
+  }
+}

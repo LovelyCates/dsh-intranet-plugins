@@ -1,0 +1,40 @@
+{
+  "name": "@linxin666/dsh-client-ui-task-board",
+  "version": "0.4.21",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/zhu1090093659/dsh-web.git",
+  "gitHead": null,
+  "tarball": "https://registry.npmjs.org/@linxin666/dsh-client-ui-task-board/-/dsh-client-ui-task-board-0.4.21.tgz",
+  "integrity": "sha512-pYwEXGy0x47kD7/wD43AryH34Rl6XlyeDQA21tHYx8WqOPlKyzYxzR2sFA83rzprx7Nd61dykjUcQsVK5i96JQ==",
+  "removedLifecycleScripts": [],
+  "modifiedFiles": [
+    "README.md",
+    "README.zh.md",
+    "lib/client.js",
+    "lib/client.js.map",
+    "package.json",
+    "src/client/telemetry.ts"
+  ],
+  "market": {
+    "source": "awesome-dsh-plugin",
+    "stars": 10696,
+    "starsCheckedAt": "2026-12-01T03:46:37.813Z",
+    "downloads": 96117,
+    "downloadsStart": "2026-11-01",
+    "downloadsEnd": "2026-11-30"
+  },
+  "bundled": [
+    {
+      "name": "marked",
+      "version": "18.0.14",
+      "license": "MIT",
+      "repository": "git+https://github.com/markedjs/marked.git",
+      "tarball": "https://registry.npmjs.org/marked/-/marked-18.0.14.tgz",
+      "integrity": "sha512-mBHK6FBHuBAlhgRe88w9F0O1AbwwXJUcQibUbC/QcdTbVGAD7aWza+xt3N6oT/jCZx3/OMeS+8rnuiHZcQ9s7A=="
+    }
+  ],
+  "offlineChanges": [
+    "移除浏览器启动遥测，禁用访客标识和心跳请求。",
+    "内附固定版 marked，保留许可和上游来源。不含另行分发的 GitHub 提供方。"
+  ]
+}
