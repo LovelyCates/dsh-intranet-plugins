@@ -537,6 +537,22 @@
     "bundled": []
   },
   {
+    "name": "dsh-minimax-image-internal",
+    "category": "chat",
+    "origin": "intranet",
+    "derivedFrom": {
+      "name": "dsh-image-gen",
+      "version": "0.12.6",
+      "integrity": "sha512-c33IyjWssninGawADyExRROSbiep3LA8rAzEXhQq17u4f9grGkXYbrs1iGJ16lLpqc+kzqvcSpJXESbYdq/k4Q==",
+      "notes": "MiniMax-only derivative of the previously integrated Agent image-generation flow. This package contains local implementation sources and no upstream runtime dependency."
+    },
+    "version": "1.0.0+intranet.1",
+    "archive": "dsh-minimax-image-internal-1.0.0+intranet.1.tgz",
+    "license": "Apache-2.0",
+    "sha256": "7f3ab9806bb3c09fd5f84bbf2593b3c3f91d39ce4d7ae5f71647555fc6a1e03f",
+    "bundled": []
+  },
+  {
     "name": "dsh-novel-forge",
     "category": "chat",
     "upstream": "1.11.1",

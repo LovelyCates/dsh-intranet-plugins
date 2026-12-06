@@ -705,6 +705,21 @@
     "hostVersion": "0.2.2-rc.5"
   },
   {
+    "name": "dsh-minimax-image-internal",
+    "sha256": "7f3ab9806bb3c09fd5f84bbf2593b3c3f91d39ce4d7ae5f71647555fc6a1e03f",
+    "hostVersion": "0.2.2-rc.5",
+    "passed": true,
+    "entries": [
+      {
+        "module": "dsh-minimax-image-internal",
+        "id": "include:minimax-image-internal",
+        "enabled": true,
+        "phase": "active"
+      }
+    ],
+    "blockedNodeTcpHosts": []
+  },
+  {
     "name": "dsh-novel-forge",
     "sha256": "41e0c880716dcc8df254db41dac5ceac55bf9072bfe857c41b550844b9e9ba65",
     "hostVersion": "0.2.2-rc.5",

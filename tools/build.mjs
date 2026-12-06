@@ -76,16 +76,19 @@ try {
       const sources = ['SOURCE.json','upstream.json'].map(n => path.join(group, slug, n))
       const localSource = sources.find(f => fs.existsSync(f))
       const provenance = localSource ? read(localSource) : read(path.join(group,'provenance.json')).find(p => p.name === manifest.name)
-      if (provenance?.version !== upstream || !provenance.integrity?.startsWith('sha512-')) throw Error('Missing upstream record: ' + manifest.name)
-      write(path.join(stage, 'UPSTREAM.json'), provenance)
+      const internal = provenance?.origin === 'intranet'
+      if (provenance?.version !== upstream || (internal
+        ? provenance.name !== manifest.name || !provenance.derivedFrom?.integrity?.startsWith('sha512-')
+        : !provenance.integrity?.startsWith('sha512-'))) throw Error('Missing provenance record: ' + manifest.name)
+      write(path.join(stage, internal ? 'PROVENANCE.json' : 'UPSTREAM.json'), provenance)
       write(path.join(stage, 'package.json'), manifest)
       normalizeTimes(stage)
       const archive = slug + '-' + manifest.version + '.tgz'
       const plainTar = path.join(path.dirname(stage), 'bundle.tar')
       execFileSync(tar, ['--format','gnutar','-cf', plainTar, '-C', path.dirname(stage), 'package'])
       fs.writeFileSync(path.join(destination, archive), gzipSync(fs.readFileSync(plainTar)))
-      built.push({ name: manifest.name, category, upstream, version: manifest.version, archive, license:manifest.license,
-        upstreamIntegrity:provenance.integrity,
+      built.push({ name: manifest.name, category, ...(internal ? { origin: 'intranet', derivedFrom: provenance.derivedFrom }
+        : { upstream, upstreamIntegrity: provenance.integrity }), version: manifest.version, archive, license:manifest.license,
         sha256: hash(fs.readFileSync(path.join(destination, archive)), 'sha256', 'hex'), bundled })
     }
   }

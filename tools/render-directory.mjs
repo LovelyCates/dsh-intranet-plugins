@@ -27,7 +27,8 @@ for (const category of new Set(catalog.map(x => x.category))) {
   }
 }
 const rows = catalog.map(p => {
-  const d = descriptions.get(p.name), m = metrics.get(p.name)
+  const d = descriptions.get(p.name)
+  const m = metrics.get(p.name) ?? (p.origin === 'intranet' ? { downloads: null, rank: null, source: 'intranet' } : undefined)
   if (!d?.title || !d.summary || !d.use || !d.access || !m) throw Error('Missing directory data for '+p.name)
   return {...p, ...d, ...m, group:groupFor(p), batch:groups[p.category] ? 'original' : 'new'}
 }).sort((a,b) => (b.downloads ?? -1) - (a.downloads ?? -1) || a.name.localeCompare(b.name,'en'))
@@ -38,11 +39,11 @@ const cards = rows.map(p => [
   '<article class="card '+p.group+'" data-id="'+esc(p.name)+'" data-group="'+p.group+'" data-batch="'+p.batch+'" data-rank="'+(p.rank??'')+'" data-downloads="'+(p.downloads??-1)+'">',
   '<div class="eyebrow"><span>'+groups[p.group]+'</span><span class="metric">'+(p.rank ? '可比榜 #'+num(p.rank) : '无同窗名次')+'</span></div>',
   '<div class="cardhead"><h3>'+esc(p.title)+'</h3></div><code class="pkg">'+esc(p.name)+'</code>',
-  '<p class="blurb">'+esc(p.summary)+'</p><div class="downloads">'+(p.downloads===null?'11 月下载量待核实':'11 月下载 <strong>'+num(p.downloads)+'</strong> 次')+'</div>',
+  '<p class="blurb">'+esc(p.summary)+'</p><div class="downloads">'+(p.origin==='intranet'?'内源发布':p.downloads===null?'11 月下载量待核实':'11 月下载 <strong>'+num(p.downloads)+'</strong> 次')+'</div>',
   '<details><summary>用法与安装<span aria-hidden="true">＋</span></summary><div class="inner"><dl>',
   '<dt>试用方法</dt><dd>'+esc(p.use)+'</dd><dt>数据与权限</dt><dd>'+esc(p.access)+'</dd>',
   '<dt>内网安装命令</dt><dd class="command"><code>.\\Install-Plugin.ps1 -Name &#39;'+esc(p.name)+'&#39;</code><button class="copy" type="button">复制</button></dd>',
-  '<dt>内网版本与许可</dt><dd>'+esc(p.version)+' · '+esc(p.license)+'</dd><dt>收录与热度来源</dt><dd>'+(p.batch==='original'?'首批保留':'后续新增')+' · '+({catalog:'社区市场固定快照',npm:'npm 同月下载统计补查',unavailable:'无同月观测值'})[p.source]+'</dd></dl></div></details></article>'
+  '<dt>内网版本与许可</dt><dd>'+esc(p.version)+' · '+esc(p.license)+'</dd><dt>收录与热度来源</dt><dd>'+(p.batch==='original'?'首批保留':'后续新增')+' · '+({catalog:'社区市场固定快照',npm:'npm 同月下载统计补查',unavailable:'无同月观测值',intranet:'内源发布，无公开下载统计'})[p.source]+'</dd></dl></div></details></article>'
 ].join('')).join('\n')
 const image = fs.readFileSync(path.join(root,'collection/companion/dsh-whale-musume/package/assets/generated/dsh-whale-state-work-review.webp')).toString('base64')
 const buttons = Object.entries({all:'全部',...groups}).map(([key,title])=>'<button type="button" class="filter" data-filter="'+key+'" aria-pressed="'+(key==='all')+'">'+title+'<b>'+rows.filter(p=>key==='all'||p.group===key).length+'</b></button>').join('')

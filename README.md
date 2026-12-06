@@ -1,6 +1,6 @@
 # DSH 内网插件集
 
-本目录收录 100 个不同 npm 包。安全复核后从本地源码树、安装包和目录删除了 18 个插件。可按工作需要逐个安装到现有 DSH。验证环境为 Windows x64、Node.js 24.16.0、pnpm 11.25.0、官方 DSH 0.2.2-rc.5。[移除清单与保留能力](evidence/release-removals.md)
+本目录收录 100 个 npm 包和 1 个内源包。安全复核后从本地源码树、安装包和目录删除了 18 个插件。可按工作需要逐个安装到现有 DSH。验证环境为 Windows x64、Node.js 24.16.0、pnpm 11.25.0、官方 DSH 0.2.2-rc.5。[移除清单与保留能力](evidence/release-removals.md)
 
 | 从这里开始 | 能找到什么 |
 | --- | --- |
@@ -12,14 +12,15 @@
 | [日常工程与协作](collection/testing/README.md) | 团队看板、笔记整理、写作和数据校验、编辑审阅 |
 | [界面、创作与分享](collection/chat/README.md) | 聊天导航、皮肤、互动、写作和会话交付 |
 | [安装包与摘要](packages/catalog.json) | 所有包的来源版本、离线版本、SHA-256、原始发布归档 SHA-512 和内置依赖 |
+| [内源 MiniMax 生图](collection/chat/dsh-minimax-image-internal/package/README.md) | 配置团队的内网 MiniMax 图片接口，由 DSH Agent 生图并在对话里返回附件 |
 
 ## 带到内网
 
-将整个发布 ZIP 复制到内网并解压到一个固定目录。目标机需要已有的 DSH、Node 和可用的 pnpm。打开 PowerShell，进入解压后的目录，执行以下命令。第一行列出插件，第二行安装四个适合 Skill 团队先试用的包。
+将整个发布 ZIP 复制到内网并解压到一个固定目录。目标机需要已有的 DSH、Node 和可用的 pnpm。打开 PowerShell，进入解压后的目录，执行以下命令可列出插件并安装内源 MiniMax 生图。
 
 ```powershell
 .\Install-Plugin.ps1 -List
-.\Install-Plugin.ps1 -Name '@lanfeng97/dsh-skill-groups','@lukstei/dsh-yaml-workflow','dsh-skill-eval','dsh-workflow-map'
+.\Install-Plugin.ps1 -Name 'dsh-minimax-image-internal'
 dsh web
 ```
 
@@ -62,10 +63,10 @@ dsh plugin --profile web add --offline --ignore-scripts .\packages\dsh-skill-eva
 
 - 会话导出允许用户按需导出原始日志。技能评估和便签也会在本机保存数据。各分册列有数据位置和触发条件。
 - 普通 npm 依赖随包提供，宿主服务由目标机提供。模型功能使用宿主模型路由。采用本地或内网模型时，将路由指向组织批准的服务。
-- `collection/` 是可维护的本地发布树，保留上游提供的源码或已发布 JavaScript、许可证及来源记录。目录内的版本是上游版本，`packages/` 的成品加有 `+intranet.1`。成品移除开发与发布脚本并标作私有；每个包附上游完整性记录 `UPSTREAM.json`。普通第三方依赖的固定归档在 `vendor/`。在项目根目录执行 `node tools/build.mjs` 可离线重建。
+- `collection/` 是可维护的本地发布树，保留源码或已发布 JavaScript、许可证及来源记录。`packages/` 的成品加有 `+intranet.1`，移除开发与发布脚本并标作私有。外部来源包附 `UPSTREAM.json`，内源包附 `PROVENANCE.json`。普通第三方依赖的固定归档在 `vendor/`。在项目根目录执行 `node tools/build.mjs` 可离线重建。
 - [逐包实测](evidence/individual.json)记录每个包在独立 Web profile 中的离线安装、宿主挂载和成品 SHA-256。检测在临时工作区运行，Node 的非本机 TCP 在宿主检查中受到拦截。每个功能在不同内网模型上的表现仍取决于配置。
 - [九包组合浏览器实测](evidence/browser-starter.json)涵盖技能浏览、技能组、YAML 工作流、评估和地图、Office，以及大肥鱼的三个配套插件。7 个客户端工厂完成执行，点开了技能组与评估两个面板，未观察到公网请求、页面脚本错误或 HTTP 错误。
-- 全量安装后宿主挂载 100/100 个包。浏览器执行了 70 个客户端插件入口，并实测了技能组、技能评估、2048、便签和番茄精灵五个面板。测试中未观察到页面脚本错误、HTTP 错误或公网请求。[宿主检查](evidence/host-current.json) · [浏览器检查](evidence/browser-current.json)
+- 上一版全量安装后宿主挂载 100/100 个包。浏览器执行了 70 个客户端插件入口，并实测了技能组、技能评估、2048、便签和番茄精灵五个面板。测试中未观察到页面脚本错误、HTTP 错误或公网请求。[宿主检查](evidence/host-current.json) · [浏览器检查](evidence/browser-current.json) · [新增内源 MiniMax 验证](evidence/minimax-image-internal.json)
 
 ## 下载热度与入选范围
 

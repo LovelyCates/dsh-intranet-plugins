@@ -1,5 +1,12 @@
 [
   {
+    "id": "dsh-minimax-image-internal",
+    "title": "内源 MiniMax 生图",
+    "summary": "在 DSH 对话里通过团队部署的 MiniMax 图片模型生成图片。",
+    "use": "在插件详情填写内网 API 地址和模型 ID，再对 Agent 说「用内源 MiniMax 画一只鲸鱼」并确认一次。",
+    "access": "只在确认后向选定内网接口发送提示词、画幅和模型，图片写入 DSH 会话附件，Key 单独保存在 DSH 凭据服务。"
+  },
+  {
     "id": "dsh-arrowkey-nav",
     "title": "方向键切换会话",
     "summary": "用上下方向键在工作区内切换会话，用左右方向键切换工作区。",

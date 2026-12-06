@@ -1,0 +1,22 @@
+{
+  "name": "dsh-minimax-image-internal",
+  "version": "1.0.0+intranet.1",
+  "sha256": "7f3ab9806bb3c09fd5f84bbf2593b3c3f91d39ce4d7ae5f71647555fc6a1e03f",
+  "hostVersion": "0.2.2-rc.5",
+  "environment": "Windows x64, Node.js 24.16.0, isolated DSH homes",
+  "host": {
+    "offlineInstall": true,
+    "active": true,
+    "blockedNodeTcpHosts": []
+  },
+  "transportTestsPassed": 3,
+  "integration": {
+    "imageService": "loopback MiniMax API fixture",
+    "offlineInstall": true,
+    "authenticatedWebSettings": true,
+    "imageRequestsAfterDenial": 0,
+    "imageRequestsAfterApproval": 1,
+    "nativeAttachmentInSession": true
+  },
+  "desktopPackageManifestAndPatchHashesMatched": true
+}
